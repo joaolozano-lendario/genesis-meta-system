@@ -1,0 +1,336 @@
+# ============================================
+# GENESIS WORKFLOW TEMPLATE
+# ============================================
+# Template for generating workflow definitions
+# Supports: Sequential, Parallel, Conditional, Loop patterns
+# ============================================
+
+# ============================================
+# WORKFLOW METADATA
+# ============================================
+workflow:
+  id: "{{WORKFLOW_ID}}"
+  name: "{{WORKFLOW_NAME}}"
+  description: "{{WORKFLOW_DESCRIPTION}}"
+  version: "{{WORKFLOW_VERSION}}"
+  type: "{{WORKFLOW_TYPE}}"  # greenfield | brownfield | hybrid
+
+  # System context
+  system: "{{SYSTEM_SLUG}}"
+  domain_type: "{{DOMAIN_TYPE}}"
+
+  # When to use this workflow
+  triggers:
+    {{#EACH_TRIGGERS}}
+    - "{{TRIGGER}}"
+    {{/EACH_TRIGGERS}}
+
+# ============================================
+# WORKFLOW MODES
+# ============================================
+modes:
+  {{#EACH_MODES}}
+  {{MODE_ID}}:
+    description: "{{MODE_DESCRIPTION}}"
+    estimated_duration: "{{MODE_DURATION}}"
+    estimated_tokens: "{{MODE_TOKENS}}"
+    phases_included:
+      {{#EACH_MODE_PHASES}}
+      - {{PHASE}}
+      {{/EACH_MODE_PHASES}}
+    skip_phases:
+      {{#EACH_SKIP_PHASES}}
+      - {{SKIP_PHASE}}
+      {{/EACH_SKIP_PHASES}}
+  {{/EACH_MODES}}
+
+# ============================================
+# WORKFLOW INPUTS
+# ============================================
+inputs:
+  {{#EACH_WORKFLOW_INPUTS}}
+  {{INPUT_NAME}}:
+    type: "{{INPUT_TYPE}}"
+    description: "{{INPUT_DESCRIPTION}}"
+    required: {{INPUT_REQUIRED}}
+    {{#IF_INPUT_DEFAULT}}
+    default: "{{INPUT_DEFAULT}}"
+    {{/IF_INPUT_DEFAULT}}
+    {{#IF_INPUT_VALIDATION}}
+    validation:
+      pattern: "{{VALIDATION_PATTERN}}"
+      message: "{{VALIDATION_MESSAGE}}"
+    {{/IF_INPUT_VALIDATION}}
+  {{/EACH_WORKFLOW_INPUTS}}
+
+# ============================================
+# PHASE SEQUENCE
+# ============================================
+sequence:
+  # --------------------------------------------
+  # PHASE 0: Initialization
+  # --------------------------------------------
+  - phase: "phase-0-init"
+    name: "Initialization"
+    description: "Setup and validation before execution"
+    agent: "{{INIT_AGENT}}"
+    task: "{{INIT_TASK}}"
+
+    prerequisites: []
+
+    creates:
+      {{#EACH_INIT_CREATES}}
+      - "{{CREATE_PATH}}"
+      {{/EACH_INIT_CREATES}}
+
+    outputs:
+      {{#EACH_INIT_OUTPUTS}}
+      - name: "{{OUTPUT_NAME}}"
+        path: "{{OUTPUT_PATH}}"
+        description: "{{OUTPUT_DESCRIPTION}}"
+      {{/EACH_INIT_OUTPUTS}}
+
+    human_checkpoint: {{INIT_CHECKPOINT}}
+    checkpoint_type: "{{INIT_CHECKPOINT_TYPE}}"  # GO_NO-GO | REVIEW | APPROVAL
+
+    validation:
+      {{#EACH_INIT_VALIDATIONS}}
+      - "{{VALIDATION}}"
+      {{/EACH_INIT_VALIDATIONS}}
+
+  {{#EACH_PHASES}}
+  # --------------------------------------------
+  # PHASE {{PHASE_NUMBER}}: {{PHASE_NAME}}
+  # --------------------------------------------
+  - phase: "phase-{{PHASE_NUMBER}}-{{PHASE_SLUG}}"
+    name: "{{PHASE_NAME}}"
+    description: "{{PHASE_DESCRIPTION}}"
+    agent: "{{PHASE_AGENT}}"
+    task: "{{PHASE_TASK}}"
+
+    prerequisites:
+      {{#EACH_PHASE_PREREQUISITES}}
+      - "{{PREREQUISITE}}"
+      {{/EACH_PHASE_PREREQUISITES}}
+
+    creates:
+      {{#EACH_PHASE_CREATES}}
+      - "{{CREATE_PATH}}"
+      {{/EACH_PHASE_CREATES}}
+
+    outputs:
+      {{#EACH_PHASE_OUTPUTS}}
+      - name: "{{OUTPUT_NAME}}"
+        path: "{{OUTPUT_PATH}}"
+        description: "{{OUTPUT_DESCRIPTION}}"
+      {{/EACH_PHASE_OUTPUTS}}
+
+    # Conditional execution
+    {{#IF_PHASE_SKIP_IF}}
+    skip_if: "{{SKIP_IF_CONDITION}}"
+    {{/IF_PHASE_SKIP_IF}}
+
+    # Parallel execution
+    parallel_execution: {{PARALLEL_EXECUTION}}
+    {{#IF_PARALLEL_WITH}}
+    parallel_with:
+      {{#EACH_PARALLEL_PHASES}}
+      - "{{PARALLEL_PHASE}}"
+      {{/EACH_PARALLEL_PHASES}}
+    {{/IF_PARALLEL_WITH}}
+
+    # Loop execution
+    {{#IF_LOOP}}
+    repeats: "{{LOOP_PATTERN}}"  # for_each_X | until_condition | count
+    loop_variable: "{{LOOP_VARIABLE}}"
+    {{/IF_LOOP}}
+
+    # Human checkpoint
+    human_checkpoint: {{PHASE_CHECKPOINT}}
+    {{#IF_PHASE_CHECKPOINT}}
+    checkpoint_type: "{{PHASE_CHECKPOINT_TYPE}}"
+    checkpoint_message: "{{PHASE_CHECKPOINT_MESSAGE}}"
+    {{/IF_PHASE_CHECKPOINT}}
+
+    # Handoff to next agent
+    {{#IF_HANDOFF}}
+    handoff_to: "{{HANDOFF_AGENT}}"
+    handoff_context:
+      {{#EACH_HANDOFF_CONTEXT}}
+      - "{{CONTEXT_ITEM}}"
+      {{/EACH_HANDOFF_CONTEXT}}
+    {{/IF_HANDOFF}}
+
+    validation:
+      {{#EACH_PHASE_VALIDATIONS}}
+      - "{{VALIDATION}}"
+      {{/EACH_PHASE_VALIDATIONS}}
+
+    # Error handling
+    on_error: "{{ON_ERROR}}"  # abort | retry | skip | manual
+    {{#IF_RETRY}}
+    retry_attempts: {{RETRY_ATTEMPTS}}
+    retry_delay: "{{RETRY_DELAY}}"
+    {{/IF_RETRY}}
+    {{#IF_FALLBACK}}
+    fallback_phase: "{{FALLBACK_PHASE}}"
+    {{/IF_FALLBACK}}
+
+  {{/EACH_PHASES}}
+
+  # --------------------------------------------
+  # FINAL PHASE: Completion
+  # --------------------------------------------
+  - phase: "phase-final-completion"
+    name: "Completion"
+    description: "Final validation and state update"
+    agent: "{{FINAL_AGENT}}"
+    task: "{{FINAL_TASK}}"
+
+    prerequisites:
+      - "All previous phases completed"
+
+    creates:
+      - "STATE.yaml (updated)"
+      {{#EACH_FINAL_CREATES}}
+      - "{{CREATE_PATH}}"
+      {{/EACH_FINAL_CREATES}}
+
+    outputs:
+      - name: "final_report"
+        path: "{{FINAL_REPORT_PATH}}"
+        description: "Complete workflow execution report"
+
+    human_checkpoint: true
+    checkpoint_type: "APPROVAL"
+    checkpoint_message: "Review complete workflow output before finalizing"
+
+# ============================================
+# WORKFLOW MODULES (OPTIONAL)
+# ============================================
+{{#IF_MODULES}}
+modules:
+  {{#EACH_MODULES}}
+  - import: "modules/{{MODULE_NAME}}.yaml"
+    insert_after: "{{INSERT_AFTER_PHASE}}"
+    {{#IF_MODULE_CONDITION}}
+    condition: "{{MODULE_CONDITION}}"
+    {{/IF_MODULE_CONDITION}}
+  {{/EACH_MODULES}}
+{{/IF_MODULES}}
+
+# ============================================
+# MANUAL HALTS (OPTIONAL)
+# ============================================
+{{#IF_MANUAL_HALTS}}
+manual_halts:
+  {{#EACH_MANUAL_HALTS}}
+  - after_phase: "{{HALT_AFTER_PHASE}}"
+    action: "{{HALT_ACTION}}"
+    duration: "{{HALT_DURATION}}"
+    requires:
+      {{#EACH_HALT_REQUIRES}}
+      - "{{REQUIREMENT}}"
+      {{/EACH_HALT_REQUIRES}}
+    resume_condition: "{{RESUME_CONDITION}}"
+  {{/EACH_MANUAL_HALTS}}
+{{/IF_MANUAL_HALTS}}
+
+# ============================================
+# WORKFLOW OUTPUTS
+# ============================================
+outputs:
+  {{#EACH_WORKFLOW_OUTPUTS}}
+  {{OUTPUT_NAME}}:
+    type: "{{OUTPUT_TYPE}}"
+    description: "{{OUTPUT_DESCRIPTION}}"
+    source: "{{OUTPUT_SOURCE}}"  # phase-id.output-name
+    {{#IF_OUTPUT_FORMAT}}
+    format: "{{OUTPUT_FORMAT}}"
+    {{/IF_OUTPUT_FORMAT}}
+  {{/EACH_WORKFLOW_OUTPUTS}}
+
+# ============================================
+# GLOBAL ERROR HANDLING
+# ============================================
+global_error_handling:
+  on_error: "{{GLOBAL_ON_ERROR}}"  # abort | continue | rollback
+
+  {{#IF_ROLLBACK}}
+  rollback:
+    enabled: true
+    strategy: "{{ROLLBACK_STRATEGY}}"  # checkpoint | full
+    preserve:
+      {{#EACH_ROLLBACK_PRESERVE}}
+      - "{{PRESERVE_PATH}}"
+      {{/EACH_ROLLBACK_PRESERVE}}
+  {{/IF_ROLLBACK}}
+
+  notification:
+    enabled: {{NOTIFICATION_ENABLED}}
+    {{#IF_NOTIFICATION_CHANNELS}}
+    channels:
+      {{#EACH_NOTIFICATION_CHANNELS}}
+      - "{{CHANNEL}}"
+      {{/EACH_NOTIFICATION_CHANNELS}}
+    {{/IF_NOTIFICATION_CHANNELS}}
+
+# ============================================
+# STATE MANAGEMENT
+# ============================================
+state_management:
+  state_file: "STATE.yaml"
+  update_on:
+    - phase_start
+    - phase_complete
+    - checkpoint_passed
+    - workflow_complete
+
+  track:
+    - current_phase
+    - completed_phases
+    - outputs_generated
+    - checkpoints_passed
+    - errors_encountered
+
+# ============================================
+# QUALITY GATES
+# ============================================
+quality_gates:
+  {{#EACH_QUALITY_GATES}}
+  {{GATE_ID}}:
+    after_phase: "{{GATE_AFTER_PHASE}}"
+    checklist: "{{GATE_CHECKLIST}}"
+    blocking: {{GATE_BLOCKING}}
+    threshold: {{GATE_THRESHOLD}}
+    on_fail: "{{GATE_ON_FAIL}}"  # block | warn | log
+  {{/EACH_QUALITY_GATES}}
+
+# ============================================
+# METRICS & OBSERVABILITY
+# ============================================
+metrics:
+  track:
+    - duration_per_phase
+    - tokens_consumed
+    - checkpoints_passed
+    - errors_count
+    - rollbacks_triggered
+
+  log_level: "{{LOG_LEVEL}}"  # debug | info | warn | error
+
+# ============================================
+# METADATA
+# ============================================
+metadata:
+  author: "GENESIS"
+  created_at: "{{CREATED_AT}}"
+  last_modified: "{{LAST_MODIFIED}}"
+  tags:
+    {{#EACH_TAGS}}
+    - "{{TAG}}"
+    {{/EACH_TAGS}}
+
+# ============================================
+# END OF WORKFLOW TEMPLATE
+# ============================================

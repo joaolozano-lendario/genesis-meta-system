@@ -1,0 +1,475 @@
+# ============================================
+# GENESIS - Workflow Patterns Knowledge Base
+# ============================================
+# Templates de workflows por tipo de dominio
+# Padroes de orquestracao e sequenciamento
+# ============================================
+
+version: "1.0.0"
+last_updated: "2025-12-04"
+
+# ============================================
+# WORKFLOW STRUCTURE
+# ============================================
+workflow_structure:
+  required_sections:
+    - workflow (id, name, description, type)
+    - modes (execution modes)
+    - sequence (phase list)
+    - outputs
+
+  optional_sections:
+    - modules (reusable imports)
+    - manual_halts
+    - quality_gates
+    - state_management
+    - metrics
+
+  phase_structure:
+    - phase (id)
+    - name
+    - description
+    - agent
+    - task
+    - prerequisites
+    - creates
+    - outputs
+    - human_checkpoint
+    - validation
+
+# ============================================
+# WORKFLOW TYPES
+# ============================================
+workflow_types:
+  greenfield:
+    description: "Criacao de novo sistema do zero"
+    characteristics:
+      - "Sem restricoes de legado"
+      - "Liberdade arquitetural"
+      - "Fases sequenciais completas"
+    checkpoint_frequency: "normal"
+    rollback_needed: false
+
+  brownfield:
+    description: "Modificacao de sistema existente"
+    characteristics:
+      - "Respeita codigo existente"
+      - "Requer backup/rollback"
+      - "Fases incrementais"
+    checkpoint_frequency: "frequent"
+    rollback_needed: true
+    additional_phases:
+      - "backup"
+      - "impact_analysis"
+      - "migration_plan"
+
+  hybrid:
+    description: "Novo sistema que integra com existentes"
+    characteristics:
+      - "Partes novas + integracao"
+      - "Rollback parcial"
+      - "Checkpoints em integracoes"
+    checkpoint_frequency: "moderate"
+    rollback_needed: true
+
+# ============================================
+# DOMAIN-SPECIFIC TEMPLATES
+# ============================================
+domain_templates:
+  # --------------------------------------------
+  # COGNITIVE DOMAIN
+  # --------------------------------------------
+  COGNITIVE:
+    name: "Cognitive Deep Analysis Pipeline"
+    typical_phases:
+      - phase: "phase-0-understand"
+        name: "Understand Request"
+        agent: "orchestrator"
+        checkpoint: true
+        checkpoint_type: "GO_NO-GO"
+
+      - phase: "phase-1-collect"
+        name: "Collect Sources"
+        agent: "researcher"
+        parallel: false
+        outputs: ["sources-master.yaml"]
+
+      - phase: "phase-2-analyze"
+        name: "Deep Analysis"
+        agent: "analyst"
+        parallel: false
+        outputs: ["analysis.yaml"]
+        checkpoint: true
+
+      - phase: "phase-3-synthesize"
+        name: "Synthesize Insights"
+        agent: "synthesizer"
+        outputs: ["synthesis.md"]
+        checkpoint: true
+        checkpoint_type: "REVIEW"
+
+      - phase: "phase-4-implement"
+        name: "Generate Outputs"
+        agent: "synthesizer"
+        outputs: ["final-output.yaml"]
+
+      - phase: "phase-5-validate"
+        name: "Validate Quality"
+        agent: "validator"
+        checkpoint: true
+        checkpoint_type: "APPROVAL"
+
+    characteristics:
+      parallelism: "limited"
+      checkpoint_frequency: "frequent"
+      validation_rigor: "high"
+
+    example: "MMOS Mind Mapping Pipeline"
+
+  # --------------------------------------------
+  # CREATIVE DOMAIN
+  # --------------------------------------------
+  CREATIVE:
+    name: "Creative Production Pipeline"
+    typical_phases:
+      - phase: "phase-0-discover"
+        name: "Discovery & Brief"
+        agent: "orchestrator"
+        checkpoint: true
+        checkpoint_type: "GO_NO-GO"
+
+      - phase: "phase-1-conceive"
+        name: "Concept Development"
+        agent: "conceiver"
+        parallel_with: ["visual-conceiver"]
+        outputs: ["concept.yaml"]
+
+      - phase: "phase-2-craft"
+        name: "Craft & Build"
+        agent: "crafter"
+        outputs: ["draft-output"]
+        checkpoint: true
+        checkpoint_type: "REVIEW"
+
+      - phase: "phase-3-build"
+        name: "Technical Build"
+        agent: "engineer"
+        outputs: ["final-build"]
+
+      - phase: "phase-4-qa"
+        name: "Quality Assurance"
+        agent: "reviewer"
+        parallel: true
+        parallel_with: ["qa-copy", "qa-tech"]
+        checkpoint: true
+        checkpoint_type: "APPROVAL"
+
+      - phase: "phase-5-deploy"
+        name: "Deploy & Launch"
+        agent: "engineer"
+        outputs: ["deployed-artifact"]
+
+    characteristics:
+      parallelism: "high"
+      checkpoint_frequency: "minimal"
+      validation_rigor: "moderate"
+
+    example: "Sintetica Factory Experience Pipeline"
+
+  # --------------------------------------------
+  # TECHNICAL DOMAIN
+  # --------------------------------------------
+  TECHNICAL:
+    name: "Technical Development Pipeline"
+    typical_phases:
+      - phase: "phase-0-analyze"
+        name: "Requirements Analysis"
+        agent: "orchestrator"
+        checkpoint: true
+        checkpoint_type: "GO_NO-GO"
+
+      - phase: "phase-1-plan"
+        name: "Planning & Estimation"
+        agent: "architect"
+        outputs: ["plan.yaml"]
+
+      - phase: "phase-2-architect"
+        name: "Architecture Design"
+        agent: "architect"
+        outputs: ["architecture.md"]
+        checkpoint: true
+        checkpoint_type: "REVIEW"
+
+      - phase: "phase-3-implement"
+        name: "Implementation"
+        agent: "developer"
+        parallel: true
+        outputs: ["code/"]
+
+      - phase: "phase-4-test"
+        name: "Testing"
+        agent: "tester"
+        outputs: ["test-results.yaml"]
+        checkpoint: true
+
+      - phase: "phase-5-deploy"
+        name: "Deployment"
+        agent: "developer"
+        outputs: ["deployed-system"]
+        checkpoint: true
+        checkpoint_type: "APPROVAL"
+
+    characteristics:
+      parallelism: "medium"
+      checkpoint_frequency: "per_deliverable"
+      validation_rigor: "high"
+
+    example: "AIOS Development Pipeline"
+
+  # --------------------------------------------
+  # OPERATIONAL DOMAIN
+  # --------------------------------------------
+  OPERATIONAL:
+    name: "Operational Process Pipeline"
+    typical_phases:
+      - phase: "phase-0-define"
+        name: "Define Objectives"
+        agent: "orchestrator"
+        checkpoint: true
+
+      - phase: "phase-1-collect"
+        name: "Collect Data"
+        agent: "executor"
+        parallel: true
+        outputs: ["data-collected.yaml"]
+
+      - phase: "phase-2-analyze"
+        name: "Analyze Metrics"
+        agent: "measurer"
+        outputs: ["analysis.yaml"]
+
+      - phase: "phase-3-optimize"
+        name: "Optimize Process"
+        agent: "process_designer"
+        outputs: ["optimized-process.yaml"]
+        checkpoint: true
+        checkpoint_type: "REVIEW"
+
+      - phase: "phase-4-execute"
+        name: "Execute Changes"
+        agent: "executor"
+        outputs: ["execution-log.yaml"]
+
+      - phase: "phase-5-measure"
+        name: "Measure Results"
+        agent: "measurer"
+        outputs: ["results-report.md"]
+        checkpoint: true
+        checkpoint_type: "APPROVAL"
+
+    characteristics:
+      parallelism: "high"
+      checkpoint_frequency: "metric_based"
+      validation_rigor: "data_driven"
+
+    example: "Growth-OS Metrics Pipeline"
+
+# ============================================
+# ORCHESTRATION PATTERNS
+# ============================================
+orchestration_patterns:
+  sequential:
+    description: "Linear execution phase after phase"
+    syntax: |
+      sequence:
+        - phase: "phase-1"
+        - phase: "phase-2"  # Waits for phase-1
+        - phase: "phase-3"  # Waits for phase-2
+    use_when: "Dependencies between phases"
+
+  parallel_fan_out:
+    description: "Multiple phases running simultaneously"
+    syntax: |
+      sequence:
+        - phase: "phase-setup"
+        - phase: "phase-work-a"
+          parallel_execution: true
+          parallel_with: ["phase-work-b", "phase-work-c"]
+        - phase: "phase-work-b"
+          parallel_execution: true
+        - phase: "phase-work-c"
+          parallel_execution: true
+    use_when: "Independent work streams"
+
+  fan_in:
+    description: "Aggregate results from parallel phases"
+    syntax: |
+      sequence:
+        - phase: "phase-parallel-a"
+          parallel_execution: true
+        - phase: "phase-parallel-b"
+          parallel_execution: true
+        - phase: "phase-aggregate"
+          prerequisites:
+            - "phase-parallel-a"
+            - "phase-parallel-b"
+    use_when: "Need to combine parallel outputs"
+
+  conditional:
+    description: "Skip or include phases based on conditions"
+    syntax: |
+      sequence:
+        - phase: "phase-always"
+        - phase: "phase-optional"
+          skip_if: "mode == 'quick'"
+        - phase: "phase-brownfield-only"
+          skip_if: "type != 'brownfield'"
+    use_when: "Different paths based on context"
+
+  loop:
+    description: "Repeat phase for each item"
+    syntax: |
+      sequence:
+        - phase: "phase-for-each"
+          repeats: "for_each_source"
+          loop_variable: "source"
+    use_when: "Processing collections"
+
+  handoff:
+    description: "Transfer control to another agent"
+    syntax: |
+      sequence:
+        - phase: "phase-work"
+          agent: "agent-a"
+          handoff_to: "agent-b"
+          handoff_context:
+            - "output from this phase"
+            - "relevant state"
+    use_when: "Specialized agent needed"
+
+# ============================================
+# CHECKPOINT PATTERNS
+# ============================================
+checkpoint_patterns:
+  GO_NO_GO:
+    description: "Binary decision - proceed or stop"
+    blocking: true
+    typical_use: "Major phase transitions"
+    message_template: |
+      ## GO/NO-GO Decision Required
+
+      ### Summary
+      [What was done]
+
+      ### Gate Question
+      Should we proceed to [next phase]?
+
+      ### Actions
+      1. **GO** - Proceed
+      2. **NO-GO** - Stop and revise
+
+  REVIEW:
+    description: "Quality review with possible revisions"
+    blocking: true
+    typical_use: "After creative or analytical work"
+    message_template: |
+      ## Review Required
+
+      ### Output Summary
+      [What was created]
+
+      ### Review Questions
+      1. Does this meet requirements?
+      2. Any changes needed?
+
+      ### Actions
+      1. **APPROVE** - Continue
+      2. **REVISE** - Make changes
+      3. **RESTART** - Start over
+
+  APPROVAL:
+    description: "Final approval before completion"
+    blocking: true
+    typical_use: "Before deployment or finalization"
+    message_template: |
+      ## Final Approval Required
+
+      ### Complete Output
+      [Final deliverable]
+
+      ### Validation Checklist
+      - [ ] Meets all requirements
+      - [ ] Quality standards satisfied
+      - [ ] Ready for deployment
+
+      ### Actions
+      1. **APPROVE** - Finalize
+      2. **REJECT** - Return for fixes
+
+# ============================================
+# QUALITY GATE INTEGRATION
+# ============================================
+quality_gates:
+  pre_phase:
+    description: "Validate before phase starts"
+    checks:
+      - "Prerequisites met"
+      - "Required inputs available"
+      - "Agent ready"
+
+  post_phase:
+    description: "Validate after phase completes"
+    checks:
+      - "Outputs created"
+      - "Outputs valid (YAML/MD)"
+      - "No broken references"
+
+  checklist_gate:
+    description: "Run checklist as quality gate"
+    syntax: |
+      quality_gates:
+        gate-id:
+          after_phase: "phase-3"
+          checklist: "checklists/quality-checklist.md"
+          blocking: true
+          threshold: 80
+
+# ============================================
+# STATE MANAGEMENT
+# ============================================
+state_management:
+  state_file: "STATE.yaml"
+
+  update_triggers:
+    - "phase_start"
+    - "phase_complete"
+    - "checkpoint_passed"
+    - "error_occurred"
+    - "workflow_complete"
+
+  tracked_data:
+    - current_phase
+    - completed_phases
+    - outputs_generated
+    - checkpoints_passed
+    - errors_encountered
+    - duration_per_phase
+    - total_duration
+
+# ============================================
+# METADATA
+# ============================================
+metadata:
+  domain_templates: 4
+  orchestration_patterns: 6
+  checkpoint_patterns: 3
+
+  usage: |
+    Use este arquivo para:
+    1. Selecionar template por domain type
+    2. Aplicar padroes de orquestracao
+    3. Configurar checkpoints apropriados
+
+# ============================================
+# END OF WORKFLOW PATTERNS
+# ============================================

@@ -1,0 +1,349 @@
+# ============================================
+# GENESIS - Glossary
+# ============================================
+# Termos e definicoes do ecossistema Claude Code Native
+# Referencia para comunicacao consistente
+# ============================================
+
+version: "1.0.0"
+last_updated: "2025-12-04"
+
+# ============================================
+# CORE CONCEPTS
+# ============================================
+core_concepts:
+  genesis:
+    term: "GENESIS"
+    definition: "Meta-Sistema Gerador de Sistemas Claude Code Native"
+    context: "O sistema que gera outros sistemas"
+
+  claude_code_native:
+    term: "Claude Code Native"
+    definition: |
+      Sistema projetado especificamente para operar
+      dentro do Claude Code, utilizando suas ferramentas
+      e padroes nativos.
+    characteristics:
+      - "Usa Task tool para paralelismo"
+      - "Usa AskUserQuestion para elicitation"
+      - "Estado em arquivos YAML"
+      - "Slash commands como entry points"
+
+  expansion_pack:
+    term: "Expansion Pack"
+    definition: |
+      Modulo extensivel que adiciona funcionalidades
+      ao framework base sem modificar o core.
+    location: "expansion-packs/{pack-name}/"
+    examples:
+      - "expansion-packs/mmos/"
+      - "expansion-packs/sintetica-factory/"
+
+  domain_type:
+    term: "Domain Type"
+    definition: "Classificacao do tipo de problema/dominio"
+    types:
+      - "COGNITIVE: Analise profunda, sintese"
+      - "CREATIVE: Criacao, design"
+      - "TECHNICAL: Desenvolvimento, sistemas"
+      - "OPERATIONAL: Processos, metricas"
+      - "HYBRID: Combinacao de tipos"
+
+# ============================================
+# COMPONENT TERMS
+# ============================================
+components:
+  agent:
+    term: "Agent"
+    definition: |
+      Persona especializada com responsabilidades
+      e comandos definidos. Ativado via @agent-name.
+    key_parts:
+      - "persona (role, style, identity)"
+      - "commands (*help, *task)"
+      - "dependencies"
+
+  task:
+    term: "Task"
+    definition: |
+      Unidade atomica de trabalho executavel.
+      Definida em markdown com frontmatter YAML.
+    types:
+      - "interactive (elicit=true)"
+      - "batch (executa sozinho)"
+      - "query (read-only)"
+
+  workflow:
+    term: "Workflow"
+    definition: |
+      Sequencia de fases que orquestra a execucao
+      de multiplas tasks e agents.
+    components:
+      - "sequence (fases)"
+      - "modes (modos de execucao)"
+      - "gates (checkpoints)"
+
+  template:
+    term: "Template"
+    definition: |
+      Esqueleto reutilizavel com placeholders
+      que sao interpolados durante geracao.
+    syntax:
+      variable: "{{VAR}}"
+      conditional: "{{#IF_VAR}}...{{/IF_VAR}}"
+      loop: "{{#EACH_ARR}}...{{/EACH_ARR}}"
+
+  checklist:
+    term: "Checklist"
+    definition: |
+      Lista de verificacao para quality gates.
+      Pode ser blocking ou non-blocking.
+    types:
+      - "architecture_guard"
+      - "quality_gate"
+      - "completeness"
+
+  knowledge_base:
+    term: "Knowledge Base (KB)"
+    definition: |
+      Repositorio de conhecimento estruturado
+      em arquivos YAML/Markdown.
+    contents:
+      - "Patterns"
+      - "Anti-patterns"
+      - "Examples"
+      - "Glossary"
+
+  hook:
+    term: "Hook"
+    definition: |
+      Script que executa automaticamente em
+      resposta a eventos (pre-commit, etc).
+    exit_codes:
+      0: "Success"
+      1: "Error non-blocking"
+      2: "Error blocking"
+
+  skill:
+    term: "Skill"
+    definition: |
+      Capacidade especializada carregada sob demanda.
+      Invocada via Skill tool.
+    levels:
+      1: "Metadata only"
+      2: "SKILL.md body"
+      3: "Bundled resources"
+
+# ============================================
+# EXECUTION TERMS
+# ============================================
+execution:
+  elicitation:
+    term: "Elicitation"
+    definition: |
+      Processo de solicitar input do usuario
+      antes de prosseguir com acao.
+    types:
+      - "guided: Perguntas estruturadas"
+      - "wizard: Passo-a-passo"
+      - "freeform: Input livre"
+    principle: "P18: Elicitation Non-Negotiable"
+
+  checkpoint:
+    term: "Checkpoint"
+    definition: |
+      Ponto de pausa obrigatoria para validacao
+      humana antes de continuar.
+    types:
+      - "GO_NO-GO: Decisao binaria"
+      - "REVIEW: Avaliacao com revisao"
+      - "APPROVAL: Autorizacao final"
+
+  handoff:
+    term: "Handoff"
+    definition: |
+      Transferencia de contexto e controle
+      de um agent para outro.
+    components:
+      - "handoff_to: agent-id"
+      - "context_transfer: [items]"
+
+  phase:
+    term: "Phase"
+    definition: |
+      Etapa do workflow que agrupa tasks
+      relacionadas e produz outputs especificos.
+    attributes:
+      - "agent (executor)"
+      - "task (acao)"
+      - "outputs (resultados)"
+      - "checkpoint (validacao)"
+
+  gate:
+    term: "Gate"
+    definition: |
+      Ponto de controle que valida qualidade
+      antes de permitir progresso.
+    types:
+      - "quality_gate"
+      - "architecture_guard"
+      - "human_checkpoint"
+
+# ============================================
+# PATTERN TERMS
+# ============================================
+patterns:
+  state_externalized:
+    term: "State Externalized (P2)"
+    definition: |
+      Padrao onde todo estado relevante e
+      persistido em arquivos, nao em memoria.
+    implementation: "STATE.yaml, metadata.yaml"
+
+  single_source_of_truth:
+    term: "Single Source of Truth (P6)"
+    definition: |
+      Cada informacao tem uma unica fonte
+      canonica; derivados sao gerados.
+    implementation: "expansion-packs/ → .claude/commands/"
+
+  parallelism_first:
+    term: "Parallelism First (P1)"
+    definition: |
+      Projetar assumindo execucao paralela
+      como default, nao excecao.
+    implementation: "Task tool com multiplas chamadas"
+
+  context_minimal:
+    term: "Context Minimal (P9)"
+    definition: |
+      Carregar apenas o contexto necessario
+      para a tarefa atual.
+    guideline: "<1000 tokens relevantes ideal"
+
+  ide_file_resolution:
+    term: "IDE-FILE-RESOLUTION"
+    definition: |
+      Header em agents que mapeia dependencies
+      para paths reais do sistema.
+    format: |
+      Dependencies map to expansion-packs/{system}/{type}/{name}
+
+# ============================================
+# TOOLING TERMS
+# ============================================
+tooling:
+  task_tool:
+    term: "Task Tool"
+    definition: |
+      Ferramenta Claude Code que lanca subagents
+      para tarefas complexas.
+    patterns:
+      - "Explore: Busca em codebase"
+      - "Plan: Planejamento"
+      - "general-purpose: Tarefas gerais"
+
+  ask_user_question:
+    term: "AskUserQuestion"
+    definition: |
+      Ferramenta para perguntar ao usuario
+      durante execucao.
+    features:
+      - "Multiple choice"
+      - "Multi-select"
+      - "Always has 'Other' option"
+
+  slash_command:
+    term: "Slash Command"
+    definition: |
+      Comando iniciado com / que expande
+      para um prompt completo.
+    format: "/{PREFIX}:tasks:{command-name}"
+    location: ".claude/commands/"
+
+  mcp_server:
+    term: "MCP Server"
+    definition: |
+      Model Context Protocol server que
+      expoe ferramentas adicionais.
+    config: "enabledMcpjsonServers"
+
+# ============================================
+# QUALITY TERMS
+# ============================================
+quality:
+  completeness_score:
+    term: "Completeness Score"
+    definition: |
+      Percentual de componentes implementados
+      vs total necessario.
+    target: ">= 95%"
+
+  consistency_score:
+    term: "Consistency Score"
+    definition: |
+      Percentual de referencias validas
+      e naming consistente.
+    target: "= 100%"
+
+  principles_adherence:
+    term: "Principles Adherence"
+    definition: |
+      Percentual de principios P1-P20
+      aplicados no sistema.
+    target: ">= 90%"
+
+  anti_pattern_avoidance:
+    term: "Anti-Pattern Avoidance"
+    definition: |
+      Verificacao de que anti-patterns
+      catalogados foram evitados.
+    target: "0 anti-patterns"
+
+# ============================================
+# WORKFLOW MODES
+# ============================================
+workflow_modes:
+  greenfield:
+    term: "Greenfield"
+    definition: "Criacao de novo sistema do zero"
+    characteristics: "Sem restricoes de legado"
+
+  brownfield:
+    term: "Brownfield"
+    definition: "Modificacao de sistema existente"
+    characteristics: "Rollback, backup, caution"
+
+  interactive:
+    term: "Interactive Mode"
+    definition: "Workflow com interacao humana"
+    trigger: "elicit: true"
+
+  batch:
+    term: "Batch Mode"
+    definition: "Execucao autonoma sem interacao"
+    trigger: "workflow-mode: batch"
+
+# ============================================
+# METADATA
+# ============================================
+metadata:
+  categories:
+    core_concepts: 4
+    components: 9
+    execution: 5
+    patterns: 5
+    tooling: 4
+    quality: 4
+    workflow_modes: 4
+
+  usage: |
+    Use este glossario para:
+    1. Entender termos do ecossistema
+    2. Comunicacao consistente
+    3. Onboarding de novos usuarios
+    4. Documentacao
+
+# ============================================
+# END OF GLOSSARY
+# ============================================

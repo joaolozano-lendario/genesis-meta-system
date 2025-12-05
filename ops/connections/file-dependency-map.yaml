@@ -1,0 +1,564 @@
+# GENESIS File Dependency Map
+# Propósito: Documentar todas as conexões entre arquivos do sistema
+# Criado: 2025-12-04
+# Atualizado: 2025-12-04
+# Story: 1.4 - SOPs Operacionais
+#
+# REGRA: Consultar ANTES de modificar qualquer arquivo
+# REGRA: Atualizar DEPOIS de criar/modificar arquivos
+#
+# Changelog:
+# v1.0.0 (2025-12-04): Initial version - Story 1.4
+
+version: "1.0.0"
+
+# =============================================================================
+# COMO LER ESTE MAPA
+# =============================================================================
+#
+# depends_on: Arquivos que ESTE arquivo precisa para funcionar
+# used_by: Arquivos/componentes que USAM este arquivo
+# criticality: low | medium | high | critical
+# breaking_change_risk: O que pode quebrar se modificar
+
+# =============================================================================
+# CONSCIÊNCIA DO SISTEMA (CRITICAL)
+# =============================================================================
+
+consciousness:
+  STATE.yaml:
+    path: "expansion-packs/meta-sistema/STATE.yaml"
+    criticality: "critical"
+    description: "Consciência do sistema - ler/atualizar toda sessão"
+
+    depends_on: []
+
+    used_by:
+      - "SOP-001-session-start.md"
+      - "SOP-002-generate-system.md"
+      - "SOP-003-resume-generation.md"
+      - "All development sessions"
+      - "CLAUDE.md"
+
+    breaking_change_risk:
+      - "Remover seção = perda de consciência"
+      - "Mudar estrutura = SOPs quebram"
+      - "Dados inválidos = estado inconsistente"
+
+    safe_changes:
+      - "Atualizar current.*"
+      - "Atualizar scores.*"
+      - "Adicionar a session_history"
+
+  CLAUDE.md:
+    path: "expansion-packs/meta-sistema/CLAUDE.md"
+    criticality: "critical"
+    description: "Documentação principal e regras do sistema"
+
+    depends_on:
+      - "STATE.yaml"
+
+    used_by:
+      - "Claude Code IDE"
+      - "All sessions"
+
+    breaking_change_risk:
+      - "Remover seção = comportamento undefined"
+
+# =============================================================================
+# TEMPLATES (HIGH)
+# =============================================================================
+
+templates:
+  claude-md-template.md:
+    path: "templates/system-output/claude-md-template.md"
+    criticality: "high"
+    description: "Template para gerar CLAUDE.md de sistemas"
+
+    depends_on:
+      - "knowledge/component-patterns.yaml"
+
+    used_by:
+      - "SOP-002 Phase 6"
+      - "@component-generator agent"
+
+    breaking_change_risk:
+      - "Remover seção = sistemas gerados incompletos"
+      - "Mudar placeholders = geração falha"
+
+  agent-template.md:
+    path: "templates/system-output/agent-template.md"
+    criticality: "high"
+    description: "Template para gerar agents"
+
+    depends_on:
+      - "knowledge/agent-personas.yaml"
+
+    used_by:
+      - "SOP-002 Phase 3"
+      - "@component-generator agent"
+      - "tasks/generate-agents.md"
+
+    breaking_change_risk:
+      - "Remover IDE-FILE-RESOLUTION = agents não funcionam"
+      - "Remover devLoadAlwaysFiles = context loading falha"
+
+  task-template.md:
+    path: "templates/system-output/task-template.md"
+    criticality: "high"
+    description: "Template para gerar tasks"
+
+    depends_on: []
+
+    used_by:
+      - "SOP-002 Phase 5"
+      - "@component-generator agent"
+      - "tasks/generate-tasks.md"
+
+  workflow-template.yaml:
+    path: "templates/system-output/workflow-template.yaml"
+    criticality: "high"
+    description: "Template para gerar workflows"
+
+    depends_on:
+      - "knowledge/workflow-patterns.yaml"
+
+    used_by:
+      - "SOP-002 Phase 4"
+      - "@system-architect agent"
+
+  config-template.yaml:
+    path: "templates/system-output/config-template.yaml"
+    criticality: "medium"
+    description: "Template para gerar config.yaml"
+
+    depends_on: []
+
+    used_by:
+      - "SOP-002 Phase 6"
+
+  settings-template.json:
+    path: "templates/system-output/settings-template.json"
+    criticality: "medium"
+    description: "Template para gerar settings.local.json"
+
+    depends_on: []
+
+    used_by:
+      - "SOP-002 Phase 6"
+
+# =============================================================================
+# KNOWLEDGE BASE (HIGH)
+# =============================================================================
+
+knowledge:
+  domain-types.yaml:
+    path: "knowledge/domain-types.yaml"
+    criticality: "high"
+    description: "Classificação de tipos de domínio"
+
+    depends_on: []
+
+    used_by:
+      - "SOP-002 Phase 1 (Classification)"
+      - "@domain-analyst agent"
+      - "tasks/classify-domain.md"
+
+    breaking_change_risk:
+      - "Remover tipo = classificação falha"
+      - "Mudar características = padrões errados selecionados"
+
+  component-patterns.yaml:
+    path: "knowledge/component-patterns.yaml"
+    criticality: "high"
+    description: "Padrões de componentes por tipo de sistema"
+
+    depends_on:
+      - "domain-types.yaml"
+
+    used_by:
+      - "SOP-002 Phase 2 (Structure)"
+      - "@system-architect agent"
+      - "templates/*"
+
+  agent-personas.yaml:
+    path: "knowledge/agent-personas.yaml"
+    criticality: "high"
+    description: "Archetypes de personas para agents"
+
+    depends_on:
+      - "domain-types.yaml"
+
+    used_by:
+      - "SOP-002 Phase 3 (Agents)"
+      - "templates/agent-template.md"
+      - "@component-generator agent"
+
+  workflow-patterns.yaml:
+    path: "knowledge/workflow-patterns.yaml"
+    criticality: "high"
+    description: "Padrões de workflow por tipo de domínio"
+
+    depends_on:
+      - "domain-types.yaml"
+
+    used_by:
+      - "SOP-002 Phase 4 (Workflows)"
+      - "templates/workflow-template.yaml"
+      - "@system-architect agent"
+
+  anti-patterns.yaml:
+    path: "knowledge/anti-patterns.yaml"
+    criticality: "medium"
+    description: "Padrões a evitar na geração"
+
+    depends_on: []
+
+    used_by:
+      - "All generation phases"
+      - "hooks/post-generate-check.sh"
+      - "Quality validation"
+
+  checklist-patterns.yaml:
+    path: "knowledge/checklist-patterns.yaml"
+    criticality: "medium"
+    description: "Padrões de checklists por tipo"
+
+    depends_on: []
+
+    used_by:
+      - "SOP-002 Phase 6"
+      - "@component-generator agent"
+
+  decomposition-rules.yaml:
+    path: "knowledge/decomposition-rules.yaml"
+    criticality: "medium"
+    description: "Regras de decomposição de domínios"
+
+    depends_on:
+      - "domain-types.yaml"
+
+    used_by:
+      - "@domain-analyst agent"
+      - "SOP-002 Phase 1-2"
+
+  principles-reference.md:
+    path: "knowledge/principles-reference.md"
+    criticality: "high"
+    description: "Referência completa dos princípios P1-P20"
+
+    depends_on: []
+
+    used_by:
+      - "All SOPs"
+      - "never-forget.md"
+      - "Quality validation"
+
+  glossary.yaml:
+    path: "knowledge/glossary.yaml"
+    criticality: "low"
+    description: "Glossário de termos GENESIS"
+
+    depends_on: []
+
+    used_by:
+      - "Documentation"
+      - "Onboarding"
+
+# =============================================================================
+# EXAMPLES (REFERENCE)
+# =============================================================================
+
+examples:
+  mmos-as-reference.yaml:
+    path: "knowledge/examples/mmos-as-reference.yaml"
+    criticality: "medium"
+    description: "MMOS como referência de COGNITIVE domain"
+
+    depends_on: []
+
+    used_by:
+      - "SOP-002 quando domain=COGNITIVE"
+      - "@domain-analyst agent"
+
+  sintetica-as-reference.yaml:
+    path: "knowledge/examples/sintetica-as-reference.yaml"
+    criticality: "medium"
+    description: "Sintetica como referência de CREATIVE domain"
+
+    depends_on: []
+
+    used_by:
+      - "SOP-002 quando domain=CREATIVE"
+      - "@domain-analyst agent"
+
+  aios-as-reference.yaml:
+    path: "knowledge/examples/aios-as-reference.yaml"
+    criticality: "medium"
+    description: "AIOS como referência de OPERATIONAL domain"
+
+    depends_on: []
+
+    used_by:
+      - "SOP-002 quando domain=OPERATIONAL"
+      - "@domain-analyst agent"
+
+# =============================================================================
+# HOOKS (HIGH)
+# =============================================================================
+
+hooks:
+  install-hooks.sh:
+    path: "hooks/install-hooks.sh"
+    criticality: "high"
+    description: "Instalador de hooks"
+
+    depends_on: []
+
+    used_by:
+      - "Initial setup"
+      - "SOP-004 (Troubleshooting)"
+
+  pre-commit-validate.sh:
+    path: "hooks/pre-commit-validate.sh"
+    criticality: "high"
+    description: "Validação de estrutura GENESIS em commits"
+
+    depends_on:
+      - "STATE.yaml"
+      - "templates/*"
+
+    used_by:
+      - "git commit"
+      - "Quality gates"
+
+  post-generate-check.sh:
+    path: "hooks/post-generate-check.sh"
+    criticality: "critical"
+    description: "Validação de sistemas gerados"
+
+    depends_on:
+      - "knowledge/anti-patterns.yaml"
+
+    used_by:
+      - "SOP-002 Phase 8"
+      - "never-forget.md rule #7"
+
+# =============================================================================
+# OPERATIONS (HIGH)
+# =============================================================================
+
+operations:
+  README.md:
+    path: "ops/README.md"
+    criticality: "medium"
+    description: "Documentação do Operations Center"
+
+    depends_on: []
+
+    used_by:
+      - "Navigation"
+      - "Onboarding"
+
+  SOP-001-session-start.md:
+    path: "ops/sops/SOP-001-session-start.md"
+    criticality: "high"
+    description: "Protocolo de início de sessão"
+
+    depends_on:
+      - "STATE.yaml"
+      - "never-forget.md"
+
+    used_by:
+      - "EVERY session start"
+
+  SOP-002-generate-system.md:
+    path: "ops/sops/SOP-002-generate-system.md"
+    criticality: "critical"
+    description: "Procedimento completo de geração"
+
+    depends_on:
+      - "STATE.yaml"
+      - "All knowledge files"
+      - "All templates"
+      - "hooks/post-generate-check.sh"
+
+    used_by:
+      - "System generation"
+      - "/GENESIS:tasks:generate-system"
+
+  SOP-003-resume-generation.md:
+    path: "ops/sops/SOP-003-resume-generation.md"
+    criticality: "high"
+    description: "Retomada de geração interrompida"
+
+    depends_on:
+      - "STATE.yaml"
+      - "SOP-002"
+
+    used_by:
+      - "Interrupted generations"
+
+  SOP-004-troubleshooting.md:
+    path: "ops/sops/SOP-004-troubleshooting.md"
+    criticality: "high"
+    description: "Guia de resolução de problemas"
+
+    depends_on: []
+
+    used_by:
+      - "When things break"
+      - "All SOPs on failure"
+
+  never-forget.md:
+    path: "ops/checklists/never-forget.md"
+    criticality: "critical"
+    description: "Regras absolutas do sistema"
+
+    depends_on:
+      - "knowledge/principles-reference.md"
+
+    used_by:
+      - "SOP-001 (obrigatório)"
+      - "All sessions"
+      - "Quality mindset"
+
+  file-dependency-map.yaml:
+    path: "ops/connections/file-dependency-map.yaml"
+    criticality: "high"
+    description: "ESTE ARQUIVO - mapa de dependências"
+
+    depends_on: []
+
+    used_by:
+      - "SOP-001"
+      - "Any file modification"
+
+    note: "SEMPRE atualizar quando criar/modificar arquivos GENESIS"
+
+# =============================================================================
+# AGENTS (HIGH)
+# =============================================================================
+
+agents:
+  meta-orchestrator.md:
+    path: "agents/meta-orchestrator.md"
+    criticality: "high"
+    description: "Orquestrador principal do pipeline"
+
+    depends_on:
+      - "All other agents"
+      - "SOP-002"
+      - "workflows/main-workflow.yaml"
+
+    used_by:
+      - "/GENESIS:tasks:generate-system"
+      - "Main pipeline"
+
+  domain-analyst.md:
+    path: "agents/domain-analyst.md"
+    criticality: "high"
+    description: "Classificação de domínios"
+
+    depends_on:
+      - "knowledge/domain-types.yaml"
+      - "knowledge/decomposition-rules.yaml"
+
+    used_by:
+      - "SOP-002 Phase 0-1"
+      - "@meta-orchestrator"
+
+  system-architect.md:
+    path: "agents/system-architect.md"
+    criticality: "high"
+    description: "Design de arquitetura"
+
+    depends_on:
+      - "knowledge/component-patterns.yaml"
+      - "knowledge/workflow-patterns.yaml"
+
+    used_by:
+      - "SOP-002 Phase 2, 4"
+      - "@meta-orchestrator"
+
+  component-generator.md:
+    path: "agents/component-generator.md"
+    criticality: "high"
+    description: "Geração de componentes"
+
+    depends_on:
+      - "templates/*"
+      - "knowledge/agent-personas.yaml"
+
+    used_by:
+      - "SOP-002 Phase 3, 5, 6"
+      - "@meta-orchestrator"
+
+  system-validator.md:
+    path: "agents/system-validator.md"
+    criticality: "high"
+    description: "Validação de sistemas gerados"
+
+    depends_on:
+      - "hooks/post-generate-check.sh"
+      - "knowledge/anti-patterns.yaml"
+      - "checklists/completeness-checklist.md"
+
+    used_by:
+      - "SOP-002 Phase 8"
+      - "@meta-orchestrator"
+
+# =============================================================================
+# BACKLOG (MEDIUM)
+# =============================================================================
+
+backlog:
+  epic-01-core-foundation.md:
+    path: "BACKLOG/epic-01-core-foundation.md"
+    criticality: "medium"
+    description: "Epic atual em desenvolvimento"
+
+    depends_on:
+      - "STATE.yaml"
+
+    used_by:
+      - "Development sessions"
+      - "Progress tracking"
+
+# =============================================================================
+# OUTPUT LOCATIONS
+# =============================================================================
+
+outputs:
+  generated_systems:
+    path: "outputs/systems/{slug}/"
+    criticality: "varies"
+    description: "Sistemas gerados pelo GENESIS"
+
+    depends_on:
+      - "SOP-002 completion"
+
+    used_by:
+      - "End users"
+      - "Deployment"
+
+# =============================================================================
+# EXTERNAL DEPENDENCIES
+# =============================================================================
+
+external:
+  outputs_meta_sistema:
+    path: "outputs/meta-sistema/"
+    criticality: "high"
+    description: "Análises e documentação de referência"
+
+    files:
+      - "03-principios/PRINCIPIOS-METAPRINCIPIOS.md"
+      - "07-taxonomia/TAXONOMIA-COMPLETA-COMPONENTES.md"
+      - "09-implementacao/PRD.md"
+      - "MATRIZ-VERIFICACAO-EXAUSTIVA.md"
+
+    used_by:
+      - "knowledge/*.yaml (derivado de)"
+      - "Development decisions"
+      - "Troubleshooting reference"

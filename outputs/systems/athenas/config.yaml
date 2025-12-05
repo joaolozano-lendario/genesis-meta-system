@@ -1,0 +1,219 @@
+# ============================================
+# ATHENAS - Configuration File
+# ============================================
+# Sistema Oráculo de Arquitetura de Frameworks
+# Version: 2.0.0
+# ============================================
+
+# System Identity
+system:
+  name: "ATHENAS"
+  slug: "athenas"
+  version: "2.0.0"
+  type: "COGNITIVE"
+  description: "Sistema Oráculo de Arquitetura de Frameworks"
+  tagline: "Forjando clareza a partir do caos"
+
+# Paths
+paths:
+  root: "outputs/systems/athenas"
+  agents: "outputs/systems/athenas/agents"
+  tasks: "outputs/systems/athenas/tasks"
+  knowledge: "outputs/systems/athenas/knowledge"
+  workflows: "outputs/systems/athenas/workflows"
+  templates: "outputs/systems/athenas/templates"
+  checklists: "outputs/systems/athenas/checklists"
+  slash_commands: ".claude/commands/ATHENAS"
+  skills: ".claude/skills"
+  outputs: "outputs/frameworks"
+
+# Slash Commands
+slash_commands:
+  prefix: "ATHENAS"
+
+  tasks:
+    - id: "forge-framework"
+      description: "Forjar framework completo (pipeline inteiro)"
+      file: "tasks/forge-framework.md"
+
+    - id: "diagnose-brief"
+      description: "Apenas diagnóstico (OP-1)"
+      file: "tasks/diagnose-brief.md"
+
+    - id: "audit-framework"
+      description: "Auditar framework existente"
+      file: "tasks/audit-framework.md"
+
+    - id: "list-archetypes"
+      description: "Listar os 9 arquétipos"
+      file: "tasks/list-archetypes.md"
+
+    - id: "show-archetype"
+      description: "Ver detalhes de um arquétipo"
+      file: "tasks/show-archetype.md"
+
+    - id: "check-status"
+      description: "Verificar status do pipeline"
+      file: "tasks/check-status.md"
+
+    - id: "export-framework"
+      description: "Exportar framework em formatos"
+      file: "tasks/export-framework.md"
+
+  agents:
+    - id: "athenas-orchestrator"
+      description: "Orquestrador principal ATHENAS"
+      file: "agents/athenas-orchestrator.md"
+
+# Agents Configuration
+agents:
+  orchestrator:
+    id: "athenas-orchestrator"
+    name: "ATHENAS Orchestrator"
+    role: "Coordena todo o pipeline de forja"
+
+  specialists:
+    - id: "decoder"
+      name: "Decoder"
+      role: "Decodificação estrutural (OP-1)"
+      archetype: "O Cientista Cognitivo"
+      phase: "OP-1"
+
+    - id: "architect"
+      name: "Architect"
+      role: "Arquitetura generativa (OP-2)"
+      archetype: "O Engenheiro de Sistemas"
+      phase: "OP-2"
+
+    - id: "forger"
+      name: "Forger"
+      role: "Forjamento antifrágil (OP-3)"
+      archetype: "O Estrategista Lean"
+      phase: "OP-3"
+
+    - id: "crystallizer"
+      name: "Crystallizer"
+      role: "Cristalização didática (OP-4)"
+      archetype: "O Validador Cético"
+      phase: "OP-4"
+
+# Workflow Configuration
+workflow:
+  main: "forge-framework"
+
+  operations:
+    - id: "OP-1"
+      name: "DECODIFICAÇÃO"
+      agent: "decoder"
+      gate: "G1"
+      checkpoint: true
+
+    - id: "OP-2"
+      name: "ARQUITETURA"
+      agent: "architect"
+      gate: "G2"
+      checkpoint: true
+
+    - id: "OP-3"
+      name: "FORJAMENTO"
+      agent: "forger"
+      gate: "G3"
+      checkpoint: true
+
+    - id: "OP-4"
+      name: "CRISTALIZAÇÃO"
+      agent: "crystallizer"
+      gate: "G4"
+      checkpoint: true
+
+  gates:
+    G1:
+      name: "Diagnostic Gate"
+      required_outputs:
+        - "diagnostic.yaml"
+      validation: "checklists/g1-diagnostic-gate.md"
+
+    G2:
+      name: "Architecture Gate"
+      required_outputs:
+        - "framework-v0.1.md"
+      validation: "checklists/g2-architecture-gate.md"
+
+    G3:
+      name: "Forge Gate"
+      required_outputs:
+        - "framework-v0.9.md"
+      validation: "checklists/g3-forge-gate.md"
+
+    G4:
+      name: "Quality Gate"
+      required_outputs:
+        - "framework-v1.0.md"
+      validation: "checklists/g4-quality-gate.md"
+
+# Knowledge Files
+knowledge:
+  values: "knowledge/values-hierarchy.yaml"
+  archetypes: "knowledge/archetypes-catalog.yaml"
+  structure: "knowledge/framework-structure.yaml"
+  stress_tests: "knowledge/stress-tests.yaml"
+  elicitation: "knowledge/elicitation-patterns.yaml"
+
+# Quality Configuration
+quality:
+  rubric:
+    criteria:
+      - "Clareza"
+      - "Coerência"
+      - "Completude"
+      - "Acionabilidade"
+      - "Mensurabilidade"
+      - "Adaptabilidade"
+      - "Resiliência"
+      - "Ergonomia"
+      - "Alinhamento"
+    scale: [1, 2, 3, 4, 5]
+    passing_score: 4.0
+
+  stress_tests:
+    - "Teste de Ambiguidade"
+    - "Teste de Colapso de Restrição"
+    - "Teste de Consequência Invertida"
+    - "Teste de Dilúvio de Dados"
+
+# Output Configuration
+output:
+  framework:
+    sections: 13
+    format: "markdown"
+    template: "templates/framework-output/framework-template.md"
+
+  naming:
+    pattern: "FW-{ARCHETYPE}-{DATE}-{SEQ}"
+    date_format: "YYYYMMDD"
+
+# Permissions (for settings.local.json)
+permissions:
+  allow:
+    - "Skill(athenas-core)"
+    - "WebSearch"
+    - "WebFetch(domain:*.md)"
+  deny: []
+  ask: []
+
+# Hooks
+hooks:
+  pre_forge: []
+  post_forge:
+    - "validate_structure"
+    - "update_state"
+  pre_gate: []
+  post_gate:
+    - "log_decision"
+
+# Feature Flags
+features:
+  extended_thinking: true
+  parallel_tasks: false  # COGNITIVE systems are sequential
+  todo_tracking: true
+  user_checkpoints: true

@@ -1,0 +1,216 @@
+# Domain Types Knowledge Base
+# ===========================
+
+domain_types:
+  COGNITIVE:
+    description: |
+      Domains focused on deep understanding, analysis, and synthesis of
+      complex subjects. Typically involve psychology, identity, patterns,
+      and require triangulation of information.
+
+    indicators:
+      - "Deep understanding of person/subject"
+      - "Pattern recognition and analysis"
+      - "Psychological or behavioral modeling"
+      - "Knowledge synthesis"
+      - "Triangulation of information"
+
+    examples:
+      - "MMOS (Mind Mapper Operating System)"
+      - "Research analysis systems"
+      - "Psychometric profiling"
+      - "Cognitive modeling"
+
+    phase_template:
+      - understand
+      - collect
+      - analyze_deep
+      - synthesize
+      - implement
+      - validate
+
+    characteristics:
+      emphasis: "analyze"
+      checkpoint_frequency: "frequent"
+      parallelism: "limited"
+      validation_rigor: "high"
+
+  CREATIVE:
+    description: |
+      Domains focused on creating original content, experiences, or designs.
+      Prioritize ideation, craft, and aesthetic quality. Value creative
+      freedom while maintaining structure.
+
+    indicators:
+      - "Creating original content"
+      - "Design and aesthetics"
+      - "Storytelling and narrative"
+      - "User experiences"
+      - "Creative output"
+
+    examples:
+      - "Sintetica Factory"
+      - "Design systems"
+      - "Content creation"
+      - "Experience design"
+
+    phase_template:
+      - discover
+      - conceive
+      - craft
+      - build
+      - qa
+      - deploy
+
+    characteristics:
+      emphasis: "conceive_craft"
+      checkpoint_frequency: "minimal"
+      parallelism: "high"
+      validation_rigor: "moderate"
+
+  TECHNICAL:
+    description: |
+      Domains focused on building and implementing technical systems.
+      Prioritize architecture, implementation quality, and testing.
+      Require structured approach to development.
+
+    indicators:
+      - "Building software/systems"
+      - "Technical implementation"
+      - "Architecture design"
+      - "Code quality"
+      - "Infrastructure"
+
+    examples:
+      - "AIOS (AI-Orchestrated System)"
+      - "Development frameworks"
+      - "DevOps systems"
+      - "API platforms"
+
+    phase_template:
+      - analyze
+      - plan
+      - architect
+      - implement
+      - test
+      - deploy
+
+    characteristics:
+      emphasis: "implement_test"
+      checkpoint_frequency: "per_deliverable"
+      parallelism: "medium"
+      validation_rigor: "high"
+
+  OPERATIONAL:
+    description: |
+      Domains focused on repeatable processes, metrics, and optimization.
+      Prioritize efficiency, measurement, and continuous improvement.
+      Data-driven decision making.
+
+    indicators:
+      - "Repeatable processes"
+      - "Metrics and KPIs"
+      - "Process optimization"
+      - "Workflow automation"
+      - "Operations management"
+
+    examples:
+      - "Growth OS"
+      - "Operations systems"
+      - "Process automation"
+      - "Analytics platforms"
+
+    phase_template:
+      - define
+      - collect
+      - analyze
+      - optimize
+      - execute
+      - measure
+
+    characteristics:
+      emphasis: "collect_measure"
+      checkpoint_frequency: "metric_based"
+      parallelism: "high"
+      validation_rigor: "data_driven"
+
+  HYBRID:
+    description: |
+      Domains that combine characteristics of multiple types.
+      Require careful balance between different emphases.
+      Common in complex, real-world systems.
+
+    indicators:
+      - "Multiple domain characteristics"
+      - "Complex requirements spanning types"
+      - "Needs analysis AND creation"
+      - "Technical AND operational needs"
+
+    examples:
+      - "Meta-Sistema (COGNITIVE + TECHNICAL)"
+      - "Product development systems"
+      - "Research + Implementation systems"
+
+    determination:
+      - "Identify primary type based on core transformation"
+      - "Identify secondary type based on supporting needs"
+      - "Merge phase templates appropriately"
+      - "Use more rigorous checkpoint frequency"
+
+# Classification Decision Tree
+classification_logic:
+  step_1:
+    question: "Does domain involve deep understanding of person/subject?"
+    if_yes: "Consider COGNITIVE as primary"
+    if_no: "Continue to step 2"
+
+  step_2:
+    question: "Does domain involve creating original content/experiences?"
+    if_yes: "Consider CREATIVE as primary"
+    if_no: "Continue to step 3"
+
+  step_3:
+    question: "Does domain involve building/implementing systems?"
+    if_yes: "Consider TECHNICAL as primary"
+    if_no: "Continue to step 4"
+
+  step_4:
+    question: "Does domain involve repeatable processes and metrics?"
+    if_yes: "Consider OPERATIONAL as primary"
+    if_no: "Review requirements - may need clarification"
+
+  step_5:
+    question: "Do multiple conditions match?"
+    if_yes: "Type is HYBRID - specify primary and secondary"
+    if_no: "Use the single matching type"
+
+# Type-specific agent patterns
+agent_patterns:
+  COGNITIVE:
+    required:
+      - "orchestrator"
+      - "researcher"
+      - "analyst"
+      - "synthesizer"
+      - "validator"
+
+  CREATIVE:
+    required:
+      - "orchestrator"
+      - "conceiver"
+      - "crafter"
+      - "reviewer"
+
+  TECHNICAL:
+    required:
+      - "orchestrator"
+      - "architect"
+      - "developer"
+      - "tester"
+
+  OPERATIONAL:
+    required:
+      - "orchestrator"
+      - "process-designer"
+      - "executor"
+      - "measurer"

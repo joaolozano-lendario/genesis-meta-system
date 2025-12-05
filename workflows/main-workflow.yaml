@@ -1,0 +1,259 @@
+# Main Workflow: Meta-Sistema Generation Pipeline
+# ================================================
+
+workflow:
+  id: main-workflow
+  name: "Meta-Sistema Generation Workflow"
+  description: "Complete pipeline to generate Claude Code Native systems"
+  type: greenfield
+  entry_point: meta-orchestrator
+
+# Full sequence of phases, gates, and checkpoints
+sequence:
+  # ============================================
+  # PHASE 0: INTERPRET
+  # ============================================
+  - phase: "interpret"
+    id: "phase-0"
+    name: "Interpret Domain Brief"
+    agent: "domain-analyst"
+    task: "tasks/00-interpret/interpret-domain-brief.md"
+    outputs:
+      - ".meta-sistema/interpret/parsed_brief.yaml"
+      - ".meta-sistema/interpret/gaps_identified.yaml"
+      - ".meta-sistema/interpret/clarifications.yaml"
+    human_checkpoint: true
+    checkpoint_type: "REVIEW"
+    checkpoint_question: "Is my understanding of your domain correct?"
+
+  - gate:
+      id: "G0"
+      name: "UNDERSTANDING"
+      requirements:
+        - field: "parsed_brief.name"
+          condition: "not_empty"
+        - field: "parsed_brief.description"
+          condition: "not_empty"
+        - field: "parsed_brief.core_transformation"
+          condition: "not_empty"
+      on_fail: "block"
+
+  # ============================================
+  # PHASE 1: CLASSIFY
+  # ============================================
+  - phase: "classify"
+    id: "phase-1"
+    name: "Classify Domain"
+    agent: "domain-analyst"
+    task: "tasks/01-classify/classify-domain.md"
+    inputs:
+      - ".meta-sistema/interpret/parsed_brief.yaml"
+    outputs:
+      - ".meta-sistema/classify/domain_classification.yaml"
+      - ".meta-sistema/classify/complexity_assessment.yaml"
+      - ".meta-sistema/classify/risk_assessment.yaml"
+      - ".meta-sistema/classify/depth_calculation.yaml"
+    human_checkpoint: true
+    checkpoint_type: "GO_NO_GO"
+    checkpoint_question: "Do you approve this domain classification?"
+
+  - gate:
+      id: "G1"
+      name: "CLASSIFICATION"
+      requirements:
+        - field: "domain_classification.primary_type"
+          condition: "not_empty"
+        - field: "depth_calculation.total_phases"
+          condition: "gte:3"
+      on_fail: "block"
+
+  # ============================================
+  # PHASE 2: STRUCTURE
+  # ============================================
+  - phase: "structure"
+    id: "phase-2"
+    name: "Design Structure"
+    agent: "system-architect"
+    task: "tasks/02-structure/design-structure.md"
+    inputs:
+      - ".meta-sistema/classify/domain_classification.yaml"
+      - ".meta-sistema/classify/depth_calculation.yaml"
+    outputs:
+      - ".meta-sistema/structure/phases.yaml"
+      - ".meta-sistema/structure/sub_phases.yaml"
+      - ".meta-sistema/structure/gates.yaml"
+
+  - gate:
+      id: "G2"
+      name: "STRUCTURE"
+      requirements:
+        - field: "phases"
+          condition: "array_not_empty"
+        - field: "gates"
+          condition: "array_not_empty"
+      on_fail: "block"
+
+  # ============================================
+  # PHASE 3: AGENTS
+  # ============================================
+  - phase: "agents"
+    id: "phase-3"
+    name: "Define Agents"
+    agent: "system-architect"
+    task: "tasks/02-structure/define-agents.md"
+    inputs:
+      - ".meta-sistema/structure/phases.yaml"
+      - ".meta-sistema/classify/domain_classification.yaml"
+    outputs:
+      - ".meta-sistema/structure/agents.yaml"
+    human_checkpoint: true
+    checkpoint_type: "REVIEW"
+    checkpoint_question: "Are these the right agents for your system?"
+
+  - gate:
+      id: "G3"
+      name: "AGENTS"
+      requirements:
+        - field: "agents"
+          condition: "array_not_empty"
+        - field: "agents.orchestrator"
+          condition: "exists"
+      on_fail: "block"
+
+  # ============================================
+  # PHASE 4: WORKFLOWS
+  # ============================================
+  - phase: "workflows"
+    id: "phase-4"
+    name: "Design Workflows"
+    agent: "system-architect"
+    task: "tasks/02-structure/design-workflows.md"
+    inputs:
+      - ".meta-sistema/structure/phases.yaml"
+      - ".meta-sistema/structure/agents.yaml"
+    outputs:
+      - ".meta-sistema/structure/workflows.yaml"
+
+  - gate:
+      id: "G4"
+      name: "WORKFLOWS"
+      requirements:
+        - field: "workflows.main"
+          condition: "exists"
+        - field: "workflows.main.sequence"
+          condition: "array_not_empty"
+      on_fail: "block"
+
+  # ============================================
+  # PHASE 5: TASKS
+  # ============================================
+  - phase: "tasks"
+    id: "phase-5"
+    name: "Define Tasks"
+    agent: "component-generator"
+    task: "tasks/07-generate/define-tasks.md"
+    inputs:
+      - ".meta-sistema/structure/phases.yaml"
+      - ".meta-sistema/structure/agents.yaml"
+    outputs:
+      - ".meta-sistema/structure/tasks.yaml"
+
+  - gate:
+      id: "G5"
+      name: "TASKS"
+      requirements:
+        - field: "tasks"
+          condition: "array_not_empty"
+      on_fail: "block"
+
+  # ============================================
+  # PHASE 6: SUPPORT
+  # ============================================
+  - phase: "support"
+    id: "phase-6"
+    name: "Create Support Files"
+    agent: "component-generator"
+    task: "tasks/07-generate/create-support.md"
+    inputs:
+      - ".meta-sistema/structure/tasks.yaml"
+    outputs:
+      - ".meta-sistema/structure/templates.yaml"
+      - ".meta-sistema/structure/checklists.yaml"
+      - ".meta-sistema/structure/knowledge.yaml"
+
+  - gate:
+      id: "G6"
+      name: "SUPPORT"
+      requirements: []
+      on_fail: "warn"
+
+  # ============================================
+  # PHASE 7: GENERATE
+  # ============================================
+  - phase: "generate"
+    id: "phase-7"
+    name: "Generate System"
+    agent: "component-generator"
+    task: "tasks/07-generate/generate-all.md"
+    inputs:
+      - ".meta-sistema/structure/"
+    outputs:
+      - "outputs/systems/{slug}/"
+
+  - gate:
+      id: "G7"
+      name: "GENERATION"
+      requirements:
+        - field: "outputs/systems/{slug}/CLAUDE.md"
+          condition: "file_exists"
+        - field: "outputs/systems/{slug}/agents/"
+          condition: "directory_not_empty"
+      on_fail: "block"
+
+  # ============================================
+  # PHASE 8: VALIDATE
+  # ============================================
+  - phase: "validate"
+    id: "phase-8"
+    name: "Validate System"
+    agent: "system-validator"
+    task: "tasks/08-validate/validate-system.md"
+    inputs:
+      - "outputs/systems/{slug}/"
+    outputs:
+      - ".meta-sistema/validate/completeness_report.yaml"
+      - ".meta-sistema/validate/consistency_report.yaml"
+      - ".meta-sistema/validate/principles_report.yaml"
+      - ".meta-sistema/validate/system_summary.md"
+    human_checkpoint: true
+    checkpoint_type: "APPROVAL"
+    checkpoint_question: "Do you approve delivery of this system?"
+
+  - gate:
+      id: "G8"
+      name: "VALIDATION"
+      requirements:
+        - field: "completeness_score"
+          condition: "gte:95"
+        - field: "consistency_score"
+          condition: "equals:100"
+        - field: "principles_score"
+          condition: "gte:90"
+      on_fail: "block"
+
+# ============================================
+# COMPLETION
+# ============================================
+completion:
+  on_success:
+    message: "System generated successfully!"
+    outputs:
+      - "outputs/systems/{slug}/"
+      - ".meta-sistema/validate/system_summary.md"
+
+  on_failure:
+    message: "System generation failed at gate {failed_gate}"
+    recovery:
+      - "Review gate requirements"
+      - "Fix issues identified"
+      - "Resume from failed phase"

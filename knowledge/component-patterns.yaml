@@ -1,0 +1,502 @@
+# ============================================
+# GENESIS - Component Patterns Knowledge Base
+# ============================================
+# Catalogo completo de componentes de sistemas Claude Code Native
+# Destilado de: AIOS, MMOS, Sintetica Factory, Growth-OS
+# ============================================
+
+version: "1.0.0"
+last_updated: "2025-12-04"
+total_components: 35
+
+# ============================================
+# CATEGORIA: CONFIGURATION
+# ============================================
+configuration:
+  - id: "COMP-001"
+    name: "CLAUDE.md"
+    type: "configuration"
+    priority: "critical"
+    description: "Arquivo principal de regras do projeto para Claude Code"
+    required_sections:
+      - "Overview"
+      - "Agent System"
+      - "Technical Philosophy"
+      - "Anti-Patterns"
+      - "Framework Structure"
+    location: ".claude/CLAUDE.md"
+    notes: "Deve ser economico - <3000 tokens ideal"
+
+  - id: "COMP-002"
+    name: "settings.local.json"
+    type: "configuration"
+    priority: "critical"
+    description: "Permissoes granulares de ferramentas"
+    schema:
+      permissions:
+        allow: ["Tool:*", "Tool(domain:X)"]
+        deny: []
+        ask: []
+      enableAllProjectMcpServers: boolean
+      enabledMcpjsonServers: ["server1"]
+    location: ".claude/settings.local.json"
+    notes: "Wildcard patterns suportados"
+
+  - id: "COMP-003"
+    name: "config.yaml"
+    type: "configuration"
+    priority: "high"
+    description: "Configuracao especifica do sistema"
+    sections:
+      - system_identity
+      - paths
+      - slash_commands
+      - agents
+      - workflows
+      - knowledge
+      - hooks
+      - permissions
+    location: "expansion-packs/{system}/config.yaml"
+
+  - id: "COMP-004"
+    name: "STATE.yaml"
+    type: "state"
+    priority: "critical"
+    description: "Estado atual do sistema - consciencia persistente"
+    sections:
+      - system
+      - current
+      - components
+      - milestones
+      - scores
+      - session_history
+    location: "expansion-packs/{system}/STATE.yaml"
+    notes: "SEMPRE ler primeiro em qualquer sessao"
+
+# ============================================
+# CATEGORIA: AGENTS
+# ============================================
+agents:
+  - id: "COMP-005"
+    name: "Orchestrator Agent"
+    type: "agent"
+    priority: "critical"
+    description: "Agent central que coordena o pipeline"
+    required_in: ["all_systems"]
+    responsibilities:
+      - "Coordenar fases do pipeline"
+      - "Gerenciar state"
+      - "Fazer handoffs entre agents"
+      - "Manter consciencia do progresso"
+    pattern: "Always active, delegates to specialists"
+
+  - id: "COMP-006"
+    name: "Specialist Agent"
+    type: "agent"
+    priority: "high"
+    description: "Agent especializado em uma area do dominio"
+    structure:
+      - "IDE-FILE-RESOLUTION header"
+      - "activation-instructions"
+      - "agent block (name, id, title, whenToUse)"
+      - "persona block (role, style, identity, focus)"
+      - "core_principles"
+      - "commands"
+      - "dependencies"
+    pattern: "Activated via @agent-name, executes via *commands"
+
+  - id: "COMP-007"
+    name: "Validator Agent"
+    type: "agent"
+    priority: "high"
+    description: "Agent que valida qualidade de outputs"
+    responsibilities:
+      - "Executar checklists"
+      - "Validar contra criterios"
+      - "Reportar gaps"
+      - "Gate de qualidade"
+    pattern: "Roda ao final de fases"
+
+  - id: "COMP-008"
+    name: "Meta Agent"
+    type: "agent"
+    priority: "medium"
+    description: "Agent que observa e evolui o sistema"
+    responsibilities:
+      - "Capturar patterns"
+      - "Documentar learnings"
+      - "Propor melhorias"
+    examples:
+      - "evolution (Sintetica)"
+      - "analyst (AIOS)"
+
+# ============================================
+# CATEGORIA: TASKS
+# ============================================
+tasks:
+  - id: "COMP-009"
+    name: "Task with Elicitation"
+    type: "task"
+    priority: "critical"
+    description: "Task que requer input do usuario"
+    frontmatter:
+      required:
+        - task-id
+        - name
+        - purpose
+        - workflow-mode
+        - elicit (true)
+        - elicitation-type
+        - inputs
+        - outputs
+        - validation
+    body_sections:
+      - "Purpose"
+      - "When to Use"
+      - "Elicitation Step"
+      - "Processing Steps"
+      - "Human Checkpoint"
+      - "Output Template"
+      - "Success Criteria"
+    pattern: "SEMPRE pausar para input quando elicit=true"
+
+  - id: "COMP-010"
+    name: "Task Batch Mode"
+    type: "task"
+    priority: "high"
+    description: "Task que executa sem interacao"
+    frontmatter:
+      required:
+        - task-id
+        - name
+        - workflow-mode (batch)
+        - inputs
+        - outputs
+    pattern: "Executa autonomamente com inputs pre-definidos"
+
+  - id: "COMP-011"
+    name: "Task Query Mode"
+    type: "task"
+    priority: "medium"
+    description: "Task que busca e retorna informacao"
+    frontmatter:
+      required:
+        - task-id
+        - name
+        - workflow-mode (query)
+        - outputs
+    pattern: "Read-only, nao modifica estado"
+
+# ============================================
+# CATEGORIA: WORKFLOWS
+# ============================================
+workflows:
+  - id: "COMP-012"
+    name: "Main Pipeline Workflow"
+    type: "workflow"
+    priority: "critical"
+    description: "Workflow principal do sistema"
+    sections:
+      - workflow (id, name, type)
+      - modes
+      - sequence (phases)
+      - quality_gates
+    patterns:
+      - "Sequential phases with checkpoints"
+      - "Parallel when independent"
+      - "Gates in critical transitions"
+
+  - id: "COMP-013"
+    name: "Workflow Module"
+    type: "workflow"
+    priority: "medium"
+    description: "Modulo reutilizavel de workflow"
+    usage: "import: modules/module-name.yaml"
+    pattern: "Reutilizado entre workflows"
+
+  - id: "COMP-014"
+    name: "Brownfield Workflow"
+    type: "workflow"
+    priority: "medium"
+    description: "Workflow para sistemas existentes"
+    additions:
+      - "rollback capability"
+      - "backup checkpoints"
+      - "safety gates"
+    pattern: "Extra caution, pode reverter"
+
+# ============================================
+# CATEGORIA: TEMPLATES
+# ============================================
+templates:
+  - id: "COMP-015"
+    name: "Output Template"
+    type: "template"
+    priority: "high"
+    description: "Template de arquivos gerados"
+    syntax:
+      variable: "{{VAR}}"
+      conditional: "{{#IF_VAR}}...{{/IF_VAR}}"
+      loop: "{{#EACH_ARR}}...{{/EACH_ARR}}"
+      item: "{{ITEM}}"
+      escape: "\\{{VAR}}"
+
+  - id: "COMP-016"
+    name: "Elicitation Template"
+    type: "template"
+    priority: "high"
+    description: "Template para perguntas ao usuario"
+    sections:
+      - "Context"
+      - "Questions"
+      - "Options"
+      - "Gate"
+
+  - id: "COMP-017"
+    name: "Checkpoint Template"
+    type: "template"
+    priority: "high"
+    description: "Template de human checkpoints"
+    sections:
+      - "Summary"
+      - "Validation Questions"
+      - "Actions (APPROVE/REVISE/RESTART)"
+      - "Gate"
+
+# ============================================
+# CATEGORIA: CHECKLISTS
+# ============================================
+checklists:
+  - id: "COMP-018"
+    name: "Architecture Guard Checklist"
+    type: "checklist"
+    priority: "critical"
+    blocking: true
+    description: "Previne violacoes arquiteturais"
+    pattern: "Roda em pre-commit hook"
+
+  - id: "COMP-019"
+    name: "Quality Gate Checklist"
+    type: "checklist"
+    priority: "high"
+    blocking: true
+    description: "Valida qualidade de output"
+    sections:
+      - "LLM Instructions"
+      - "Validation Items"
+      - "Scoring"
+      - "Sign-Off"
+
+  - id: "COMP-020"
+    name: "Completeness Checklist"
+    type: "checklist"
+    priority: "high"
+    blocking: false
+    description: "Verifica se sistema esta completo"
+    validates:
+      - "Arquivos existem"
+      - "Referencias validas"
+      - "Sem placeholders"
+
+# ============================================
+# CATEGORIA: KNOWLEDGE
+# ============================================
+knowledge:
+  - id: "COMP-021"
+    name: "Domain Types KB"
+    type: "knowledge"
+    priority: "critical"
+    description: "Classificacao de dominios"
+    format: "YAML"
+    content:
+      - domain_types
+      - classification_logic
+      - agent_patterns
+
+  - id: "COMP-022"
+    name: "Principles Reference"
+    type: "knowledge"
+    priority: "critical"
+    description: "Principios e meta-principios"
+    format: "Markdown"
+    content:
+      - P1-P20 (principios)
+      - M1-M5 (meta-principios)
+      - hierarquia
+
+  - id: "COMP-023"
+    name: "Anti-Patterns KB"
+    type: "knowledge"
+    priority: "high"
+    description: "O que NAO fazer"
+    format: "YAML"
+    structure:
+      - id
+      - name
+      - category
+      - severity
+      - description
+      - why
+      - alternative
+
+  - id: "COMP-024"
+    name: "Glossary"
+    type: "knowledge"
+    priority: "medium"
+    description: "Termos e definicoes"
+    format: "YAML"
+
+  - id: "COMP-025"
+    name: "Examples Reference"
+    type: "knowledge"
+    priority: "high"
+    description: "Sistemas de referencia destilados"
+    format: "YAML"
+    examples:
+      - mmos-as-reference.yaml
+      - sintetica-as-reference.yaml
+      - aios-as-reference.yaml
+
+# ============================================
+# CATEGORIA: HOOKS
+# ============================================
+hooks:
+  - id: "COMP-026"
+    name: "Pre-Commit Hook"
+    type: "hook"
+    priority: "high"
+    description: "Validacao antes de commit"
+    exit_codes:
+      0: "Success - continue"
+      1: "Error non-blocking - continue with warning"
+      2: "Error blocking - abort"
+
+  - id: "COMP-027"
+    name: "Post-Generate Hook"
+    type: "hook"
+    priority: "medium"
+    description: "Validacao apos geracao"
+    validates:
+      - "YAML valid"
+      - "No broken refs"
+      - "No placeholders"
+
+  - id: "COMP-028"
+    name: "Sync Hook"
+    type: "hook"
+    priority: "medium"
+    description: "Sincroniza source para targets"
+    flow: "expansion-packs/ -> .claude/commands/"
+
+# ============================================
+# CATEGORIA: SLASH COMMANDS
+# ============================================
+slash_commands:
+  - id: "COMP-029"
+    name: "Main Entry Point Command"
+    type: "slash_command"
+    priority: "critical"
+    description: "Comando principal do sistema"
+    pattern: "/{PREFIX}:tasks:main-command"
+    example: "/GENESIS:tasks:generate-system"
+
+  - id: "COMP-030"
+    name: "Task Command"
+    type: "slash_command"
+    priority: "high"
+    description: "Comando que executa uma task"
+    pattern: "/{PREFIX}:tasks:{task-name}"
+
+  - id: "COMP-031"
+    name: "Agent Command"
+    type: "slash_command"
+    priority: "medium"
+    description: "Comando que ativa um agent"
+    pattern: "/{PREFIX}:agents:{agent-name}"
+
+# ============================================
+# CATEGORIA: SKILLS
+# ============================================
+skills:
+  - id: "COMP-032"
+    name: "Core Skill"
+    type: "skill"
+    priority: "high"
+    description: "Skill principal do sistema"
+    structure:
+      - "YAML frontmatter"
+      - "Overview"
+      - "Capabilities"
+      - "Resources"
+    loading_levels:
+      1: "Metadata only (~100 tokens)"
+      2: "SKILL.md body (~5K tokens)"
+      3: "Bundled resources (unlimited)"
+
+# ============================================
+# CATEGORIA: OPS
+# ============================================
+ops:
+  - id: "COMP-033"
+    name: "Session Start SOP"
+    type: "sop"
+    priority: "high"
+    description: "Procedimento de inicio de sessao"
+    steps:
+      - "Read STATE.yaml"
+      - "Check current phase"
+      - "Load relevant context"
+      - "Continue from pending"
+
+  - id: "COMP-034"
+    name: "Never Forget Rules"
+    type: "sop"
+    priority: "critical"
+    description: "Regras absolutas que nunca podem ser violadas"
+    examples:
+      - "Nunca pular elicitation"
+      - "Sempre atualizar STATE"
+      - "Nunca referenciar arquivo inexistente"
+
+  - id: "COMP-035"
+    name: "File Dependency Map"
+    type: "sop"
+    priority: "medium"
+    description: "Mapa de dependencias entre arquivos"
+    format: "YAML"
+    content:
+      - "Quais arquivos dependem de quais"
+      - "Ordem de criacao"
+      - "Impacto de mudancas"
+
+# ============================================
+# METADATA
+# ============================================
+metadata:
+  categories:
+    configuration: 4
+    agents: 4
+    tasks: 3
+    workflows: 3
+    templates: 3
+    checklists: 3
+    knowledge: 5
+    hooks: 3
+    slash_commands: 3
+    skills: 1
+    ops: 3
+
+  priority_counts:
+    critical: 12
+    high: 17
+    medium: 6
+
+  usage: |
+    Este catalogo e usado por:
+    1. GENESIS para gerar sistemas completos
+    2. Validators para verificar completeness
+    3. Agents para entender o que criar
+
+# ============================================
+# END OF COMPONENT PATTERNS
+# ============================================

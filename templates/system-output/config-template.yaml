@@ -1,0 +1,316 @@
+# ============================================
+# GENESIS CONFIG TEMPLATE
+# ============================================
+# Configuration file for generated systems
+# This file defines system behavior, paths, and settings
+# ============================================
+
+# ============================================
+# SYSTEM IDENTITY
+# ============================================
+system:
+  name: "{{SYSTEM_NAME}}"
+  slug: "{{SYSTEM_SLUG}}"
+  version: "{{SYSTEM_VERSION}}"
+  description: "{{SYSTEM_DESCRIPTION}}"
+
+  # Domain classification
+  domain_type: "{{DOMAIN_TYPE}}"  # COGNITIVE | TECHNICAL | CREATIVE | OPERATIONAL | HYBRID
+
+  # System tags for discovery
+  tags:
+    {{#EACH_SYSTEM_TAGS}}
+    - "{{TAG}}"
+    {{/EACH_SYSTEM_TAGS}}
+
+# ============================================
+# PATHS CONFIGURATION
+# ============================================
+paths:
+  # Base paths
+  root: "expansion-packs/{{SYSTEM_SLUG}}"
+  output: "outputs/{{OUTPUT_FOLDER}}"
+
+  # Component paths
+  agents: "agents"
+  tasks: "tasks"
+  workflows: "workflows"
+  templates: "templates"
+  checklists: "checklists"
+  knowledge: "knowledge"
+  hooks: "hooks"
+  ops: "ops"
+  data: "data"
+
+  # State and config
+  state_file: "STATE.yaml"
+  claude_md: "CLAUDE.md"
+  config_file: "config.yaml"
+
+  # Output structure
+  output_structure:
+    {{#EACH_OUTPUT_PATHS}}
+    {{OUTPUT_KEY}}: "{{OUTPUT_PATH}}"
+    {{/EACH_OUTPUT_PATHS}}
+
+# ============================================
+# SLASH COMMAND CONFIGURATION
+# ============================================
+slash_commands:
+  prefix: "{{SLASH_PREFIX}}"  # e.g., "GENESIS", "MMOS", "CreatorOS"
+
+  # Available commands
+  commands:
+    {{#EACH_SLASH_COMMANDS}}
+    {{COMMAND_NAME}}:
+      task: "{{COMMAND_TASK}}"
+      description: "{{COMMAND_DESCRIPTION}}"
+      agent: "{{COMMAND_AGENT}}"
+      workflow_mode: "{{COMMAND_MODE}}"
+    {{/EACH_SLASH_COMMANDS}}
+
+# ============================================
+# AGENT CONFIGURATION
+# ============================================
+agents:
+  # Default agent (activated when no specific agent is invoked)
+  default: "{{DEFAULT_AGENT}}"
+
+  # Orchestrator agent
+  orchestrator: "{{ORCHESTRATOR_AGENT}}"
+
+  # Agent registry
+  registry:
+    {{#EACH_AGENTS}}
+    {{AGENT_ID}}:
+      file: "{{AGENT_FILE}}"
+      title: "{{AGENT_TITLE}}"
+      primary_tasks:
+        {{#EACH_AGENT_TASKS}}
+        - "{{TASK}}"
+        {{/EACH_AGENT_TASKS}}
+    {{/EACH_AGENTS}}
+
+# ============================================
+# WORKFLOW CONFIGURATION
+# ============================================
+workflows:
+  # Main workflow
+  main: "{{MAIN_WORKFLOW}}"
+
+  # Workflow modes
+  modes:
+    {{#EACH_WORKFLOW_MODES}}
+    {{MODE_ID}}:
+      name: "{{MODE_NAME}}"
+      description: "{{MODE_DESCRIPTION}}"
+      default: {{MODE_DEFAULT}}
+    {{/EACH_WORKFLOW_MODES}}
+
+  # Gate configuration
+  gates:
+    enable_checkpoints: {{ENABLE_CHECKPOINTS}}
+    checkpoint_types:
+      - GO_NO-GO
+      - REVIEW
+      - APPROVAL
+    auto_approve: {{AUTO_APPROVE}}  # Only for non-critical gates
+
+# ============================================
+# KNOWLEDGE BASE CONFIGURATION
+# ============================================
+knowledge:
+  # Files to always load
+  always_load:
+    {{#EACH_ALWAYS_LOAD}}
+    - "{{FILE_PATH}}"
+    {{/EACH_ALWAYS_LOAD}}
+
+  # Files to load on demand
+  on_demand:
+    {{#EACH_ON_DEMAND}}
+    - "{{FILE_PATH}}"
+    {{/EACH_ON_DEMAND}}
+
+  # Knowledge base chunks (for RAG)
+  kb_enabled: {{KB_ENABLED}}
+  kb_path: "kb"
+  chunk_size: {{CHUNK_SIZE}}
+
+# ============================================
+# ELICITATION CONFIGURATION
+# ============================================
+elicitation:
+  # Default elicitation type
+  default_type: "{{DEFAULT_ELICITATION_TYPE}}"  # guided | wizard | freeform
+
+  # Checkpoint behavior
+  checkpoint_required: {{CHECKPOINT_REQUIRED}}
+
+  # Skip conditions (development only)
+  skip_in_batch: {{SKIP_IN_BATCH}}
+
+  # AskUserQuestion configuration
+  ask_user_question:
+    max_options: 4
+    allow_other: true
+
+# ============================================
+# STATE MANAGEMENT
+# ============================================
+state:
+  # State file location
+  file: "STATE.yaml"
+
+  # Update triggers
+  update_on:
+    - session_start
+    - phase_complete
+    - checkpoint_passed
+    - error_occurred
+    - session_end
+
+  # State schema version
+  schema_version: "{{STATE_SCHEMA_VERSION}}"
+
+  # Persistence
+  persist_history: {{PERSIST_HISTORY}}
+  max_history_entries: {{MAX_HISTORY_ENTRIES}}
+
+# ============================================
+# HOOKS CONFIGURATION
+# ============================================
+hooks:
+  # Pre-commit hooks
+  pre_commit:
+    enabled: {{PRE_COMMIT_ENABLED}}
+    scripts:
+      {{#EACH_PRE_COMMIT_SCRIPTS}}
+      - "{{SCRIPT}}"
+      {{/EACH_PRE_COMMIT_SCRIPTS}}
+
+  # Post-generate hooks
+  post_generate:
+    enabled: {{POST_GENERATE_ENABLED}}
+    scripts:
+      {{#EACH_POST_GENERATE_SCRIPTS}}
+      - "{{SCRIPT}}"
+      {{/EACH_POST_GENERATE_SCRIPTS}}
+
+  # Quality gates
+  quality_gates:
+    enabled: {{QUALITY_GATES_ENABLED}}
+    blocking: {{QUALITY_GATES_BLOCKING}}
+
+# ============================================
+# TOOL PERMISSIONS
+# ============================================
+permissions:
+  # Allowed tools (for settings.local.json generation)
+  allow:
+    {{#EACH_ALLOWED_TOOLS}}
+    - "{{TOOL}}"
+    {{/EACH_ALLOWED_TOOLS}}
+
+  # Denied tools
+  deny:
+    {{#EACH_DENIED_TOOLS}}
+    - "{{TOOL}}"
+    {{/EACH_DENIED_TOOLS}}
+
+  # Ask for permission
+  ask:
+    {{#EACH_ASK_TOOLS}}
+    - "{{TOOL}}"
+    {{/EACH_ASK_TOOLS}}
+
+  # MCP servers
+  mcp_servers:
+    enable_all: {{ENABLE_ALL_MCP}}
+    enabled:
+      {{#EACH_ENABLED_MCP}}
+      - "{{MCP_SERVER}}"
+      {{/EACH_ENABLED_MCP}}
+
+# ============================================
+# QUALITY THRESHOLDS
+# ============================================
+quality:
+  # Completeness threshold
+  completeness_threshold: {{COMPLETENESS_THRESHOLD}}  # 0-100
+
+  # Consistency required
+  consistency_required: {{CONSISTENCY_REQUIRED}}  # true/false
+
+  # Principles adherence
+  principles_threshold: {{PRINCIPLES_THRESHOLD}}  # 0-100
+
+  # Validation rules
+  validation:
+    yaml_valid: true
+    no_broken_refs: true
+    no_placeholders: true
+
+# ============================================
+# LOGGING & OBSERVABILITY
+# ============================================
+logging:
+  level: "{{LOG_LEVEL}}"  # debug | info | warn | error
+  log_path: "logs"
+  persist_logs: {{PERSIST_LOGS}}
+
+  # Metrics to track
+  metrics:
+    {{#EACH_METRICS}}
+    - "{{METRIC}}"
+    {{/EACH_METRICS}}
+
+# ============================================
+# INTEGRATION
+# ============================================
+integration:
+  # IDE support
+  ide:
+    claude_code: true
+    cursor: {{CURSOR_SUPPORT}}
+    windsurf: {{WINDSURF_SUPPORT}}
+
+  # Sync configuration
+  sync:
+    enabled: {{SYNC_ENABLED}}
+    source: "expansion-packs/{{SYSTEM_SLUG}}"
+    target: ".claude/commands/{{SLASH_PREFIX}}"
+    formats:
+      - ".md"
+      - ".mdc"
+
+# ============================================
+# DEVELOPMENT FLAGS
+# ============================================
+development:
+  # Debug mode
+  debug: {{DEBUG_MODE}}
+
+  # Verbose output
+  verbose: {{VERBOSE_MODE}}
+
+  # Dry run (no file writes)
+  dry_run: {{DRY_RUN}}
+
+  # Skip validation (development only)
+  skip_validation: {{SKIP_VALIDATION}}
+
+# ============================================
+# METADATA
+# ============================================
+metadata:
+  generated_by: "GENESIS"
+  generated_at: "{{GENERATED_AT}}"
+  template_version: "1.0.0"
+
+  # Source system reference
+  source_brief: "{{SOURCE_BRIEF}}"
+
+# ============================================
+# END OF CONFIG TEMPLATE
+# ============================================

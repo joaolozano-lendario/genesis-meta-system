@@ -1,0 +1,171 @@
+# GENESIS Configuration (Standalone)
+# ===========================
+
+system:
+  name: "GENESIS - Meta-Sistema Claude Code Native"
+  slug: "genesis"
+  version: "2.0.0"
+  type: "HYBRID"
+  edition: "State-of-Art Standalone"
+
+# Output configuration
+output:
+  base_path: "outputs/systems"
+  state_path: ".genesis-state"
+
+# Validation thresholds
+validation:
+  completeness_threshold: 95
+  consistency_threshold: 100
+  principles_threshold: 90
+
+# Phase configuration
+phases:
+  total: 9
+  checkpoints:
+    - phase: 0
+      type: "REVIEW"
+      description: "Validate understanding of domain"
+    - phase: 1
+      type: "GO_NO_GO"
+      description: "Approve classification before structure"
+    - phase: 3
+      type: "REVIEW"
+      description: "Validate agents before workflows"
+    - phase: 8
+      type: "APPROVAL"
+      description: "Final approval before delivery"
+
+# Agent configuration
+agents:
+  orchestrator: "meta-orchestrator"
+  analysts:
+    - "domain-analyst"
+  architects:
+    - "system-architect"
+  generators:
+    - "component-generator"
+  validators:
+    - "system-validator"
+
+# Gate configuration
+gates:
+  - id: "G0"
+    name: "UNDERSTANDING"
+    after_phase: 0
+    blocking: true
+
+  - id: "G1"
+    name: "CLASSIFICATION"
+    after_phase: 1
+    blocking: true
+
+  - id: "G2"
+    name: "STRUCTURE"
+    after_phase: 2
+    blocking: true
+
+  - id: "G3"
+    name: "AGENTS"
+    after_phase: 3
+    blocking: true
+
+  - id: "G4"
+    name: "WORKFLOWS"
+    after_phase: 4
+    blocking: true
+
+  - id: "G5"
+    name: "TASKS"
+    after_phase: 5
+    blocking: true
+
+  - id: "G6"
+    name: "SUPPORT"
+    after_phase: 6
+    blocking: false
+
+  - id: "G7"
+    name: "GENERATION"
+    after_phase: 7
+    blocking: true
+
+  - id: "G8"
+    name: "VALIDATION"
+    after_phase: 8
+    blocking: true
+
+# Domain type templates
+domain_templates:
+  COGNITIVE:
+    phases:
+      - understand
+      - collect
+      - analyze_deep
+      - synthesize
+      - implement
+      - validate
+    emphasis: "analyze"
+    checkpoint_frequency: "frequent"
+
+  CREATIVE:
+    phases:
+      - discover
+      - conceive
+      - craft
+      - build
+      - qa
+      - deploy
+    emphasis: "conceive_craft"
+    checkpoint_frequency: "minimal"
+
+  TECHNICAL:
+    phases:
+      - analyze
+      - plan
+      - architect
+      - implement
+      - test
+      - deploy
+    emphasis: "implement_test"
+    checkpoint_frequency: "per_deliverable"
+
+  OPERATIONAL:
+    phases:
+      - define
+      - collect
+      - analyze
+      - optimize
+      - execute
+      - measure
+    emphasis: "collect_measure"
+    checkpoint_frequency: "metric_based"
+
+# Depth calculation matrix
+depth_matrix:
+  LOW_LOW: "MINIMAL"
+  LOW_MEDIUM: "LOW"
+  MEDIUM_LOW: "LOW"
+  MEDIUM_MEDIUM: "MEDIUM"
+  HIGH_LOW: "MEDIUM"
+  HIGH_MEDIUM: "HIGH"
+  HIGH_HIGH: "HIGH"
+  EXTREME_ANY: "MAXIMUM"
+
+# Depth specifications
+depth_specs:
+  MINIMAL:
+    sub_phases: 2
+    checkpoints: 1
+  LOW:
+    sub_phases: 3
+    checkpoints: 2
+  MEDIUM:
+    sub_phases: 4
+    checkpoints: 3
+  HIGH:
+    sub_phases: 6
+    checkpoints: 5
+  MAXIMUM:
+    sub_phases: 8
+    checkpoints: 7

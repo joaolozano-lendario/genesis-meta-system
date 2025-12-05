@@ -1,0 +1,176 @@
+# ============================================
+# MMOS as Reference System
+# ============================================
+# Mind Mapper Operating System - Sistema Cognitivo
+# Referencia para sistemas COGNITIVE domain
+# ============================================
+
+system:
+  name: "MMOS - Mind Mapper Operating System"
+  slug: "mmos"
+  domain_type: "COGNITIVE"
+  version: "3.0.0"
+  location: "expansion-packs/mmos"
+
+description: |
+  Sistema de clonagem cognitiva que transforma
+  sources publicas em clones cognitivos funcionais.
+  Exemplo referencia para sistemas de analise profunda.
+
+# ============================================
+# CORE TRANSFORMATION
+# ============================================
+transformation:
+  input: "Sources publicas de uma pessoa/entidade"
+  output: "Clone cognitivo (system prompt + KB)"
+  value: "Preservar e ativar conhecimento de especialistas"
+
+# ============================================
+# STRUCTURAL PATTERNS
+# ============================================
+structure:
+  agents:
+    total: 5
+    list:
+      - id: "meta-orchestrator"
+        role: "Pipeline coordination"
+        key_feature: "Manages state across 6 phases"
+
+      - id: "source-researcher"
+        role: "Source collection"
+        key_feature: "Triangulation, quality tiers"
+
+      - id: "pattern-analyst"
+        role: "Deep analysis"
+        key_feature: "8-layer identity model"
+
+      - id: "knowledge-synthesizer"
+        role: "Synthesis"
+        key_feature: "Frameworks, paradoxes"
+
+      - id: "fidelity-validator"
+        role: "Quality assurance"
+        key_feature: "Clone fidelity testing"
+
+  tasks:
+    total: 18
+    key_tasks:
+      - "viability-assessment"
+      - "research-collection"
+      - "identity-analysis"
+      - "synthesis"
+      - "system-prompt-creation"
+      - "fidelity-test"
+
+  phases:
+    total: 6
+    sequence:
+      - "Phase 0: Viability"
+      - "Phase 1: Collection"
+      - "Phase 2: Identity"
+      - "Phase 3: Analysis"
+      - "Phase 4: Synthesis"
+      - "Phase 5: Implementation"
+
+# ============================================
+# KEY PATTERNS TO COPY
+# ============================================
+key_patterns:
+  state_management:
+    file: "outputs/minds/{slug}/metadata.yaml"
+    tracks:
+      - "pipeline_phases"
+      - "completion status"
+      - "outputs generated"
+    lesson: "State externalizado por entidade"
+
+  8_layer_model:
+    layers:
+      - "Layer 0: Observable"
+      - "Layer 1: Psychometrics"
+      - "Layer 2: Beliefs"
+      - "Layer 3: Stories"
+      - "Layer 4: Vocabulary"
+      - "Layer 5: Communication"
+      - "Layer 6: Values"
+      - "Layer 7: Obsessions"
+      - "Layer 8: Paradoxes"
+    lesson: "Profundidade progressiva com checkpoints"
+
+  triangulation:
+    rule: "Minimo 3 sources para qualquer claim"
+    tiers:
+      - "Tier 1: Primary (livros, entrevistas)"
+      - "Tier 2: Secondary (artigos, reports)"
+      - "Tier 3: Tertiary (posts, observacoes)"
+    lesson: "Evidence-based synthesis"
+
+  human_checkpoints:
+    count: 6
+    critical_points:
+      - "Viability decision"
+      - "Source quality review"
+      - "Identity core validation"
+      - "Paradox identification"
+      - "System prompt review"
+      - "Fidelity test approval"
+    lesson: "Elicitation em decisoes criticas"
+
+# ============================================
+# WHAT TO COPY
+# ============================================
+patterns_to_copy:
+  - pattern: "metadata.yaml por entidade"
+    why: "Tracking de estado granular"
+    how: "Copiar estrutura de pipeline_phases"
+
+  - pattern: "Templates YAML para outputs"
+    why: "Estrutura consistente de outputs"
+    how: "Ver templates/ directory"
+
+  - pattern: "Brownfield workflow"
+    why: "Retomar trabalho interrompido"
+    how: "Ver brownfield-workflow.yaml"
+
+  - pattern: "Fidelity testing"
+    why: "Validacao de qualidade"
+    how: "Ver fidelity-test task"
+
+  - pattern: "Knowledge chunking"
+    why: "RAG-ready outputs"
+    how: "Ver kb/ output structure"
+
+# ============================================
+# WHAT TO AVOID (LEARNINGS)
+# ============================================
+patterns_to_avoid:
+  - pattern: "73 prompts separados"
+    lesson: "Consolidar em tasks estruturadas"
+    improvement: "18 tasks focadas"
+
+  - pattern: "Manual brownfield detection"
+    lesson: "Auto-detect workflow"
+    improvement: "metadata.yaml status check"
+
+# ============================================
+# METRICS
+# ============================================
+metrics:
+  sop_score: "87%"
+  elicitation_score: "78%"
+  modularity_score: "high"
+  parallelism: "limited (sequential by design)"
+
+# ============================================
+# KEY FILES TO REFERENCE
+# ============================================
+key_files:
+  config: "expansion-packs/mmos/config.yaml"
+  agents: "expansion-packs/mmos/agents/"
+  tasks: "expansion-packs/mmos/tasks/"
+  templates: "expansion-packs/mmos/templates/"
+  example_output: "outputs/minds/steve_jobs/"
+
+# ============================================
+# END OF MMOS REFERENCE
+# ============================================

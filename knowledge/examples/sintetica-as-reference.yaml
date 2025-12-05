@@ -1,0 +1,200 @@
+# ============================================
+# Sintetica Factory as Reference System
+# ============================================
+# Sistema Criativo de Experiencias Interativas
+# Referencia para sistemas CREATIVE domain
+# ============================================
+
+system:
+  name: "Sintetica Factory"
+  slug: "sintetica-factory"
+  domain_type: "CREATIVE"
+  version: "3.1.0"
+  location: "expansion-packs/sintetica-factory"
+
+description: |
+  Fabrica industrial de experiencias interativas
+  com scrollytelling e design de alto impacto.
+  Exemplo referencia para sistemas criativos.
+
+# ============================================
+# CORE TRANSFORMATION
+# ============================================
+transformation:
+  input: "Data, insights, conceito"
+  output: "Experiencia interativa deployada"
+  value: "Transformar dados em narrativas que engajam"
+
+# ============================================
+# STRUCTURAL PATTERNS
+# ============================================
+structure:
+  agents:
+    total: 14
+    reduced_to: 4  # v4.0 perspectives
+    key_agents:
+      - id: "orchestrator"
+        role: "Pipeline coordination"
+        key_feature: "State machine management"
+
+      - id: "narrative-architect"
+        role: "Story structure"
+        key_feature: "5-act structure, breathers"
+
+      - id: "production-engineer"
+        role: "Technical build"
+        key_feature: "React/Tailwind implementation"
+
+      - id: "qa-copy"
+        role: "Copy quality"
+        key_feature: "30-check narrative audit"
+
+  tasks:
+    total: 8
+    key_tasks:
+      - "extract-insights"
+      - "design-arc"
+      - "apply-temperature"
+      - "validate-experience"
+      - "deploy-artifact"
+
+  phases:
+    total: 6
+    sequence:
+      - "Discovery"
+      - "Conception"
+      - "Craft"
+      - "Build"
+      - "QA"
+      - "Evolution"
+
+# ============================================
+# KEY PATTERNS TO COPY
+# ============================================
+key_patterns:
+  state_machine:
+    file: "data/state-machine.yaml"
+    states:
+      - "idle"
+      - "discovering"
+      - "conceiving"
+      - "crafting"
+      - "building"
+      - "qa"
+      - "evolving"
+    transitions: "Explicit state transitions"
+    lesson: "State machine para pipeline"
+
+  briefing_system:
+    file: "data/briefing-schema.yaml"
+    sections:
+      - "strategy"
+      - "discovery"
+      - "conception"
+      - "craft"
+      - "build"
+      - "qa"
+    lesson: "Documento unico acumula contexto"
+
+  temperature_system:
+    levels:
+      cold: "Impact, seriousness"
+      cool: "Informative"
+      neutral: "Dense, technical"
+      warm: "Stories, cases"
+      hot: "Urgency, tension"
+    lesson: "Emotional journey design"
+
+  breather_patterns:
+    types:
+      - "quote (authority + reflection)"
+      - "stat (giant number impact)"
+      - "question (Socratic pause)"
+      - "manifesto (direct voice)"
+      - "silence (processing pause)"
+    lesson: "Cognitive load management"
+
+  5_act_structure:
+    acts:
+      - "Prologue: The Hook"
+      - "Act 1: Foundation"
+      - "Act 2: Development"
+      - "Act 3: Turning Point"
+      - "Act 4: Tension"
+      - "Act 5: Resolution"
+      - "Epilogue: Invitation"
+    lesson: "Narrative structure universal"
+
+# ============================================
+# WHAT TO COPY
+# ============================================
+patterns_to_copy:
+  - pattern: "agent-registry.yaml"
+    why: "Central catalog of all agents"
+    how: "Ver data/agent-registry.yaml"
+
+  - pattern: "Anti-patterns catalog"
+    why: "Prevent known failures"
+    how: "Ver data/patterns/anti-patterns.yaml"
+
+  - pattern: "Golden patterns"
+    why: "Capture success patterns"
+    how: "Ver data/patterns/golden-patterns.yaml"
+
+  - pattern: "Visual presets"
+    why: "Reusable design systems"
+    how: "Ver data/visual-presets.yaml"
+
+  - pattern: "POST-MORTEM docs"
+    why: "Learn from failures"
+    how: "Ver docs/POST-MORTEM-*.md"
+
+# ============================================
+# WHAT TO AVOID (LEARNINGS)
+# ============================================
+patterns_to_avoid:
+  - pattern: "npm tailwindcss"
+    lesson: "Tailwind v4 + PostCSS breaks"
+    improvement: "Use CDN sempre"
+
+  - pattern: "14 simulated agents"
+    lesson: "Overhead without benefit"
+    improvement: "4 perspectives reais"
+
+  - pattern: "74 QA checks"
+    lesson: "Ceremony over substance"
+    improvement: "20 checks essenciais"
+
+# ============================================
+# METRICS
+# ============================================
+metrics:
+  sop_score: "33%"  # Creative freedom
+  elicitation_score: "40%"  # Less structured
+  parallelism: "high"
+  modularity_score: "high"
+
+# ============================================
+# MINDS INTEGRATION
+# ============================================
+minds_used:
+  - "steve_jobs (quality, simplicity)"
+  - "eugene_schwartz (copy)"
+  - "alex_hormozi (value)"
+  - "walt_disney (narrative)"
+
+lesson: "Cognitive clones enhance creative agents"
+
+# ============================================
+# KEY FILES TO REFERENCE
+# ============================================
+key_files:
+  config: "expansion-packs/sintetica-factory/config.yaml"
+  agents: "expansion-packs/sintetica-factory/agents/"
+  tasks: "expansion-packs/sintetica-factory/tasks/"
+  data: "expansion-packs/sintetica-factory/data/"
+  checklists: "expansion-packs/sintetica-factory/checklists/"
+
+# ============================================
+# END OF SINTETICA REFERENCE
+# ============================================

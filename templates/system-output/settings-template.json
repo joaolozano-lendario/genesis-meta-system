@@ -1,0 +1,32 @@
+{
+  "_comment": "GENESIS Settings Template - Generated settings.local.json for Claude Code",
+  "_version": "1.0.0",
+  "_generated_by": "GENESIS Meta-System",
+  "_system": "{{SYSTEM_NAME}}",
+
+  "permissions": {
+    "allow": [
+      {{#EACH_ALLOWED_PERMISSIONS}}
+      "{{PERMISSION}}"{{#IF_NOT_LAST}},{{/IF_NOT_LAST}}
+      {{/EACH_ALLOWED_PERMISSIONS}}
+    ],
+    "deny": [
+      {{#EACH_DENIED_PERMISSIONS}}
+      "{{PERMISSION}}"{{#IF_NOT_LAST}},{{/IF_NOT_LAST}}
+      {{/EACH_DENIED_PERMISSIONS}}
+    ],
+    "ask": [
+      {{#EACH_ASK_PERMISSIONS}}
+      "{{PERMISSION}}"{{#IF_NOT_LAST}},{{/IF_NOT_LAST}}
+      {{/EACH_ASK_PERMISSIONS}}
+    ]
+  },
+
+  "enableAllProjectMcpServers": {{ENABLE_ALL_MCP_SERVERS}},
+
+  "enabledMcpjsonServers": [
+    {{#EACH_MCP_SERVERS}}
+    "{{SERVER}}"{{#IF_NOT_LAST}},{{/IF_NOT_LAST}}
+    {{/EACH_MCP_SERVERS}}
+  ]
+}

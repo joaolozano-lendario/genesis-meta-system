@@ -1,0 +1,544 @@
+# ATHENAS Framework Archetypes Catalog
+# 9 arquétipos fundamentais de frameworks estratégicos
+
+archetypes:
+  compasso_estrategico:
+    name: "Compasso Estratégico"
+    name_en: "Strategic Compass"
+
+    physics: |
+      Frameworks que estabelecem DIREÇÃO. Respondem "para onde vamos?"
+      Definem norte, validam alinhamento, detectam deriva.
+
+      Metáfora: Bússola que aponta, não mapa que detalha.
+
+      Características:
+      - Entradas: Contexto atual, aspirações, restrições
+      - Processamento: Síntese de direção a partir de sinais
+      - Saídas: Visão, princípios norteadores, critérios de decisão
+      - Frequência: Baixa (trimestral/anual)
+      - Stakeholders: Liderança, estratégia
+
+    typical_phases:
+      - name: "Mapeamento de Contexto"
+        output: "Landscape atual (mercado, competição, capacidades)"
+
+      - name: "Definição de Aspiração"
+        output: "Visão de futuro desejado (específica, temporal)"
+
+      - name: "Identificação de Restrições"
+        output: "Limites (recursos, tempo, competências, valores)"
+
+      - name: "Síntese de Direção"
+        output: "Princípios de navegação e critérios de trade-off"
+
+      - name: "Validação de Alinhamento"
+        output: "Teste de consistência com estratégia superior"
+
+    anti_patterns:
+      - name: "Compasso como Mapa"
+        description: "Tentar detalhar táticas quando deveria apenas apontar direção"
+        remedy: "Separar 'para onde' (compasso) de 'como chegar' (outro framework)"
+
+      - name: "Deriva Silenciosa"
+        description: "Não revisar direção periodicamente, virar decoração"
+        remedy: "Adicionar ritual de validação (trimestral mínimo)"
+
+      - name: "Norte Múltiplo"
+        description: "Princípios conflitantes sem hierarquia de arbitragem"
+        remedy: "Forçar priorização explícita e regras de colisão"
+
+    when_to_use:
+      - "Início de ciclo estratégico (anual, trimestral)"
+      - "Reorganização ou pivô organizacional"
+      - "Fusão/aquisição (redefinição de identidade)"
+      - "Entrada em novo mercado/domínio"
+      - "Detecção de desalinhamento sistêmico"
+
+    composition_notes: |
+      Compassos frequentemente alimentam Motores de Priorização.
+      Devem ser leves (1-2 páginas máximo) e revisáveis.
+      Evitar transformar em "documento de estratégia" pesado.
+
+  bisturi_diagnostico:
+    name: "Bisturi Diagnóstico"
+    name_en: "Diagnostic Scalpel"
+
+    physics: |
+      Frameworks que DISSECAM problemas. Respondem "o que está acontecendo?"
+      Decompõem sintomas, identificam causas-raiz, revelam interdependências.
+
+      Metáfora: Cirurgião que abre corpo, não médico que prescreve.
+
+      Características:
+      - Entradas: Sintomas, dados parciais, narrativas conflitantes
+      - Processamento: Decomposição sistemática, teste de hipóteses
+      - Saídas: Modelo causal, causas-raiz, pontos de alavancagem
+      - Frequência: Sob demanda (crise, anomalia, projeto complexo)
+      - Stakeholders: Analistas, especialistas, liderança técnica
+
+    typical_phases:
+      - name: "Coleta de Sintomas"
+        output: "Lista de observações, queixas, métricas anômalas"
+
+      - name: "Formulação de Hipóteses"
+        output: "Possíveis causas organizadas por verossimilhança"
+
+      - name: "Teste de Hipóteses"
+        output: "Evidências que confirmam/refutam cada hipótese"
+
+      - name: "Construção de Modelo Causal"
+        output: "Diagrama de causas-raiz e efeitos downstream"
+
+      - name: "Identificação de Alavancas"
+        output: "Pontos de intervenção com maior ROI"
+
+    anti_patterns:
+      - name: "Diagnosticar e Prescrever"
+        description: "Misturar diagnóstico com solução, viesar análise"
+        remedy: "Separar rigorosamente: Bisturi diagnostica, Forja cria solução"
+
+      - name: "Análise Paralisante"
+        description: "Dissecar infinitamente sem convergir para modelo causal"
+        remedy: "Time-box, usar heurística '3 níveis de profundidade máximo'"
+
+      - name: "Viés de Confirmação"
+        description: "Buscar evidências que confirmem hipótese preferida"
+        remedy: "Forçar teste de hipótese nula, buscar contra-evidências"
+
+    when_to_use:
+      - "Problema complexo sem causa óbvia"
+      - "Múltiplas tentativas de solução falharam"
+      - "Sintomas conflitantes ou contraintuitivos"
+      - "Antes de investimento grande (due diligence)"
+      - "Post-mortem de incidente crítico"
+
+    composition_notes: |
+      Bisturis frequentemente precedem Forjas (diagnóstico → solução).
+      Podem ser compostos com Balanças (diagnóstico → ponderação → decisão).
+      Evitar uso para problemas simples (overkill).
+
+  balanca_decisao:
+    name: "Balança da Decisão"
+    name_en: "Decision Scale"
+
+    physics: |
+      Frameworks que PESAM alternativas. Respondem "qual caminho escolher?"
+      Estruturam critérios, ponderam trade-offs, produzem escolha justificada.
+
+      Metáfora: Balança de precisão, não sorteio ou intuição pura.
+
+      Características:
+      - Entradas: Alternativas, critérios, dados de avaliação
+      - Processamento: Scoring, ponderação, análise de sensibilidade
+      - Saídas: Decisão justificada, trade-offs explícitos, plano B
+      - Frequência: Sob demanda (decisões críticas)
+      - Stakeholders: Decisores, especialistas, stakeholders afetados
+
+    typical_phases:
+      - name: "Definição de Alternativas"
+        output: "2-5 opções mutuamente exclusivas e exaustivas"
+
+      - name: "Estabelecimento de Critérios"
+        output: "Dimensões de avaliação (custo, risco, tempo, impacto, etc.)"
+
+      - name: "Ponderação de Critérios"
+        output: "Pesos relativos (soma 100%) baseados em valores/contexto"
+
+      - name: "Scoring de Alternativas"
+        output: "Avaliação de cada alternativa em cada critério (escala 1-10)"
+
+      - name: "Análise de Sensibilidade"
+        output: "Como decisão muda se pesos/scores variarem"
+
+      - name: "Decisão e Documentação"
+        output: "Escolha final + justificativa + plano B se escolha falhar"
+
+    anti_patterns:
+      - name: "Pseudo-Objetividade"
+        description: "Usar números para mascarar decisão já tomada (GIGO)"
+        remedy: "Expor premissas, mostrar sensibilidade, aceitar subjetividade"
+
+      - name: "Paralisia por Análise"
+        description: "Adicionar critérios infinitamente, nunca decidir"
+        remedy: "Limitar critérios (5-7 máximo), time-box processo"
+
+      - name: "Ignorar Reversibilidade"
+        description: "Tratar todas decisões como irreversíveis"
+        remedy: "Classificar decisões (one-way vs two-way door), ajustar rigor"
+
+    when_to_use:
+      - "Decisão high-stakes (muito custo/risco)"
+      - "Múltiplas alternativas viáveis"
+      - "Stakeholders com preferências conflitantes"
+      - "Necessidade de documentar justificativa (auditoria, compliance)"
+      - "Aprendizado organizacional (decisões recorrentes)"
+
+    composition_notes: |
+      Balanças podem seguir Bisturis (diagnóstico → opções → decisão).
+      Frequentemente alimentam Motores de Priorização (decisão → ranking).
+      Para decisões rápidas, usar heurísticas em vez de balança completa.
+
+  bussola_descoberta:
+    name: "Bússola da Descoberta"
+    name_en: "Discovery Compass"
+
+    physics: |
+      Frameworks que EXPLORAM territórios desconhecidos.
+      Respondem "o que não sabemos?" e "como aprender rapidamente?"
+      Estruturam experimentação, validam hipóteses, reduzem incerteza.
+
+      Metáfora: Explorador com mapa em branco, não turista com roteiro.
+
+      Características:
+      - Entradas: Hipóteses, perguntas críticas, orçamento de risco
+      - Processamento: Experimentos, entrevistas, protótipos, testes
+      - Saídas: Aprendizados validados, hipóteses refutadas, próximas perguntas
+      - Frequência: Contínua (ciclos de 1-4 semanas)
+      - Stakeholders: Product, design, pesquisa, inovação
+
+    typical_phases:
+      - name: "Mapeamento de Incertezas"
+        output: "Lista de premissas críticas não validadas"
+
+      - name: "Priorização de Aprendizados"
+        output: "Ranking por impacto × custo de validação"
+
+      - name: "Design de Experimentos"
+        output: "Hipótese, métrica, critério de sucesso, método"
+
+      - name: "Execução e Observação"
+        output: "Dados brutos, transcrições, evidências qualitativas"
+
+      - name: "Síntese de Aprendizados"
+        output: "Hipóteses confirmadas/refutadas, novas perguntas, decisões"
+
+    anti_patterns:
+      - name: "Pesquisa Perpétua"
+        description: "Nunca convergir, sempre 'precisamos de mais dados'"
+        remedy: "Definir critério de suficiência antes de iniciar pesquisa"
+
+      - name: "Viés de Validação"
+        description: "Buscar evidências que confirmem ideia preferida"
+        remedy: "Forçar 'quanto custaria eu estar errado?' e teste de falsificação"
+
+      - name: "Experimento sem Dentes"
+        description: "Experimento que não pode matar ideia (unfalsifiable)"
+        remedy: "Definir 'o que nos faria desistir?' antes de executar"
+
+    when_to_use:
+      - "Novo produto/mercado (alta incerteza)"
+      - "Inovação (explorar possibilidades)"
+      - "Validação de problema (antes de construir solução)"
+      - "Teste de viabilidade técnica/comercial"
+      - "Redução de risco em decisão crítica"
+
+    composition_notes: |
+      Bússolas frequentemente precedem Forjas (validar → construir).
+      Podem compor com Balanças (aprender → decidir).
+      Essenciais em contextos de alta incerteza (startups, inovação).
+
+  forja_criacao:
+    name: "Forja da Criação"
+    name_en: "Creation Forge"
+
+    physics: |
+      Frameworks que CONSTROEM soluções. Respondem "como fazemos isso existir?"
+      Transformam requisitos em artefatos, gerenciam execução, entregam resultado.
+
+      Metáfora: Oficina de artesão, não linha de produção (personalização + qualidade).
+
+      Características:
+      - Entradas: Requisitos, restrições, recursos, prazo
+      - Processamento: Design, implementação, teste, iteração
+      - Saídas: Artefato funcional, documentação, handoff
+      - Frequência: Contínua (sprints, releases)
+      - Stakeholders: Engenharia, produto, operações
+
+    typical_phases:
+      - name: "Elicitação de Requisitos"
+        output: "User stories, critérios de aceitação, restrições"
+
+      - name: "Design da Solução"
+        output: "Arquitetura, interfaces, fluxos, especificações"
+
+      - name: "Implementação Iterativa"
+        output: "Código, testes, integração contínua"
+
+      - name: "Validação e Refinamento"
+        output: "Testes funcionais, UAT, ajustes"
+
+      - name: "Entrega e Handoff"
+        output: "Deploy, documentação, treinamento, suporte"
+
+    anti_patterns:
+      - name: "Big Design Up Front"
+        description: "Especificar tudo antes de construir, resistir a mudanças"
+        remedy: "Design incremental, validação contínua com stakeholders"
+
+      - name: "Código sem Contexto"
+        description: "Construir sem entender problema/usuário"
+        remedy: "Forja sempre precedida por Bússola ou Bisturi"
+
+      - name: "Over-Engineering"
+        description: "Construir para casos extremos improváveis"
+        remedy: "YAGNI (You Ain't Gonna Need It), iterar com feedback real"
+
+    when_to_use:
+      - "Problema validado, solução definida"
+      - "Requisitos claros o suficiente para começar"
+      - "Recursos alocados (tempo, pessoas, orçamento)"
+      - "Após fase de descoberta/diagnóstico"
+      - "Quando 'fazer' é mais barato que 'planejar'"
+
+    composition_notes: |
+      Forjas são precedidas por Bússolas (validar) ou Bisturis (diagnosticar).
+      Podem compor com Espinhas (governança durante execução).
+      Evitar uso antes de validar problema/solução.
+
+  espinha_governanca:
+    name: "Espinha Dorsal da Governança"
+    name_en: "Governance Backbone"
+
+    physics: |
+      Frameworks que SUSTENTAM operação contínua. Respondem "como mantemos qualidade?"
+      Definem rituais, checkpoints, métricas, responsabilidades.
+
+      Metáfora: Esqueleto que sustenta corpo, não jaula que aprisiona.
+
+      Características:
+      - Entradas: Processos críticos, riscos, compliance
+      - Processamento: Rituais, auditorias, métricas, revisões
+      - Saídas: Operação sustentável, conformidade, melhoria contínua
+      - Frequência: Contínua (diária, semanal, mensal)
+      - Stakeholders: Operações, compliance, liderança
+
+    typical_phases:
+      - name: "Mapeamento de Processos Críticos"
+        output: "Lista de atividades que não podem falhar"
+
+      - name: "Design de Rituais"
+        output: "Cadência (diária, semanal, etc.), participantes, artefatos"
+
+      - name: "Definição de Métricas"
+        output: "KPIs, SLAs, alertas, dashboards"
+
+      - name: "Estabelecimento de Responsabilidades"
+        output: "RACI, escalation paths, ownership"
+
+      - name: "Auditoria e Melhoria"
+        output: "Revisões periódicas, retrospectivas, ajustes"
+
+    anti_patterns:
+      - name: "Governança como Burocracia"
+        description: "Rituais que não agregam valor, apenas cumprem tabela"
+        remedy: "Cada ritual deve ter decisão/ação específica, senão eliminar"
+
+      - name: "Espinha Invisível"
+        description: "Governança informal, tribal, não documentada"
+        remedy: "Explicitar rituais, tornar acessível a novos membros"
+
+      - name: "Rigidez Excessiva"
+        description: "Processo que não tolera exceções ou contexto"
+        remedy: "Definir 'válvulas de escape' e critérios para usá-las"
+
+    when_to_use:
+      - "Processos críticos (financeiro, segurança, compliance)"
+      - "Operação em escala (muitas pessoas/equipes)"
+      - "Alto custo de falha (regulação, reputação)"
+      - "Necessidade de previsibilidade"
+      - "Onboarding frequente (turnover alto)"
+
+    composition_notes: |
+      Espinhas sustentam Forjas (governança durante construção).
+      Podem compor com Escudos (rituais de gestão de risco).
+      Devem ser leves, evitar transformar em burocracia.
+
+  motor_priorizacao:
+    name: "Motor de Priorização"
+    name_en: "Prioritization Engine"
+
+    physics: |
+      Frameworks que ORDENAM trabalho. Respondem "o que fazemos primeiro?"
+      Transformam lista infinita em sequência executável.
+
+      Metáfora: Motor que transforma combustível (ideias) em movimento (execução).
+
+      Características:
+      - Entradas: Backlog, critérios, recursos disponíveis
+      - Processamento: Scoring, ranking, alocação
+      - Saídas: Roadmap, sprint backlog, sequência justificada
+      - Frequência: Contínua (semanal, sprint planning)
+      - Stakeholders: Produto, engenharia, stakeholders
+
+    typical_phases:
+      - name: "Coleta de Demandas"
+        output: "Backlog bruto (features, bugs, débito técnico)"
+
+      - name: "Definição de Critérios"
+        output: "Dimensões de valor (impacto, esforço, risco, alinhamento)"
+
+      - name: "Scoring e Ranking"
+        output: "Pontuação por item, ordenação por prioridade"
+
+      - name: "Alocação de Capacidade"
+        output: "Itens que cabem no próximo ciclo (sprint, trimestre)"
+
+      - name: "Comunicação e Ajuste"
+        output: "Roadmap publicado, feedback de stakeholders, refinamento"
+
+    anti_patterns:
+      - name: "HiPPO Prioritization"
+        description: "Highest Paid Person's Opinion substitui critérios"
+        remedy: "Tornar critérios e pesos explícitos, forçar justificativa"
+
+      - name: "Priorização sem Capacidade"
+        description: "Ordenar sem considerar viabilidade de execução"
+        remedy: "Incluir 'cabe no ciclo?' como constraint hard"
+
+      - name: "Roadmap como Wishlist"
+        description: "Lista de desejos sem trade-offs ou cortes"
+        remedy: "Forçar 'se fazemos X, não fazemos Y' explicitamente"
+
+    when_to_use:
+      - "Demanda > capacidade (sempre)"
+      - "Múltiplos stakeholders com preferências conflitantes"
+      - "Necessidade de transparência (por que X antes de Y?)"
+      - "Planejamento de roadmap (trimestral, anual)"
+      - "Alocação de recursos escassos"
+
+    composition_notes: |
+      Motores são alimentados por Compassos (direção estratégica).
+      Podem compor com Balanças (decisão → priorização).
+      Essenciais em contextos de escassez (sempre).
+
+  escudo_risco:
+    name: "Escudo do Risco"
+    name_en: "Risk Shield"
+
+    physics: |
+      Frameworks que PROTEGEM de falhas. Respondem "o que pode dar errado?"
+      Identificam riscos, avaliam probabilidade/impacto, preparam mitigações.
+
+      Metáfora: Escudo que bloqueia golpes, não armadura que paralisa.
+
+      Características:
+      - Entradas: Planos, premissas, dependências
+      - Processamento: Identificação, avaliação, mitigação, monitoramento
+      - Saídas: Registro de riscos, planos de contingência, gatilhos
+      - Frequência: Periódica (início de projeto, revisões mensais)
+      - Stakeholders: PM, liderança, compliance, operações
+
+    typical_phases:
+      - name: "Identificação de Riscos"
+        output: "Lista de ameaças (técnicas, mercado, pessoas, etc.)"
+
+      - name: "Avaliação de Riscos"
+        output: "Probabilidade × Impacto, classificação (crítico/alto/médio/baixo)"
+
+      - name: "Planejamento de Mitigação"
+        output: "Ações preventivas (reduzir probabilidade/impacto)"
+
+      - name: "Planejamento de Contingência"
+        output: "Planos B se risco se materializar"
+
+      - name: "Monitoramento"
+        output: "Gatilhos de alerta, revisão periódica de riscos"
+
+    anti_patterns:
+      - name: "Teatro de Risco"
+        description: "Documentar riscos sem planos de mitigação reais"
+        remedy: "Forçar 'o que faremos se isso acontecer?' concreto"
+
+      - name: "Paralisia por Precaução"
+        description: "Tratar todos os riscos como críticos, nunca agir"
+        remedy: "Classificar riscos, aceitar conscientemente alguns"
+
+      - name: "Risco como Desculpa"
+        description: "Usar 'é arriscado' para evitar decisões difíceis"
+        remedy: "Quantificar risco, comparar com custo de não agir"
+
+    when_to_use:
+      - "Projetos críticos (alto impacto de falha)"
+      - "Contextos de alta incerteza"
+      - "Dependências externas (vendors, parceiros)"
+      - "Regulamentação/compliance"
+      - "Decisões irreversíveis (one-way doors)"
+
+    composition_notes: |
+      Escudos podem compor com Balanças (risco como critério de decisão).
+      Frequentemente usados com Forjas (gestão de risco durante execução).
+      Devem ser proporcionais ao risco real (evitar overkill).
+
+  navegador_complexidade:
+    name: "Navegador de Complexidade"
+    name_en: "Complexity Navigator"
+
+    physics: |
+      Frameworks que SIMPLIFICAM sistemas intrincados.
+      Respondem "como entendemos/operamos isso?"
+      Mapeiam interdependências, reduzem acoplamento, criam interfaces.
+
+      Metáfora: GPS que traça rota em cidade caótica, não mapa completo.
+
+      Características:
+      - Entradas: Sistema complexo (org, arquitetura, processo)
+      - Processamento: Mapeamento, decomposição, interface design
+      - Saídas: Modelo simplificado, pontos de controle, guias operacionais
+      - Frequência: Sob demanda (reestruturação, crescimento)
+      - Stakeholders: Arquitetura, operações, liderança
+
+    typical_phases:
+      - name: "Mapeamento de Componentes"
+        output: "Inventário de sistemas, equipes, processos"
+
+      - name: "Análise de Interdependências"
+        output: "Grafo de dependências, pontos de acoplamento"
+
+      - name: "Identificação de Interfaces"
+        output: "Contratos, APIs, protocolos de comunicação"
+
+      - name: "Simplificação"
+        output: "Eliminação de redundância, consolidação, desacoplamento"
+
+      - name: "Guias Operacionais"
+        output: "Playbooks, runbooks, FAQs para operar sistema"
+
+    anti_patterns:
+      - name: "Mapa como Território"
+        description: "Confundir modelo (simplificação) com realidade (complexa)"
+        remedy: "Explicitar 'este modelo ignora X, Y, Z intencionalmente'"
+
+      - name: "Over-Simplification"
+        description: "Simplificar até perder informação crítica"
+        remedy: "Validar modelo com especialistas, testar em casos reais"
+
+      - name: "Navegação sem Controle"
+        description: "Mapear sem criar pontos de intervenção"
+        remedy: "Identificar 'alavancas' onde podemos atuar"
+
+    when_to_use:
+      - "Sistema cresceu organicamente, virou 'big ball of mud'"
+      - "Onboarding difícil (ninguém entende o todo)"
+      - "Mudanças causam efeitos colaterais imprevisíveis"
+      - "Necessidade de reestruturação (org, arquitetura)"
+      - "Preparação para escala"
+
+    composition_notes: |
+      Navegadores podem preceder Forjas (simplificar → construir).
+      Frequentemente compostos com Bisturis (diagnosticar complexidade).
+      Essenciais em sistemas legados ou organizações em crescimento rápido.
+
+meta:
+  version: "1.0"
+  system: "ATHENAS"
+  total_archetypes: 9
+  usage: |
+    Use este catálogo para:
+    1. Identificar qual tipo de framework você precisa criar
+    2. Selecionar fases típicas como ponto de partida
+    3. Evitar anti-padrões conhecidos
+    4. Compor frameworks (ex: Bússola → Forja)
+
+    Frameworks podem combinar múltiplos arquétipos, mas deve haver
+    um arquétipo PRIMÁRIO que define a identidade do framework.

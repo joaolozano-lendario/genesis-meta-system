@@ -1,0 +1,346 @@
+# GENESIS Elicitation Patterns
+# =============================
+# Patterns for using AskUserQuestion tool in checkpoints
+#
+# Principles Applied:
+# - P12: Clarify-Before-Execute
+# - P18: Elicitation-Non-Negotiable
+
+version: "1.0"
+description: |
+  Standardized patterns for human interaction at critical decision points.
+  These patterns ensure consistent, clear, and actionable questions.
+
+# ============================================
+# QUESTION FORMAT GUIDELINES
+# ============================================
+format_guidelines:
+  header:
+    max_length: 12
+    style: "Short label (e.g., 'Approval', 'Type', 'Approach')"
+
+  question:
+    max_length: 200
+    must_end_with: "?"
+    style: "Clear, specific, actionable"
+
+  options:
+    min_count: 2
+    max_count: 4
+    each_option:
+      label_max_length: 20
+      description_required: true
+      description_style: "Explain consequence of this choice"
+
+# ============================================
+# CHECKPOINT PATTERNS BY TYPE
+# ============================================
+patterns:
+
+  # GO_NO_GO: Critical decision points
+  go_no_go:
+    description: |
+      Use at critical decision points where the choice determines
+      whether to proceed, stop, or revise.
+    example:
+      questions:
+        - question: "Do you approve this classification to proceed?"
+          header: "Approval"
+          multiSelect: false
+          options:
+            - label: "Approve"
+              description: "Classification is correct, proceed to next phase"
+            - label: "Adjust"
+              description: "Minor adjustments needed before proceeding"
+            - label: "Reject"
+              description: "Re-analyze with different criteria"
+    gates_used:
+      - G0
+      - G1
+      - G8
+
+  # REVIEW: Validation without blocking
+  review:
+    description: |
+      Use when presenting work for review. User can approve,
+      request changes, or skip (proceed with caution).
+    example:
+      questions:
+        - question: "Is my understanding of your requirements correct?"
+          header: "Review"
+          multiSelect: false
+          options:
+            - label: "Correct"
+              description: "Understanding is accurate, proceed"
+            - label: "Partially"
+              description: "Some aspects need clarification"
+            - label: "Incorrect"
+              description: "Major misunderstanding, need to clarify"
+    gates_used:
+      - G3
+      - G5
+      - G6
+
+  # SELECTION: Choose between options
+  selection:
+    description: |
+      Use when user must choose between multiple valid options,
+      each with different tradeoffs.
+    example:
+      questions:
+        - question: "Which domain type best describes your system?"
+          header: "Domain Type"
+          multiSelect: false
+          options:
+            - label: "COGNITIVE"
+              description: "Deep reasoning, personality modeling (6-8 agents)"
+            - label: "CREATIVE"
+              description: "Content generation, design (4-6 agents)"
+            - label: "OPERATIONAL"
+              description: "Process automation (3-4 agents)"
+            - label: "HYBRID"
+              description: "Combination of types above"
+    use_cases:
+      - Domain classification
+      - Architecture selection
+      - Tool selection
+
+  # CONFIRMATION: Simple yes/no
+  confirmation:
+    description: |
+      Use for simple confirmations where only yes/no is needed.
+    example:
+      questions:
+        - question: "Ready to generate the system?"
+          header: "Confirm"
+          multiSelect: false
+          options:
+            - label: "Yes"
+              description: "Proceed with generation"
+            - label: "No"
+              description: "Wait, need to review something"
+    use_cases:
+      - Pre-generation confirmation
+      - Abort confirmation
+      - Deployment confirmation
+
+  # MULTI_SELECT: Multiple choices allowed
+  multi_select:
+    description: |
+      Use when user can select multiple options that aren't mutually exclusive.
+    example:
+      questions:
+        - question: "Which features should this system include?"
+          header: "Features"
+          multiSelect: true
+          options:
+            - label: "Knowledge Base"
+              description: "Include knowledge files for domain"
+            - label: "Hooks"
+              description: "Include automated validation hooks"
+            - label: "Templates"
+              description: "Include output templates"
+            - label: "Checklists"
+              description: "Include quality checklists"
+    use_cases:
+      - Feature selection
+      - Component inclusion
+      - Optional enhancements
+
+  # CLARIFICATION: Gathering missing information
+  clarification:
+    description: |
+      Use when information is missing or ambiguous and needs clarification.
+    example:
+      questions:
+        - question: "What is the primary purpose of this system?"
+          header: "Purpose"
+          multiSelect: false
+          options:
+            - label: "Generate"
+              description: "Create new artifacts/content"
+            - label: "Analyze"
+              description: "Analyze existing data/content"
+            - label: "Transform"
+              description: "Convert from one form to another"
+            - label: "Automate"
+              description: "Automate repetitive processes"
+    use_cases:
+      - Phase 0 interpretation
+      - Gap filling
+      - Ambiguity resolution
+
+# ============================================
+# GATE-SPECIFIC PATTERNS
+# ============================================
+gate_patterns:
+
+  G0_understanding:
+    type: review
+    question: "Is my understanding of your domain correct?"
+    header: "Understanding"
+    options:
+      - label: "Correct"
+        description: "Proceed to classification"
+      - label: "Adjust"
+        description: "Need to clarify specific aspects"
+      - label: "Wrong"
+        description: "Significant misunderstanding"
+
+  G1_classification:
+    type: go_no_go
+    question: "Do you approve this domain classification?"
+    header: "Classification"
+    options:
+      - label: "Approve"
+        description: "Classification correct, proceed to structure design"
+      - label: "Adjust"
+        description: "Modify type or complexity assessment"
+      - label: "Reject"
+        description: "Re-analyze with different criteria"
+
+  G2_architecture:
+    type: go_no_go
+    question: "Do you approve this system architecture?"
+    header: "Architecture"
+    options:
+      - label: "Approve"
+        description: "Architecture approved, proceed to agent generation"
+      - label: "Adjust"
+        description: "Modify specific components"
+      - label: "Redesign"
+        description: "Significant architecture changes needed"
+
+  G3_agents:
+    type: review
+    question: "Are these agents appropriate for your system?"
+    header: "Agents"
+    options:
+      - label: "Yes"
+        description: "Agents look good, proceed"
+      - label: "Modify"
+        description: "Adjust agent roles or add/remove agents"
+      - label: "Rethink"
+        description: "Agent design needs significant changes"
+
+  G4_workflows:
+    type: review
+    question: "Does this workflow flow make sense?"
+    header: "Workflow"
+    options:
+      - label: "Yes"
+        description: "Workflow approved, proceed to tasks"
+      - label: "Adjust"
+        description: "Modify sequence or checkpoints"
+      - label: "Redesign"
+        description: "Workflow needs major changes"
+
+  G5_tasks:
+    type: review
+    question: "Do these tasks cover all workflow requirements?"
+    header: "Tasks"
+    options:
+      - label: "Complete"
+        description: "All tasks defined, proceed"
+      - label: "Missing"
+        description: "Some tasks missing, add more"
+      - label: "Review"
+        description: "Need to review task definitions"
+
+  G6_support:
+    type: confirmation
+    question: "Support files look complete?"
+    header: "Support"
+    options:
+      - label: "Yes"
+        description: "Proceed to assembly"
+      - label: "No"
+        description: "Need additional support files"
+
+  G7_assembly:
+    type: confirmation
+    question: "System assembled correctly?"
+    header: "Assembly"
+    options:
+      - label: "Yes"
+        description: "Proceed to validation"
+      - label: "No"
+        description: "Assembly issues found"
+
+  G8_validation:
+    type: go_no_go
+    question: "Do you approve this system for delivery?"
+    header: "Final"
+    options:
+      - label: "Approve"
+        description: "System approved, deliver"
+      - label: "Fix"
+        description: "Address specific issues first"
+      - label: "Reject"
+        description: "Major issues, needs rework"
+
+# ============================================
+# IMPLEMENTATION NOTES
+# ============================================
+implementation:
+
+  tool_usage: |
+    Use AskUserQuestion tool with this format:
+
+    ```yaml
+    questions:
+      - question: "{question_text}"
+        header: "{short_header}"
+        multiSelect: true/false
+        options:
+          - label: "{option_label}"
+            description: "{consequence_description}"
+    ```
+
+  error_handling: |
+    If user selects "Other" (auto-provided option):
+    1. Capture free-text input
+    2. Parse for intent
+    3. Adjust workflow accordingly
+    4. Confirm understanding before proceeding
+
+  timeout_handling: |
+    If user doesn't respond:
+    1. Wait for explicit response (no timeouts on critical gates)
+    2. For non-critical, can use safe default after warning
+    3. Log all defaulted decisions
+
+  principles_enforced:
+    - "P12: Always clarify before executing ambiguous tasks"
+    - "P18: Never skip elicitation for efficiency"
+    - "P4: Checkpoint at all irreversible decisions"
+
+# ============================================
+# ANTI-PATTERNS
+# ============================================
+anti_patterns:
+
+  - name: "Skip for efficiency"
+    description: "Skipping elicitation to save time"
+    consequence: "Wrong decisions made without user input"
+    fix: "P18 - Elicitation is non-negotiable"
+
+  - name: "Vague options"
+    description: "Options without clear consequences"
+    consequence: "User can't make informed decision"
+    fix: "Always include description explaining impact"
+
+  - name: "Too many options"
+    description: "More than 4 options"
+    consequence: "Decision fatigue, slower responses"
+    fix: "Group related options, max 4 per question"
+
+  - name: "Missing Other"
+    description: "No way for user to provide custom input"
+    consequence: "User forced into predefined choices"
+    fix: "Other option is auto-provided by tool"
+
+  - name: "Assumption on silence"
+    description: "Proceeding without explicit response"
+    consequence: "User may disagree with assumed decision"
+    fix: "Wait for explicit response on critical gates"

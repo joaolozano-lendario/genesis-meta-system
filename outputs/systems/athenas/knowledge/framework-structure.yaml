@@ -1,0 +1,427 @@
+# ATHENAS Framework Structure Template
+# 13 seções obrigatórias para todo framework estratégico
+
+mandatory_sections:
+  section_01:
+    name: "Nome e Objetivo"
+    name_en: "Name and Objective"
+    order: 1
+
+    required_elements:
+      - name: "Nome do Framework"
+        description: "Deve ser evocativo e memorável"
+        example: "Compasso Estratégico de Produto"
+
+      - name: "Tagline"
+        description: "1 frase que resume o propósito"
+        example: "Defina direção de produto sem se perder em detalhes"
+
+      - name: "Objetivo Principal"
+        description: "O que este framework resolve?"
+        example: "Alinhar time de produto em torno de visão compartilhada e critérios de decisão"
+
+      - name: "Não-Objetivos"
+        description: "O que este framework NÃO resolve?"
+        example: "Não define roadmap detalhado nem prioriza features específicas"
+
+    quality_checks:
+      - "Objetivo é específico e testável?"
+      - "Não-objetivos previnem mal-uso comum?"
+      - "Nome comunica essência sem jargão?"
+
+  section_02:
+    name: "Escopo (Dentro/Fora)"
+    name_en: "Scope (In/Out)"
+    order: 2
+
+    required_elements:
+      - name: "Dentro do Escopo"
+        description: "Atividades, decisões, artefatos incluídos"
+        format: "Lista bullet com 5-10 itens"
+
+      - name: "Fora do Escopo"
+        description: "O que explicitamente NÃO está incluído"
+        format: "Lista bullet com 3-7 itens"
+
+      - name: "Zona Cinza"
+        description: "Casos limítrofes e como tratá-los"
+        format: "Se X então Y (regras de arbitragem)"
+
+    quality_checks:
+      - "Escopo previne scope creep?"
+      - "Zona cinza tem regras claras?"
+      - "Fácil decidir se algo está dentro/fora?"
+
+  section_03:
+    name: "Quando Usar e Pré-requisitos"
+    name_en: "When to Use and Prerequisites"
+    order: 3
+
+    required_elements:
+      - name: "Quando Usar"
+        description: "Cenários/sinais que indicam necessidade do framework"
+        format: "Lista de situações específicas"
+        example:
+          - "Início de ciclo de planejamento estratégico"
+          - "Time desalinhado sobre prioridades"
+          - "Pivô ou mudança de mercado"
+
+      - name: "Quando NÃO Usar"
+        description: "Contextos onde framework é overkill ou inadequado"
+        example:
+          - "Decisões táticas do dia-a-dia"
+          - "Time < 5 pessoas (alinhamento informal suficiente)"
+
+      - name: "Pré-requisitos"
+        description: "O que deve existir antes de aplicar framework"
+        categories:
+          - "Insumos (dados, documentos, pessoas)"
+          - "Capacidades (skills, ferramentas)"
+          - "Condições (tempo, orçamento, autoridade)"
+
+      - name: "Anti-requisitos"
+        description: "O que NÃO deve existir (sinais de contraindicação)"
+        example: "Crise ativa (estabilizar primeiro)"
+
+    quality_checks:
+      - "Fácil decidir se é o momento certo?"
+      - "Pré-requisitos são verificáveis?"
+      - "Anti-requisitos previnem uso inadequado?"
+
+  section_04:
+    name: "Fases e Passos"
+    name_en: "Phases and Steps"
+    order: 4
+
+    required_elements:
+      - name: "Estrutura de Fases"
+        description: "3-7 fases sequenciais ou paralelas"
+        format: |
+          Para cada fase:
+          - Nome
+          - Objetivo da fase
+          - Entradas necessárias
+          - Atividades (passos)
+          - Saídas esperadas
+          - Critério de conclusão
+
+      - name: "Passos por Fase"
+        description: "Decomposição de cada fase em ações"
+        format: "Verbos de ação + objeto + critério"
+        example: "Mapear stakeholders-chave (até saturação de perspectivas)"
+
+      - name: "Dependências entre Fases"
+        description: "Quais fases bloqueiam quais"
+        format: "Diagrama ou matriz de dependência"
+
+      - name: "Opções de Paralelização"
+        description: "Onde é possível ganhar tempo"
+        example: "Fases 2 e 3 podem rodar em paralelo se houver capacidade"
+
+    quality_checks:
+      - "Fases têm critérios de saída objetivos?"
+      - "Possível estimar duração de cada fase?"
+      - "Dependências estão explícitas?"
+
+  section_05:
+    name: "Decisões-Chave"
+    name_en: "Key Decisions"
+    order: 5
+
+    required_elements:
+      - name: "Catálogo de Decisões"
+        description: "Decisões críticas que framework força"
+        format: |
+          Para cada decisão:
+          - Descrição
+          - Momento (em qual fase)
+          - Decisor (quem tem autoridade)
+          - Insumos necessários
+          - Consequências de adiar/errar
+
+      - name: "Árvore de Decisão"
+        description: "Fluxo de decisões dependentes"
+        example: "Se escolhemos X na Fase 2, então Fase 3 tem opções A ou B"
+
+      - name: "Critérios de Decisão"
+        description: "Como avaliar alternativas"
+        format: "Heurísticas, regras, trade-offs"
+
+    quality_checks:
+      - "Decisões estão no momento certo (nem cedo nem tarde)?"
+      - "Autoridade decisória está clara?"
+      - "Existe plano B se decisão for incorreta?"
+
+  section_06:
+    name: "Heurísticas e Operadores"
+    name_en: "Heuristics and Operators"
+    order: 6
+
+    required_elements:
+      - name: "Heurísticas"
+        description: "Regras práticas para acelerar decisões"
+        format: "Se [condição] então [ação]"
+        examples:
+          - "Se stakeholders divergem após 2 rodadas, escalar para decisor superior"
+          - "Se análise > 1 semana, dados suficientes já existem"
+
+      - name: "Operadores Mentais"
+        description: "Ferramentas cognitivas para aplicar framework"
+        examples:
+          - "Inversão: 'O que NÃO queremos?' antes de 'O que queremos?'"
+          - "Pré-mortem: 'Por que este plano falhou?' (futuro → passado)"
+          - "Satisficing: 'Bom o suficiente dado restrições' vs. otimização"
+
+      - name: "Atalhos e Variações"
+        description: "Versões compactadas para contextos específicos"
+        example: "Versão Express (2h) vs. Completa (2 dias)"
+
+    quality_checks:
+      - "Heurísticas são falsificáveis (não sempre corretas)?"
+      - "Operadores reduzem carga cognitiva?"
+      - "Atalhos mantêm rigor essencial?"
+
+  section_07:
+    name: "Artefatos por Fase"
+    name_en: "Artifacts per Phase"
+    order: 7
+
+    required_elements:
+      - name: "Inventário de Artefatos"
+        description: "Documentos, modelos, outputs tangíveis"
+        format: |
+          Para cada artefato:
+          - Nome
+          - Fase de origem
+          - Formato (doc, planilha, diagrama)
+          - Template (se aplicável)
+          - Audiência
+          - Critério de qualidade
+
+      - name: "Artefatos Opcionais"
+        description: "Outputs úteis mas não obrigatórios"
+        example: "Dashboard de métricas (útil para acompanhamento, não essencial)"
+
+      - name: "Artefatos de Handoff"
+        description: "O que é passado para próximo framework/time"
+        example: "Visão estratégica → Motor de Priorização"
+
+    quality_checks:
+      - "Todo artefato tem propósito claro?"
+      - "Templates reduzem trabalho repetitivo?"
+      - "Fácil distinguir essencial de opcional?"
+
+  section_08:
+    name: "Métricas e Critérios de Saída"
+    name_en: "Metrics and Exit Criteria"
+    order: 8
+
+    required_elements:
+      - name: "Métricas de Processo"
+        description: "Como medimos execução do framework"
+        examples:
+          - "Tempo médio por fase"
+          - "% de passos completados"
+          - "Número de iterações até convergência"
+
+      - name: "Métricas de Resultado"
+        description: "Como medimos sucesso do framework"
+        examples:
+          - "Clareza de direção (survey 1-10)"
+          - "Alinhamento de stakeholders (% acordo)"
+          - "Qualidade de decisões (post-mortem 6 meses depois)"
+
+      - name: "Critérios de Saída por Fase"
+        description: "Quando consideramos fase concluída"
+        format: "Checklist verificável (sim/não)"
+
+      - name: "Critério de Suficiência"
+        description: "Quando framework completo está 'bom o suficiente'"
+        example: "80% dos stakeholders aprovam + sem objeções críticas"
+
+    quality_checks:
+      - "Métricas são observáveis/mensuráveis?"
+      - "Critérios de saída previnem paralisia?"
+      - "Possível distinguir sucesso de fracasso?"
+
+  section_09:
+    name: "Riscos e Mitigações"
+    name_en: "Risks and Mitigations"
+    order: 9
+
+    required_elements:
+      - name: "Riscos de Execução"
+        description: "O que pode dar errado ao aplicar framework"
+        format: |
+          Para cada risco:
+          - Descrição
+          - Probabilidade (alta/média/baixa)
+          - Impacto (crítico/alto/médio)
+          - Sinais de alerta
+          - Mitigação preventiva
+          - Plano de contingência
+
+      - name: "Riscos de Resultado"
+        description: "O que pode dar errado mesmo executando bem"
+        example: "Framework bem executado mas contexto mudou (estratégia obsoleta)"
+
+      - name: "Armadilhas Comuns"
+        description: "Erros frequentes de novatos"
+        example: "Pular Fase 1 para acelerar → retrabalho na Fase 3"
+
+    quality_checks:
+      - "Riscos têm mitigações concretas?"
+      - "Sinais de alerta são observáveis?"
+      - "Armadilhas têm exemplos reais?"
+
+  section_10:
+    name: "Adaptações"
+    name_en: "Adaptations"
+    order: 10
+
+    required_elements:
+      - name: "Parâmetros Variáveis"
+        description: "O que pode mudar sem quebrar framework"
+        examples:
+          - "Duração das fases (compressão temporal)"
+          - "Número de stakeholders (escala)"
+          - "Nível de formalidade (startup vs. enterprise)"
+
+      - name: "Variantes por Contexto"
+        description: "Versões especializadas do framework"
+        format: |
+          Para cada variante:
+          - Contexto (quando usar)
+          - Diferenças vs. versão base
+          - Trade-offs
+
+        example: "Variante 'Crise': Pula Fase 2, dobra velocidade, reduz rigor"
+
+      - name: "Limites de Adaptação"
+        description: "Onde adaptação vira quebra de framework"
+        example: "Se remover Fase 3, não é mais este framework"
+
+    quality_checks:
+      - "Adaptações mantêm identidade do framework?"
+      - "Limites estão explícitos?"
+      - "Variantes têm justificativa clara?"
+
+  section_11:
+    name: "Anti-Padrões"
+    name_en: "Anti-Patterns"
+    order: 11
+
+    required_elements:
+      - name: "Catálogo de Anti-Padrões"
+        description: "Uso incorreto ou distorção do framework"
+        format: |
+          Para cada anti-padrão:
+          - Nome
+          - Descrição (como se manifesta)
+          - Por que é ruim (consequências)
+          - Como remediar
+          - Como prevenir
+
+      - name: "Sinais de Degeneração"
+        description: "Como detectar que framework virou teatro"
+        examples:
+          - "Artefatos são produzidos mas ninguém lê"
+          - "Decisões já estão tomadas, framework é formalidade"
+          - "Participantes não entendem propósito"
+
+    quality_checks:
+      - "Anti-padrões são reconhecíveis?"
+      - "Remediações são acionáveis?"
+      - "Sinais de degeneração são observáveis?"
+
+  section_12:
+    name: "Guia Rápido"
+    name_en: "Quick Guide"
+    order: 12
+
+    required_elements:
+      - name: "TL;DR (1 parágrafo)"
+        description: "Essência do framework em 3-5 frases"
+
+      - name: "Checklist de Execução"
+        description: "Versão compacta para quem já conhece framework"
+        format: "Lista de checkboxes, 1 página máxima"
+
+      - name: "Decisões em 1 Página"
+        description: "Árvore de decisão visual"
+        format: "Flowchart ou tabela compacta"
+
+      - name: "Templates Essenciais"
+        description: "Links para artefatos principais"
+
+    quality_checks:
+      - "TL;DR captura essência?"
+      - "Checklist é executável sem ler framework completo?"
+      - "Guia cabe em 1-2 páginas?"
+
+  section_13:
+    name: "DNA do Framework"
+    name_en: "Framework DNA"
+    order: 13
+
+    required_elements:
+      - name: "Arquétipo Primário"
+        description: "Qual dos 9 arquétipos define este framework"
+        reference: "archetypes-catalog.yaml"
+
+      - name: "Arquétipos Secundários"
+        description: "Outros arquétipos compostos (se aplicável)"
+
+      - name: "Valores ATHENAS"
+        description: "Como framework satisfaz hierarquia de valores"
+        format: |
+          - Rigor: [como mantém precisão]
+          - Ergonomia: [como facilita uso]
+          - Impacto: [qual resultado entrega]
+          - Adaptabilidade: [como se adapta]
+          - Parcimônia: [como evita complexidade desnecessária]
+
+      - name: "Histórico de Evolução"
+        description: "Versões anteriores, mudanças principais"
+
+      - name: "Casos de Uso Reais"
+        description: "Onde framework foi aplicado com sucesso"
+
+    quality_checks:
+      - "Arquétipo está correto (consultar catálogo)?"
+      - "Valores ATHENAS são evidentes na estrutura?"
+      - "Casos de uso validam eficácia?"
+
+validation:
+  completeness_check:
+    description: "Framework só está completo se todas 13 seções existem"
+    enforcement: "Checklist de validação antes de publicação"
+
+  quality_gates:
+    gate_1_structure:
+      question: "Todas as 13 seções estão presentes?"
+      criterion: "Sim para todas"
+
+    gate_2_rigor:
+      question: "Seções têm profundidade adequada (não apenas títulos)?"
+      criterion: "Cada seção tem elementos obrigatórios preenchidos"
+
+    gate_3_usability:
+      question: "Alguém consegue usar framework sem autor presente?"
+      criterion: "Teste com usuário ingênuo (não envolvido na criação)"
+
+    gate_4_coherence:
+      question: "Seções são consistentes entre si?"
+      criterion: "Sem contradições, artefatos/fases/decisões alinhados"
+
+meta:
+  version: "1.0"
+  system: "ATHENAS"
+  purpose: "Mandatory structure for all strategic frameworks"
+  usage: |
+    Use este template ao criar novo framework:
+    1. Preencha seções na ordem (1 → 13)
+    2. Valide elementos obrigatórios de cada seção
+    3. Execute quality checks
+    4. Teste com usuário antes de publicar
+    5. Itere baseado em feedback de uso real

@@ -1,0 +1,291 @@
+# GENESIS Task Tool Patterns
+# ===========================
+# Patterns for using the Task tool for parallel execution
+#
+# Principles Applied:
+# - P1: Parallelism-First
+# - P9: Context-Minimal
+
+version: "1.0"
+description: |
+  Patterns for leveraging the Task tool to execute independent
+  operations in parallel, improving generation speed.
+
+# ============================================
+# WHEN TO USE TASK TOOL
+# ============================================
+usage_guidelines:
+
+  use_when:
+    - "Multiple independent operations can run simultaneously"
+    - "Exploring codebase for patterns (subagent_type: Explore)"
+    - "Complex research across multiple domains"
+    - "Generating multiple independent components"
+
+  do_not_use_when:
+    - "Operations have dependencies (must be sequential)"
+    - "Single, simple operation"
+    - "Results of one operation needed before starting another"
+
+  subagent_types:
+    Explore:
+      purpose: "Fast codebase exploration and pattern finding"
+      use_for:
+        - "Finding existing patterns in codebase"
+        - "Searching for similar implementations"
+        - "Understanding codebase structure"
+
+    general-purpose:
+      purpose: "Complex multi-step autonomous tasks"
+      use_for:
+        - "Research requiring multiple searches"
+        - "Complex analysis tasks"
+        - "Multi-file operations"
+
+    Plan:
+      purpose: "Architecture and implementation planning"
+      use_for:
+        - "Designing implementation strategies"
+        - "Identifying critical files and dependencies"
+        - "Planning complex refactoring"
+
+# ============================================
+# PARALLEL EXECUTION PATTERNS
+# ============================================
+patterns:
+
+  # Pattern 1: Parallel Agent Generation
+  parallel_agent_generation:
+    description: |
+      Generate multiple agents simultaneously when they are independent.
+    when_to_use: "Phase 3 (AGENTS) - Multiple agents to create"
+    implementation: |
+      In meta-orchestrator during Phase 3, launch parallel Task tool calls
+      for each independent agent. Each task uses:
+      - Template: templates/system-output/agent-template.md
+      - Persona from: knowledge/agent-personas.yaml
+      - Output to: outputs/systems/{slug}/agents/{agent-name}.md
+
+      Wait for all tasks to complete, then consolidate results.
+    benefits:
+      - "Faster generation"
+      - "Independent failures don't block others"
+
+  # Pattern 2: Parallel Task Generation
+  parallel_task_generation:
+    description: |
+      Generate multiple tasks simultaneously when they are independent.
+    when_to_use: "Phase 5 (TASKS) - Multiple tasks to create"
+    implementation: |
+      Tasks for different phases can be generated in parallel
+      since they don't depend on each other.
+
+      Launch parallel Task tool calls for:
+      - Phase 0 tasks
+      - Phase 1 tasks
+      - Phase 2 tasks
+      - etc
+
+      Consolidate all task files after parallel completion.
+    benefits:
+      - "Significant time savings"
+      - "Each phase's tasks can be validated independently"
+
+  # Pattern 3: Parallel Support File Generation
+  parallel_support_files:
+    description: |
+      Generate support files (CLAUDE.md, config.yaml, etc.) in parallel.
+    when_to_use: "Phase 6 (SUPPORT) - Multiple support files"
+    implementation: |
+      Support files are independent of each other.
+      Launch parallel tasks for:
+      - CLAUDE.md generation
+      - config.yaml generation
+      - settings.local.json generation
+      - checklists generation
+
+      All can run simultaneously.
+    benefits:
+      - "Fast support file creation"
+      - "Each file can be validated independently"
+
+  # Pattern 4: Parallel Exploration
+  parallel_exploration:
+    description: |
+      Use Explore subagent for parallel codebase exploration.
+    when_to_use: "When understanding existing patterns or finding references"
+    implementation: |
+      Launch multiple Explore tasks simultaneously:
+      - Task 1: Find all YAML workflow definitions
+      - Task 2: Find all agent .md files and extract structure
+      - Task 3: Find all task .md files and list inputs/outputs
+
+      Consolidate findings for architecture decisions.
+    benefits:
+      - "Fast codebase understanding"
+      - "Multiple aspects explored simultaneously"
+
+  # Pattern 5: Parallel Validation
+  parallel_validation:
+    description: |
+      Run multiple validation checks in parallel.
+    when_to_use: "Phase 8 (VALIDATE) - Multiple validation aspects"
+    implementation: |
+      Different validation checks are independent.
+      Launch parallel tasks for:
+      - Completeness check (all required files exist)
+      - Consistency check (all references resolve)
+      - Principles check (score against 20 principles)
+
+      Aggregate scores after parallel completion.
+    benefits:
+      - "Fast comprehensive validation"
+      - "Each aspect reported independently"
+
+# ============================================
+# SEQUENTIAL VS PARALLEL DECISION
+# ============================================
+decision_matrix:
+
+  sequential_required:
+    - "Phase 0 to Phase 1: Classification needs parsed brief"
+    - "Phase 1 to Phase 2: Structure needs classification"
+    - "Phase 2 to Phase 3: Agents need structure definition"
+    - "Any gate check: Must wait for phase completion"
+
+  parallel_possible:
+    - "Within Phase 3: Multiple agents (independent)"
+    - "Within Phase 5: Multiple tasks (independent)"
+    - "Within Phase 6: Support files (independent)"
+    - "Within Phase 8: Validation checks (independent)"
+
+  decision_rule: |
+    Ask: "Does operation B need output from operation A?"
+    - YES: Sequential (A then B)
+    - NO: Parallel (A and B simultaneously)
+
+# ============================================
+# WORKFLOW INTEGRATION
+# ============================================
+workflow_integration:
+
+  phase_3_agents:
+    parallel_blocks:
+      - agents_that_dont_depend_on_each_other:
+          - domain-analyst
+          - system-architect
+          - component-generator
+          - system-validator
+    sequential_after: "meta-orchestrator (needs to know other agents)"
+
+  phase_5_tasks:
+    parallel_blocks:
+      - phase_0_tasks
+      - phase_1_tasks
+      - phase_2_tasks
+    consolidation: "Create tasks-manifest.yaml after all complete"
+
+  phase_6_support:
+    parallel_blocks:
+      - block_1:
+          - CLAUDE.md
+          - README.md
+      - block_2:
+          - config.yaml
+          - settings.local.json
+      - block_3:
+          - checklists
+          - templates
+    consolidation: "Verify cross-references after all complete"
+
+  phase_8_validate:
+    parallel_blocks:
+      - completeness_check
+      - consistency_check
+      - principles_check
+    consolidation: "Generate unified validation-report.md"
+
+# ============================================
+# RESULT CONSOLIDATION
+# ============================================
+consolidation_patterns:
+
+  collect_and_merge:
+    description: "Collect results from parallel tasks and merge"
+    output_format: |
+      agents_manifest:
+        generated_at: timestamp
+        agents:
+          - path: result_1_path
+            status: success
+          - path: result_2_path
+            status: success
+
+  score_aggregation:
+    description: "Aggregate scores from parallel validation"
+    calculation: |
+      completeness = task1_result.score
+      consistency = task2_result.score
+      principles = task3_result.score
+      overall = (completeness * 0.3 + consistency * 0.3 + principles * 0.4)
+
+  error_collection:
+    description: "Collect errors from parallel tasks"
+    handling: |
+      Check each result for errors.
+      Collect all errors into single list.
+      Report all errors at once to user.
+
+# ============================================
+# ANTI-PATTERNS
+# ============================================
+anti_patterns:
+
+  - name: "Sequential when parallel possible"
+    description: "Running independent tasks one by one"
+    consequence: "Unnecessarily slow generation"
+    fix: "Use Task tool for parallel execution"
+
+  - name: "Parallel with dependencies"
+    description: "Running dependent tasks in parallel"
+    consequence: "Race conditions, missing inputs"
+    fix: "Analyze dependencies, sequential if needed"
+
+  - name: "No consolidation"
+    description: "Not merging parallel results"
+    consequence: "Scattered outputs, hard to track"
+    fix: "Always consolidate after parallel block"
+
+  - name: "Over-parallelization"
+    description: "Too many parallel tasks"
+    consequence: "Resource exhaustion, hard to debug"
+    fix: "Group related tasks, reasonable batch sizes"
+
+# ============================================
+# IMPLEMENTATION NOTES
+# ============================================
+implementation:
+
+  task_tool_usage: |
+    To launch parallel tasks, include multiple Task tool invocations
+    in a single message. The Task tool accepts:
+    - subagent_type: "Explore", "general-purpose", or "Plan"
+    - prompt: Detailed instructions for the task
+    - description: Short 3-5 word description
+
+    Example usage pattern:
+    1. Identify independent operations
+    2. Create prompt for each operation
+    3. Launch all Task calls in single message
+    4. Wait for all to complete
+    5. Consolidate results
+
+  best_practices:
+    - "Keep prompts self-contained with all needed context"
+    - "Specify exact output format expected"
+    - "Include success criteria in prompt"
+    - "Handle partial failures gracefully"
+
+  principles_enforced:
+    - "P1: Parallelism-First - Default to parallel"
+    - "P9: Context-Minimal - Each task gets only needed context"

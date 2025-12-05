@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(genesis-core)",
+      "WebSearch",
+      "mcp__ide__getDiagnostics"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": []
+}

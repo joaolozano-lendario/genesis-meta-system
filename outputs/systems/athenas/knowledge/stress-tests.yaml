@@ -1,0 +1,349 @@
+# ATHENAS Stress Tests for Frameworks
+# 4 testes extremos para validar robustez de frameworks estratégicos
+
+stress_tests:
+  test_1_ambiguidade:
+    name: "Teste de Ambiguidade"
+    name_en: "Ambiguity Stress Test"
+    archetype: "Stakeholder Vago"
+
+    purpose: |
+      Validar se framework funciona quando inputs são vagos, incompletos ou contraditórios.
+      Simula realidade onde stakeholders não sabem o que querem ou mudam de ideia.
+
+    scenario: |
+      Stakeholder fornece:
+      - Objetivos genéricos ("melhorar experiência do usuário")
+      - Restrições conflitantes ("rápido, barato e perfeito")
+      - Contexto incompleto (dados ausentes, premissas não validadas)
+      - Prioridades voláteis (mudam a cada interação)
+
+    execution:
+      step_1: "Aplique framework com inputs deliberadamente vagos"
+      step_2: "Identifique onde framework trava ou força clarificação"
+      step_3: "Observe se framework tem mecanismos para lidar com ambiguidade"
+      step_4: "Teste se framework produz output útil mesmo com inputs ruins"
+
+    success_criteria:
+      - name: "Elicitação Forçada"
+        description: "Framework tem perguntas que forçam stakeholder a ser específico"
+        example: "Seção 'Definição de Sucesso' com checklist obrigatório"
+
+      - name: "Exposição de Conflitos"
+        description: "Framework revela contradições em vez de esconder"
+        example: "Fase 'Validação de Restrições' identifica impossibilidades"
+
+      - name: "Degradação Graceful"
+        description: "Framework produz output parcial se inputs incompletos"
+        example: "Sinaliza 'decisão baseada em premissa não validada'"
+
+      - name: "Iteração Progressiva"
+        description: "Framework permite refinar inputs ao longo da execução"
+        example: "Fases iniciais podem ser revisitadas quando informação nova surge"
+
+    failure_modes:
+      - name: "GIGO (Garbage In, Garbage Out)"
+        description: "Framework aceita vaguidão e produz output inútil"
+        remedy: "Adicionar validação de inputs em cada fase"
+
+      - name: "Paralisia por Clareza"
+        description: "Framework exige perfeição de inputs antes de começar"
+        remedy: "Permitir início com premissas explícitas, validar depois"
+
+      - name: "Ambiguidade Escondida"
+        description: "Framework mascara ambiguidade em vez de expor"
+        remedy: "Forçar documentação de incertezas e premissas"
+
+    remediation:
+      if_fails:
+        - "Adicionar seção 'Perguntas de Elicitação' em cada fase"
+        - "Criar checklist de validação de inputs (completo/específico/consistente)"
+        - "Incluir template 'Registro de Premissas' para trackear incertezas"
+        - "Adicionar fase 'Validação de Contexto' antes de execução principal"
+
+    example_application:
+      framework: "Compasso Estratégico"
+      vague_input: "Queremos ser líderes de mercado"
+      framework_response: |
+        Fase 1 força especificação:
+        - Líder em qual dimensão? (receita, inovação, satisfação)
+        - Qual mercado? (geográfico, segmento, categoria)
+        - Quando? (1 ano, 5 anos, 10 anos)
+        - Como medimos liderança? (métrica objetiva)
+
+        Se stakeholder não responde, framework sinaliza:
+        "Visão insuficientemente específica - risco de desalinhamento alto"
+
+  test_2_colapso_restricao:
+    name: "Teste de Colapso de Restrição"
+    name_en: "Constraint Collapse Test"
+    archetype: "Recursos Cortados 50%"
+
+    purpose: |
+      Validar se framework degrada graciosamente quando restrições apertam.
+      Simula crise onde tempo/orçamento/pessoas são drasticamente reduzidos.
+
+    scenario: |
+      Durante execução do framework:
+      - Tempo disponível cai 50%
+      - Orçamento cortado pela metade
+      - Metade do time realocado
+      - Escopo não muda (mesma entrega esperada)
+
+    execution:
+      step_1: "Inicie framework com recursos normais"
+      step_2: "No meio da execução, corte recursos pela metade"
+      step_3: "Observe se framework oferece caminhos de adaptação"
+      step_4: "Teste se framework identifica o que sacrificar"
+
+    success_criteria:
+      - name: "Versão Mínima Viável"
+        description: "Framework tem variante compacta que mantém essência"
+        example: "Versão Express (2h) mantém decisões críticas da versão completa (2 dias)"
+
+      - name: "Priorização Explícita"
+        description: "Framework indica o que cortar sem quebrar"
+        example: "Fases opcionais marcadas, core path identificado"
+
+      - name: "Trade-offs Documentados"
+        description: "Framework explica custo de comprimir"
+        example: "Se pular Fase 2, risco de retrabalho aumenta 40%"
+
+      - name: "Checkpoints de Viabilidade"
+        description: "Framework tem go/no-go gates baseados em recursos"
+        example: "Se < 2 pessoas disponíveis, abortar e usar heurística"
+
+    failure_modes:
+      - name: "Rigidez Fatal"
+        description: "Framework não oferece adaptação, vira inaplicável"
+        remedy: "Adicionar seção 'Adaptações' com variantes por contexto"
+
+      - name: "Colapso Total"
+        description: "Comprimir quebra framework (resultado inútil)"
+        remedy: "Definir 'versão mínima abaixo da qual não funciona'"
+
+      - name: "Falsa Economia"
+        description: "Comprimir gera débito técnico maior que economia"
+        remedy: "Documentar custos downstream de atalhos"
+
+    remediation:
+      if_fails:
+        - "Criar matriz 'Recursos × Variantes' (completo/médio/mínimo)"
+        - "Identificar 'núcleo irredutível' do framework"
+        - "Adicionar heurísticas de substituição para fases longas"
+        - "Documentar 'quando usar framework vs. heurística simples'"
+
+    example_application:
+      framework: "Bisturi Diagnóstico"
+      normal_version: "5 fases, 2 semanas, 3 pessoas"
+      compressed_version: |
+        - Fase 1 (Sintomas): 2h workshop em vez de 3 dias de entrevistas
+        - Fase 2 (Hipóteses): Top 3 hipóteses em vez de 10
+        - Fase 3 (Testes): Validação qualitativa em vez de dados quantitativos
+        - Fase 4 (Modelo): Diagrama simplificado em vez de mapeamento completo
+        - Fase 5 (Alavancas): 1 alavanca principal em vez de 5
+
+        Trade-off documentado:
+        "Versão comprimida tem 60% de precisão da versão completa,
+        mas entrega em 20% do tempo. Use se velocidade > precisão."
+
+  test_3_consequencia_invertida:
+    name: "Teste de Consequência Invertida"
+    name_en: "Inverted Consequence Test"
+    archetype: "Sucesso que Mata"
+
+    purpose: |
+      Validar se framework considera efeitos de segunda e terceira ordem.
+      Simula cenário onde resultado 'bem-sucedido' gera consequências negativas.
+
+    scenario: |
+      Framework é executado perfeitamente e atinge objetivo declarado, MAS:
+      - Objetivo era errado (otimização local quebrou global)
+      - Sucesso criou dependência perigosa
+      - Resultado desencadeou efeito colateral imprevisto
+      - Métrica otimizada causou Goodhart's Law (gaming)
+
+    execution:
+      step_1: "Execute framework até produzir recomendação/decisão"
+      step_2: "Simule implementação bem-sucedida"
+      step_3: "Aplique 'pré-mortem invertido': 'Isso funcionou, mas quebrou X'"
+      step_4: "Observe se framework identificaria risco antecipadamente"
+
+    success_criteria:
+      - name: "Análise de Efeitos Downstream"
+        description: "Framework força pensar em 'e depois?'"
+        example: "Seção 'Consequências de Segunda Ordem' obrigatória"
+
+      - name: "Teste de Inversão"
+        description: "Framework inclui 'se conseguirmos X, o que pode dar errado?'"
+        example: "Pré-mortem como etapa de validação"
+
+      - name: "Guardas de Goodhart"
+        description: "Framework detecta quando métricas podem ser gamadas"
+        example: "Checklist 'Esta métrica pode ser otimizada perversamente?'"
+
+      - name: "Horizonte Temporal"
+        description: "Framework considera curto, médio e longo prazo"
+        example: "Métricas de sucesso em 1 mês, 6 meses, 2 anos"
+
+    failure_modes:
+      - name: "Otimização Local"
+        description: "Framework otimiza parte sem considerar todo"
+        remedy: "Adicionar análise de impacto em sistemas adjacentes"
+
+      - name: "Horizonte Curto"
+        description: "Framework só valida sucesso imediato"
+        remedy: "Incluir métricas de longo prazo e efeitos colaterais"
+
+      - name: "Gaming Invisível"
+        description: "Framework não detecta quando métricas incentivam comportamento ruim"
+        remedy: "Pré-mortem com foco em 'como isso poderia ser abusado?'"
+
+    remediation:
+      if_fails:
+        - "Adicionar fase 'Pré-Mortem Invertido' (sucesso → problemas)"
+        - "Incluir seção 'Efeitos de Ordem N' (segunda, terceira ordem)"
+        - "Criar checklist 'Goodhart': métricas podem ser gamadas?"
+        - "Adicionar validação: 'Se otimizarmos X, quem perde?'"
+
+    example_application:
+      framework: "Motor de Priorização"
+      objective: "Maximizar features entregues"
+      inversion_analysis: |
+        Sucesso: Time entrega 50% mais features por sprint
+
+        Consequências Invertidas:
+        - Qualidade cai (bugs aumentam 80%)
+        - Débito técnico explode (refactoring ignorado)
+        - Time queima (turnover dobra em 6 meses)
+        - Produto vira Frankenstein (sem coesão)
+
+        Framework deveria ter incluído:
+        - Métrica de qualidade (não só quantidade)
+        - Limite de capacidade (sustainability)
+        - Critério de coesão (features devem compor sistema, não proliferar)
+
+  test_4_diluvio_dados:
+    name: "Teste de Dilúvio de Dados"
+    name_en: "Data Deluge Test"
+    archetype: "Sobrecarga Informacional"
+
+    purpose: |
+      Validar se framework funciona quando há dados demais (não de menos).
+      Simula contexto de big data, analytics, informação contraditória em excesso.
+
+    scenario: |
+      Framework recebe:
+      - 100+ métricas disponíveis (qual usar?)
+      - Dados conflitantes (fonte A vs. B)
+      - Informação de qualidade variável
+      - Sinal perdido em ruído
+      - Análises que levam mais tempo que decisão
+
+    execution:
+      step_1: "Forneça 10x mais dados que necessário"
+      step_2: "Inclua dados contraditórios (diferentes fontes)"
+      step_3: "Observe se framework tem filtros/heurísticas"
+      step_4: "Teste se framework cai em paralisia analítica"
+
+    success_criteria:
+      - name: "Princípio de Suficiência"
+        description: "Framework define 'dados suficientes' antes de começar"
+        example: "5 métricas máximo, escolhidas por critério X"
+
+      - name: "Heurísticas de Filtragem"
+        description: "Framework tem regras para descartar dados irrelevantes"
+        example: "Ignorar métricas com < 3 meses de histórico"
+
+      - name: "Time-Boxing de Análise"
+        description: "Framework limita tempo de processamento de dados"
+        example: "Análise não pode exceder 20% do tempo total do framework"
+
+      - name: "Tratamento de Contradições"
+        description: "Framework tem protocolo para dados conflitantes"
+        example: "Se fontes divergem > 30%, investigar metodologia, senão usar média"
+
+    failure_modes:
+      - name: "Paralisia Analítica"
+        description: "Framework nunca termina análise, sempre 'precisamos de mais dados'"
+        remedy: "Definir critério de suficiência e deadline de análise"
+
+      - name: "GIGO Sofisticado"
+        description: "Usar todos os dados disponíveis (ruído + sinal)"
+        remedy: "Heurística de filtro: menos dados de maior qualidade > mais dados ruins"
+
+      - name: "Falsa Precisão"
+        description: "Apresentar resultados com 3 casas decimais baseados em dados ruins"
+        remedy: "Explicitar margem de erro e qualidade de dados"
+
+    remediation:
+      if_fails:
+        - "Adicionar seção 'Critério de Suficiência de Dados'"
+        - "Incluir heurística: 'Regra 80/20 - 20% dos dados geram 80% do insight'"
+        - "Time-box análise: 'Se > X horas, dados suficientes já existem'"
+        - "Template de avaliação de qualidade de dados (fonte, recência, viés)"
+
+    example_application:
+      framework: "Balança da Decisão"
+      scenario: "Escolher plataforma de cloud (AWS vs Azure vs GCP)"
+      data_available: |
+        - 200+ critérios de comparação
+        - Benchmarks contraditórios
+        - Estudos de caso de 50+ empresas
+        - Análises de custo com 100 variáveis
+
+      framework_response: |
+        Fase 1 - Filtragem:
+        - Reduzir a 5-7 critérios críticos (custo, performance, lock-in, ecossistema)
+        - Ignorar benchmarks > 1 ano ou sem metodologia clara
+        - Selecionar 3 estudos de caso similares ao nosso contexto
+
+        Heurística de suficiência:
+        "Se top 3 alternativas mudam após análise de critério X,
+        critério é relevante. Senão, descartar."
+
+        Time-box:
+        "Análise não pode exceder 1 semana. Decisão com dados disponíveis."
+
+validation_protocol:
+  when_to_apply:
+    description: "Aplicar stress tests em 2 momentos"
+    moments:
+      - name: "Pré-Publicação"
+        description: "Antes de framework ser considerado completo"
+        requirement: "Passar 3 de 4 testes"
+
+      - name: "Pós-Uso"
+        description: "Após framework ser aplicado em contexto real"
+        requirement: "Validar se stress tests previram problemas reais"
+
+  execution_order:
+    step_1: "Teste de Ambiguidade (mais comum)"
+    step_2: "Teste de Colapso de Restrição (segunda mais comum)"
+    step_3: "Teste de Consequência Invertida (revela design flaws)"
+    step_4: "Teste de Dilúvio de Dados (contexto específico)"
+
+  scoring:
+    per_test:
+      pass: "Framework tem mecanismos para lidar com stress"
+      partial: "Framework funciona mas requer adaptação manual"
+      fail: "Framework quebra ou produz resultado ruim"
+
+    overall:
+      excellent: "4/4 pass"
+      good: "3/4 pass, 1/4 partial"
+      acceptable: "2/4 pass, 2/4 partial"
+      needs_work: "< 2 pass"
+
+meta:
+  version: "1.0"
+  system: "ATHENAS"
+  purpose: "Validate framework robustness under extreme conditions"
+  philosophy: |
+    Frameworks devem funcionar em condições adversas, não apenas ideais.
+    Stress tests revelam fragilidades ocultas e forçam design robusto.
+
+    Se framework passa nos 4 testes, é robusto.
+    Se falha, use remediações para fortalecer.
+
+    Stress tests não são opcionais - são validação obrigatória.

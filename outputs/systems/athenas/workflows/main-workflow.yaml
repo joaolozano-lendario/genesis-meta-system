@@ -1,0 +1,294 @@
+# ============================================
+# ATHENAS - Main Workflow: Forge Framework
+# ============================================
+# Pipeline completo de forja de frameworks
+# OP-1 → G1 → OP-2 → G2 → OP-3 → G3 → OP-4 → G4
+# ============================================
+
+workflow:
+  id: "forge-framework"
+  name: "Forja de Framework Estado-da-Arte"
+  type: "sequential"
+  version: "2.0.0"
+
+  description: |
+    Pipeline completo para transformar um brief vago em um
+    framework estado-da-arte com 13 seções obrigatórias.
+
+  trigger: "/ATHENAS:tasks:forge-framework"
+
+# ============================================
+# SEQUENCE
+# ============================================
+sequence:
+  # -----------------------------------------
+  # PHASE 0: INITIALIZATION
+  # -----------------------------------------
+  - phase: "P0-Init"
+    name: "Inicialização"
+    actions:
+      - action: "TodoWrite"
+        purpose: "Criar tracking visual"
+        items:
+          - "OP-1: Decodificação"
+          - "G1: Gate de Diagnóstico"
+          - "OP-2: Arquitetura"
+          - "G2: Gate de Arquitetura"
+          - "OP-3: Forjamento"
+          - "G3: Gate de Forjamento"
+          - "OP-4: Cristalização"
+          - "G4: Gate de Qualidade"
+
+      - action: "Read"
+        files:
+          - "outputs/systems/athenas/STATE.yaml"
+          - "outputs/systems/athenas/knowledge/values-hierarchy.yaml"
+          - "outputs/systems/athenas/knowledge/archetypes-catalog.yaml"
+
+      - action: "AskUserQuestion"
+        purpose: "Coletar brief"
+        question: "Descreva o problema ou objetivo para o qual precisa de um framework"
+
+  # -----------------------------------------
+  # OPERATION 1: DECODIFICAÇÃO
+  # -----------------------------------------
+  - phase: "OP-1"
+    name: "Decodificação Estrutural"
+    agent: "decoder"
+    mental_state: "analítico-cirúrgico"
+
+    tasks:
+      - "tasks/01-decode/parse-brief.md"
+      - "tasks/01-decode/identify-jtbd.md"
+      - "tasks/01-decode/select-archetype.md"
+      - "tasks/01-decode/define-scope.md"
+
+    output:
+      file: "diagnostic.yaml"
+      contains:
+        - "problema_reenquadrado"
+        - "jtbd"
+        - "arquetipo_selecionado"
+        - "escopo_dentro_fora"
+        - "pre_requisitos"
+
+  # -----------------------------------------
+  # GATE 1: DIAGNOSTIC
+  # -----------------------------------------
+  - gate: "G1"
+    name: "Gate de Diagnóstico"
+    type: "human_checkpoint"
+    checklist: "checklists/g1-diagnostic-gate.md"
+
+    validation:
+      - "Problema reenquadrado revela nova perspectiva?"
+      - "Arquétipo é inquestionavelmente adequado?"
+      - "Escopo não deixa espaço para interpretações erradas?"
+      - "Pré-requisitos preparam para o sucesso?"
+
+    action: "AskUserQuestion"
+    options:
+      - "Aprovar - Avançar para OP-2"
+      - "Ajustar - Refinar diagnóstico"
+      - "Reiniciar - Novo brief"
+
+  # -----------------------------------------
+  # OPERATION 2: ARQUITETURA
+  # -----------------------------------------
+  - phase: "OP-2"
+    name: "Arquitetura Generativa"
+    agent: "architect"
+    mental_state: "criativo-sistêmico"
+
+    tasks:
+      - "tasks/02-architect/instantiate-archetype.md"
+      - "tasks/02-architect/design-flow.md"
+      - "tasks/02-architect/engineer-decisions.md"
+      - "tasks/02-architect/inject-heuristics.md"
+
+    output:
+      file: "framework-v0.1.md"
+      contains:
+        - "estrutura_13_secoes"
+        - "fases_e_passos"
+        - "decisoes_chave"
+        - "metricas"
+        - "heuristicas"
+
+  # -----------------------------------------
+  # GATE 2: ARCHITECTURE
+  # -----------------------------------------
+  - gate: "G2"
+    name: "Gate de Arquitetura"
+    type: "human_checkpoint"
+    checklist: "checklists/g2-architecture-gate.md"
+
+    validation:
+      - "Fluxo é o caminho mais curto e eficaz?"
+      - "Decisões-chave forçam trade-offs importantes?"
+      - "Métricas estão ligadas ao objetivo?"
+      - "Estrutura é internamente coerente?"
+      - "Ergonomia cognitiva foi respeitada?"
+
+    action: "AskUserQuestion"
+    options:
+      - "Aprovar - Avançar para OP-3"
+      - "Ajustar - Refinar arquitetura"
+      - "Voltar - Refazer diagnóstico"
+
+  # -----------------------------------------
+  # OPERATION 3: FORJAMENTO
+  # -----------------------------------------
+  - phase: "OP-3"
+    name: "Forjamento Antifrágil"
+    agent: "forger"
+    mental_state: "cético-pragmático"
+
+    tasks:
+      - "tasks/03-forge/run-stress-tests.md"
+      - "tasks/03-forge/analyze-impact.md"
+      - "tasks/03-forge/design-adaptations.md"
+      - "tasks/03-forge/identify-risks.md"
+
+    stress_tests:
+      - name: "Teste de Ambiguidade"
+        scenario: "Stakeholder com briefing vago"
+      - name: "Teste de Colapso de Restrição"
+        scenario: "Recursos cortados em 50%"
+      - name: "Teste de Consequência Invertida"
+        scenario: "Sucesso causa efeito negativo"
+      - name: "Teste de Dilúvio de Dados"
+        scenario: "Excesso de informação"
+
+    output:
+      file: "framework-v0.9.md"
+      contains:
+        - "stress_test_results"
+        - "adaptacoes"
+        - "riscos_e_mitigacoes"
+        - "analise_impacto_sistemico"
+
+  # -----------------------------------------
+  # GATE 3: FORGE
+  # -----------------------------------------
+  - gate: "G3"
+    name: "Gate de Forjamento"
+    type: "human_checkpoint"
+    checklist: "checklists/g3-forge-gate.md"
+
+    validation:
+      - "Framework provou resiliência contra 2+ cenários?"
+      - "Seção de Adaptações é robusta?"
+      - "Análise de risco é séria e prática?"
+      - "Framework ficou mais robusto, não mais complicado?"
+
+    action: "AskUserQuestion"
+    options:
+      - "Aprovar - Avançar para OP-4"
+      - "Mais testes - Aplicar cenários adicionais"
+      - "Voltar - Refazer arquitetura"
+
+  # -----------------------------------------
+  # OPERATION 4: CRISTALIZAÇÃO
+  # -----------------------------------------
+  - phase: "OP-4"
+    name: "Cristalização Didática"
+    agent: "crystallizer"
+    mental_state: "empático-artesanal"
+
+    tasks:
+      - "tasks/04-crystallize/refine-clarity.md"
+      - "tasks/04-crystallize/build-quick-guide.md"
+      - "tasks/04-crystallize/forge-dna.md"
+      - "tasks/04-crystallize/apply-formatting.md"
+
+    output:
+      file: "framework-v1.0.md"
+      contains:
+        - "13_secoes_completas"
+        - "guia_rapido"
+        - "dna_framework"
+        - "formatacao_visual"
+
+  # -----------------------------------------
+  # GATE 4: QUALITY
+  # -----------------------------------------
+  - gate: "G4"
+    name: "Gate de Qualidade Final"
+    type: "human_checkpoint"
+    checklist: "checklists/g4-quality-gate.md"
+
+    rubric:
+      criteria:
+        - name: "Clareza"
+          question: "Linguagem cristalina, zero ambiguidade?"
+        - name: "Coerência"
+          question: "Estrutura lógica, sem contradições?"
+        - name: "Completude"
+          question: "Todas 13 seções preenchidas?"
+        - name: "Acionabilidade"
+          question: "Passos concretos, executáveis?"
+        - name: "Mensurabilidade"
+          question: "Métricas verificáveis?"
+        - name: "Adaptabilidade"
+          question: "Variantes para contextos?"
+        - name: "Resiliência"
+          question: "Passou stress tests?"
+        - name: "Ergonomia"
+          question: "Carga cognitiva minimizada?"
+        - name: "Alinhamento"
+          question: "Conectado a objetivo estratégico?"
+      scale: [1, 2, 3, 4, 5]
+      passing_score: 4.0
+
+    action: "AskUserQuestion"
+    options:
+      - "Aprovar - Framework v1.0 finalizado"
+      - "Polir mais - Refinar cristalização"
+      - "Voltar - Refazer forjamento"
+
+  # -----------------------------------------
+  # FINALIZATION
+  # -----------------------------------------
+  - phase: "P-Final"
+    name: "Finalização"
+    actions:
+      - action: "Write"
+        purpose: "Salvar framework final"
+        path: "outputs/frameworks/{slug}/framework-v1.0.md"
+
+      - action: "Update"
+        file: "outputs/systems/athenas/STATE.yaml"
+        fields:
+          - "generated_frameworks"
+          - "session_history"
+
+      - action: "TodoWrite"
+        purpose: "Marcar todos como completos"
+
+      - action: "Present"
+        purpose: "Mostrar framework ao usuário"
+        format: "markdown"
+
+# ============================================
+# ERROR HANDLING
+# ============================================
+error_handling:
+  gate_rejection:
+    G1: "Voltar para P0-Init com clarificação"
+    G2: "Voltar para OP-1 ou ajustar OP-2"
+    G3: "Voltar para OP-2 ou adicionar mais testes"
+    G4: "Voltar para OP-3 ou polir mais"
+
+  timeout:
+    action: "Save progress to STATE.yaml"
+    resume: "/ATHENAS:tasks:forge-framework --resume"
+
+# ============================================
+# METADATA
+# ============================================
+metadata:
+  created: "2025-12-04"
+  author: "GENESIS v2.0.0"
+  type: "COGNITIVE"
+  estimated_time: "30-60 minutes"

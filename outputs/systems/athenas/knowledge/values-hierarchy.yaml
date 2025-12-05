@@ -1,0 +1,163 @@
+# ATHENAS Values Hierarchy
+# Sistema hierárquico de valores para design de frameworks estratégicos
+
+hierarchy_order:
+  - rigor
+  - ergonomia
+  - impacto
+  - adaptabilidade
+  - parcimonia
+
+values:
+  rigor:
+    position: 1
+    definition: |
+      Frameworks devem ser intelectualmente honestos e tecnicamente precisos.
+      Não simplificam excessivamente nem prometem resultados mágicos.
+      Reconhecem limites, incertezas e trade-offs explicitamente.
+
+    test_rapido: |
+      "Este framework funciona em 100% dos casos?" → Se sim, falta rigor.
+      "Onde este framework falha?" → Deve ter resposta clara.
+      "O que este framework NÃO resolve?" → Deve estar explícito.
+
+    aplicar:
+      - Incluir seção "Quando NÃO usar"
+      - Documentar pré-requisitos e limitações
+      - Explicitar trade-offs em cada decisão
+      - Adicionar casos onde o framework colapsa
+      - Definir métricas de saída objetivas
+
+    arbitration_rule: |
+      Rigor nunca é negociado. Se conflitar com outros valores:
+      - vs Ergonomia: Mantenha rigor, melhore explicação
+      - vs Impacto: Mantenha rigor, ajuste escopo
+      - vs Adaptabilidade: Mantenha rigor, ofereça variantes
+      - vs Parcimônia: Mantenha rigor, organize complexidade
+
+  ergonomia:
+    position: 2
+    definition: |
+      Frameworks devem ser utilizáveis por quem precisa deles.
+      Reduzem carga cognitiva, oferecem entrada rápida (quick start),
+      e escalabilidade de profundidade (shallow → deep).
+
+    test_rapido: |
+      "Alguém consegue começar em 15 minutos?" → Teste de entrada rápida.
+      "Alguém consegue ir fundo sem se perder?" → Teste de profundidade.
+      "O framework tem pontos de parada claros?" → Teste de navegação.
+
+    aplicar:
+      - Criar "Guia Rápido" (1 página, 5 passos máximo)
+      - Usar templates preenchíveis para cada fase
+      - Adicionar checklist de decisões críticas
+      - Fornecer exemplos concretos, não abstratos
+      - Estruturar em fases com critérios de saída
+
+    arbitration_rule: |
+      Ergonomia é subordinada ao rigor, mas prioritária sobre impacto:
+      - vs Rigor: Simplifique apresentação, não conteúdo
+      - vs Impacto: Prefira uso correto a uso amplo
+      - vs Adaptabilidade: Ofereça caminho padrão + variações
+      - vs Parcimônia: Adicione estrutura se facilitar uso
+
+  impacto:
+    position: 3
+    definition: |
+      Frameworks devem resolver problemas reais de forma mensurável.
+      O resultado deve ser observável, validável e valioso.
+      Impacto sem rigor é teatro; impacto sem ergonomia é desperdício.
+
+    test_rapido: |
+      "Qual resultado concreto este framework entrega?" → Deve ser específico.
+      "Como sabemos que funcionou?" → Deve ter métrica observável.
+      "Qual o custo de não usar?" → Deve quantificar oportunidade perdida.
+
+    aplicar:
+      - Definir métricas de sucesso por fase
+      - Incluir exemplos de antes/depois
+      - Documentar ROI típico (tempo, qualidade, risco)
+      - Adicionar casos de estudo reais
+      - Conectar artefatos a decisões downstream
+
+    arbitration_rule: |
+      Impacto é validado por rigor e ergonomia:
+      - vs Rigor: Impacto sem fundamento é descartado
+      - vs Ergonomia: Impacto sem usabilidade é desperdiçado
+      - vs Adaptabilidade: Prefira impacto profundo a amplitude
+      - vs Parcimônia: Aceite complexidade se impacto justificar
+
+  adaptabilidade:
+    position: 4
+    definition: |
+      Frameworks devem funcionar em contextos variados sem perder identidade.
+      Adaptação é parametrização consciente, não customização ad-hoc.
+      Limite entre "adaptar" e "quebrar" deve ser explícito.
+
+    test_rapido: |
+      "Este framework funciona em contextos opostos?" → Teste de flexibilidade.
+      "Quais parâmetros podem variar sem quebrar a lógica?" → Teste de robustez.
+      "Onde a adaptação vira gambiarra?" → Teste de integridade.
+
+    aplicar:
+      - Seção "Adaptações" com cenários e regras
+      - Identificar componentes fixos vs. variáveis
+      - Fornecer variantes para contextos específicos
+      - Documentar quando "forkar" o framework
+      - Incluir anti-padrões de adaptação
+
+    arbitration_rule: |
+      Adaptabilidade não quebra rigor, ergonomia ou impacto:
+      - vs Rigor: Adaptação deve manter fundamentos
+      - vs Ergonomia: Adaptação não pode tornar confuso
+      - vs Impacto: Adaptação deve preservar resultado
+      - vs Parcimônia: Evite proliferação de variantes
+
+  parcimonia:
+    position: 5
+    definition: |
+      Frameworks devem ser tão simples quanto possível, mas não mais.
+      Cada componente deve justificar sua existência.
+      Complexidade aceita apenas quando comprada por rigor/impacto.
+
+    test_rapido: |
+      "Se removermos X, o framework quebra?" → Teste de necessidade.
+      "Existe forma mais simples de atingir mesmo resultado?" → Teste de economia.
+      "A complexidade está pagando por algo?" → Teste de custo-benefício.
+
+    aplicar:
+      - Eliminar passos redundantes
+      - Consolidar artefatos similares
+      - Reduzir cerimônia sem perder substância
+      - Usar heurísticas para substituir processos longos
+      - Documentar "versão mínima viável" do framework
+
+    arbitration_rule: |
+      Parcimônia é desejável, mas subordinada a tudo:
+      - vs Rigor: Aceite complexidade se necessária para precisão
+      - vs Ergonomia: Aceite passos extras se facilitarem uso
+      - vs Impacto: Aceite processo longo se entregar resultado
+      - vs Adaptabilidade: Aceite variantes se contexto exigir
+
+collision_protocol:
+  step_1_identify: |
+    Identifique qual valor está sendo violado.
+    Exemplo: "Framework simples mas impreciso" → Rigor violado.
+
+  step_2_hierarchy: |
+    Consulte hierarquia: Rigor > Ergonomia > Impacto > Adaptabilidade > Parcimônia.
+    O valor superior sempre vence.
+
+  step_3_remediation: |
+    Use regra de arbitragem do valor superior para resolver conflito.
+    Exemplo: Rigor vs Parcimônia → Mantenha rigor, organize complexidade.
+
+  step_4_document: |
+    Documente o trade-off escolhido no framework.
+    Explique por que complexidade/restrição existe.
+
+meta:
+  version: "1.0"
+  system: "ATHENAS"
+  purpose: "Value system for strategic framework design"
+  usage: "Consult during framework creation and validation"

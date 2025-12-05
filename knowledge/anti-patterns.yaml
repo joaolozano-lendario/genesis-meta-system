@@ -1,0 +1,439 @@
+# ============================================
+# GENESIS - Anti-Patterns Knowledge Base
+# ============================================
+# O que NUNCA fazer ao criar sistemas Claude Code Native
+# Destilado de: AIOS, MMOS, Sintetica, Research Papers
+# ============================================
+
+version: "1.0.0"
+last_updated: "2025-12-04"
+total_anti_patterns: 25
+
+# ============================================
+# CATEGORIA: ARCHITECTURAL
+# ============================================
+anti_patterns:
+  - id: "AP-001"
+    name: "Context Overload"
+    category: "architectural"
+    severity: "critical"
+    description: "Carregar todo o codebase/documentacao no contexto"
+    why: |
+      LLMs perdem qualidade com contexto excessivo.
+      "Lost-in-the-middle" - info critica no meio e ignorada.
+      Tokens desperdicados com info irrelevante.
+    alternative: |
+      Context minimal - apenas o necessario para a tarefa atual.
+      Lazy loading de recursos.
+      References via pointers, nao inline.
+    evidence: "Research: Lost-in-the-middle phenomenon"
+
+  - id: "AP-002"
+    name: "Monolithic Context"
+    category: "architectural"
+    severity: "high"
+    description: "Um documento gigante com toda informacao"
+    why: |
+      Dificulta manutencao.
+      Impossibilita loading seletivo.
+      Context tokens excessivos.
+    alternative: |
+      Document sharding - quebrar em arquivos focados.
+      <1000 tokens por documento ideal.
+      Hierarquia de arquivos por assunto.
+    evidence: "AIOS KB: 35K tokens = problema"
+
+  - id: "AP-003"
+    name: "Broken References"
+    category: "architectural"
+    severity: "critical"
+    description: "Referenciar arquivos que nao existem"
+    why: |
+      Causa erros em runtime.
+      Indica inconsistencia do sistema.
+      Frustra usuario e Claude.
+    alternative: |
+      Validacao de referencias pre-commit.
+      File dependency map.
+      Criar arquivos antes de referenciar.
+    evidence: "Hooks nao instalados = refs quebradas"
+
+  - id: "AP-004"
+    name: "Over-Engineering"
+    category: "architectural"
+    severity: "high"
+    description: "Mais componentes/agents que necessario"
+    why: |
+      Complexidade desnecessaria.
+      Mais pontos de falha.
+      Tokens desperdicados.
+    alternative: |
+      Comece simples, evolua com feedback.
+      Cada componente deve justificar existencia.
+      Sintetica v4.0: 14 agents → 4 perspectives.
+    evidence: "Meta-principio M2: Simplicidade e feature"
+
+  - id: "AP-005"
+    name: "Generalista Overload"
+    category: "architectural"
+    severity: "high"
+    description: "Um agent que faz tudo"
+    why: |
+      Persona diluida.
+      Contexto excessivo por agent.
+      Sem especializacao = baixa qualidade.
+    alternative: |
+      Agents especializados com foco claro.
+      Handoffs entre agents.
+      Cada agent = uma responsabilidade.
+    evidence: "P5: Modular-Composition"
+
+# ============================================
+# CATEGORIA: OPERATIONAL
+# ============================================
+  - id: "AP-006"
+    name: "Skip Elicitation"
+    category: "operational"
+    severity: "critical"
+    description: "Pular interacao com usuario por 'eficiencia'"
+    why: |
+      Decisoes erradas sem validacao.
+      Trabalho desperdicado.
+      Viola P18: Elicitation Non-Negotiable.
+    alternative: |
+      NUNCA pular quando elicit=true.
+      Checkpoints sao obrigatorios.
+      Perguntar antes de agir em decisoes criticas.
+    evidence: "P18 + ChatDev dehallucination pattern"
+
+  - id: "AP-007"
+    name: "Assume Classification"
+    category: "operational"
+    severity: "high"
+    description: "Classificar dominio/tipo sem confirmar"
+    why: |
+      Classificacao errada = arquitetura errada.
+      Usuario pode ter intencao diferente.
+      Downstream errors.
+    alternative: |
+      Apresentar classificacao detectada.
+      Pedir confirmacao explicia.
+      Permitir override manual.
+    evidence: "P12: Clarify-Before-Execute"
+
+  - id: "AP-008"
+    name: "Ignore STATE"
+    category: "operational"
+    severity: "critical"
+    description: "Nao ler STATE.yaml antes de agir"
+    why: |
+      Perde contexto da sessao anterior.
+      Repete trabalho ja feito.
+      Inconsistencia de progresso.
+    alternative: |
+      SEMPRE ler STATE.yaml primeiro.
+      Atualizar STATE apos cada acao significativa.
+      STATE e a consciencia do sistema.
+    evidence: "P2: State-Externalized"
+
+  - id: "AP-009"
+    name: "Sequential When Parallel"
+    category: "operational"
+    severity: "medium"
+    description: "Executar sequencialmente tasks que podem ser paralelas"
+    why: |
+      Desperidca tempo.
+      Sub-utiliza Task tool.
+      Latencia desnecessaria.
+    alternative: |
+      Identificar tasks independentes.
+      Usar Task tool com multiplas chamadas.
+      Fan-out pattern.
+    evidence: "P1: Parallelism-First"
+
+  - id: "AP-010"
+    name: "Hooks Not Installed"
+    category: "operational"
+    severity: "high"
+    description: "Hooks documentados mas nao instalados"
+    why: |
+      Validacao nao acontece.
+      Sync automatico nao funciona.
+      Doc != Realidade.
+    alternative: |
+      install-hooks.sh executado.
+      Verificar .git/hooks/ tem os hooks.
+      Testar hooks antes de confiar.
+    evidence: "P20: Verify Implementation"
+
+# ============================================
+# CATEGORIA: QUALITY
+# ============================================
+  - id: "AP-011"
+    name: "Placeholders Left Behind"
+    category: "quality"
+    severity: "high"
+    description: "Deixar {{PLACEHOLDERS}} em outputs finais"
+    why: |
+      Output incompleto.
+      Erro em runtime.
+      Impressao de baixa qualidade.
+    alternative: |
+      Validacao de placeholders em hooks.
+      Nunca commitar com placeholders.
+      Template rendering completo.
+    evidence: "Quality gate pattern"
+
+  - id: "AP-012"
+    name: "Invalid YAML/JSON"
+    category: "quality"
+    severity: "critical"
+    description: "Arquivos YAML/JSON com sintaxe invalida"
+    why: |
+      Parse errors em runtime.
+      Sistema quebrado.
+      Erro basico evitavel.
+    alternative: |
+      Validar YAML/JSON antes de commit.
+      Usar parser no hook.
+      Verificar apos criar.
+    evidence: "Pre-commit validation"
+
+  - id: "AP-013"
+    name: "No Success Criteria"
+    category: "quality"
+    severity: "medium"
+    description: "Tasks sem criterios de sucesso definidos"
+    why: |
+      Como saber se completou?
+      Validacao impossivel.
+      Qualidade inconsistente.
+    alternative: |
+      Toda task tem success-criteria.
+      Criterios sao verificaveis.
+      Checklist de completude.
+    evidence: "Task template pattern"
+
+  - id: "AP-014"
+    name: "Skip Human Checkpoint"
+    category: "quality"
+    severity: "critical"
+    description: "Passar por checkpoints automaticamente"
+    why: |
+      Decisoes criticas sem validacao.
+      Erros propagados.
+      Trabalho desperdicado.
+    alternative: |
+      human_checkpoint: true OBRIGA pausa.
+      Apresentar summary claro.
+      Aguardar APPROVE/REVISE/RESTART.
+    evidence: "P4: Checkpoints-Strategic"
+
+# ============================================
+# CATEGORIA: COMMUNICATION
+# ============================================
+  - id: "AP-015"
+    name: "Verbose Without Summary"
+    category: "communication"
+    severity: "medium"
+    description: "Respostas longas sem resumo executivo"
+    why: |
+      Usuario perde foco.
+      Info critica diluida.
+      Frustracao.
+    alternative: |
+      Executive Summary Pattern.
+      2-4 frases no inicio.
+      Detalhes abaixo se necessario.
+    evidence: "Joao's rules: No fluff"
+
+  - id: "AP-016"
+    name: "Options Without Tradeoffs"
+    category: "communication"
+    severity: "medium"
+    description: "Apresentar opcoes sem explicar consequencias"
+    why: |
+      Usuario nao consegue decidir.
+      Decisao mal informada.
+      Retrabalho.
+    alternative: |
+      2-3 opcoes com tradeoffs claros.
+      Consequencias de cada opcao.
+      Deixar usuario decidir.
+    evidence: "Joao's rules: Options"
+
+  - id: "AP-017"
+    name: "Implement Without Context"
+    category: "communication"
+    severity: "high"
+    description: "Comecar a implementar sem mapear contexto"
+    why: |
+      Solucao errada.
+      Duplicacao de codigo.
+      Inconsistencia arquitetural.
+    alternative: |
+      Map context BEFORE executing.
+      "Where is this defined?"
+      "Where should this live?"
+    evidence: "Joao's rules: Context first"
+
+# ============================================
+# CATEGORIA: TECHNICAL
+# ============================================
+  - id: "AP-018"
+    name: "Hardcoded Values"
+    category: "technical"
+    severity: "medium"
+    description: "Valores hardcodados em vez de configuracao"
+    why: |
+      Mudanca requer code change.
+      Reuso impossivel.
+      DRY violado.
+    alternative: |
+      Configuration over code.
+      YAML/JSON para configs.
+      Valores parametrizados.
+    evidence: "Technical Philosophy: config_over_code"
+
+  - id: "AP-019"
+    name: "Editing Derived Files"
+    category: "technical"
+    severity: "high"
+    description: "Editar arquivos auto-gerados"
+    why: |
+      Mudancas sobrescritas no proximo sync.
+      Trabalho perdido.
+      Confusao sobre source of truth.
+    alternative: |
+      Editar source em expansion-packs/.
+      Nunca editar .claude/commands/.
+      Single source of truth.
+    evidence: "P6: Single-Source-of-Truth"
+
+  - id: "AP-020"
+    name: "Fake Test Data"
+    category: "technical"
+    severity: "medium"
+    description: "Validar com dados falsos em vez de reais"
+    why: |
+      Bugs nao descobertos.
+      False confidence.
+      Producao quebra.
+    alternative: |
+      Validacao com dados reais.
+      Edge cases reais.
+      Production-like testing.
+    evidence: "Technical Philosophy: real_data"
+
+# ============================================
+# CATEGORIA: PROCESS
+# ============================================
+  - id: "AP-021"
+    name: "Ceremony Blocking MVP"
+    category: "process"
+    severity: "high"
+    description: "Excesso de processo impedindo entrega"
+    why: |
+      Paralisia por analise.
+      Nada entregue.
+      Feedback impossivel.
+    alternative: |
+      MVP first.
+      Fail fast, iterate.
+      Hours/days, not weeks/months.
+    evidence: "Joao's REJECT list"
+
+  - id: "AP-022"
+    name: "Vanity Metrics"
+    category: "process"
+    severity: "medium"
+    description: "Medir coisas que nao importam"
+    why: |
+      False sense of progress.
+      Wrong optimization.
+      Wasted effort.
+    alternative: |
+      Measure what matters.
+      Actionable metrics.
+      Outcome over output.
+    evidence: "Joao's REJECT list"
+
+  - id: "AP-023"
+    name: "Isolated Systems"
+    category: "process"
+    severity: "high"
+    description: "Criar sistemas que nao se conectam"
+    why: |
+      Silos de informacao.
+      Retrabalho.
+      Inconsistencia.
+    alternative: |
+      Integration by design.
+      Shared interfaces.
+      Connected systems.
+    evidence: "Technical Philosophy: connected"
+
+  - id: "AP-024"
+    name: "Ignoring Pivot"
+    category: "process"
+    severity: "high"
+    description: "Continuar tarefa antiga quando usuario muda foco"
+    why: |
+      Trabalho desperdicado.
+      Usuario frustrado.
+      Tempo perdido.
+    alternative: |
+      Adapt immediately when user pivots.
+      Drop old task.
+      Focus on new request.
+    evidence: "Joao's rules: Adapt"
+
+  - id: "AP-025"
+    name: "Documentation Before Proof"
+    category: "process"
+    severity: "medium"
+    description: "Documentar extensivamente antes de validar"
+    why: |
+      Doc de sistema errado.
+      Retrabalho duplo.
+      Time wasted.
+    alternative: |
+      Prove with 1 example first.
+      Working demo before docs.
+      Documentation after proof.
+    evidence: "Technical Philosophy: after_proof"
+
+# ============================================
+# METADATA
+# ============================================
+metadata:
+  categories:
+    architectural: 5
+    operational: 5
+    quality: 4
+    communication: 3
+    technical: 3
+    process: 5
+
+  severity_counts:
+    critical: 7
+    high: 12
+    medium: 6
+
+  usage: |
+    Este arquivo e usado por:
+    1. GENESIS ao gerar sistemas (evitar anti-patterns)
+    2. Validators ao verificar qualidade
+    3. Desenvolvedores ao revisar codigo
+    4. Checklists de qualidade
+
+  sources:
+    - "AIOS-FULLSTACK development rules"
+    - "MMOS operational patterns"
+    - "Sintetica Factory post-mortems"
+    - "Research papers (ChatDev, MetaGPT)"
+    - "Joao's anti-pattern list"
+
+# ============================================
+# END OF ANTI-PATTERNS
+# ============================================

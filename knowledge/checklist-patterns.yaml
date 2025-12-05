@@ -1,0 +1,357 @@
+# ============================================
+# GENESIS - Checklist Patterns Knowledge Base
+# ============================================
+# Padroes de checklists para quality gates
+# Destilado de: AIOS, MMOS, Sintetica
+# ============================================
+
+version: "1.0.0"
+last_updated: "2025-12-04"
+
+# ============================================
+# CHECKLIST STRUCTURE
+# ============================================
+checklist_structure:
+  header:
+    required:
+      - "Title (# [Name])"
+      - "Version"
+      - "Purpose"
+      - "Owner"
+      - "When to use"
+      - "Blocking (YES/NO/CONDITIONAL)"
+    optional:
+      - "Last Updated"
+      - "Related Checklists"
+
+  llm_instructions:
+    format: |
+      [[LLM: INITIALIZATION INSTRUCTIONS
+      REQUIRED ARTIFACTS: [list]
+      VALIDATION APPROACH: [method]
+      EXECUTION MODE: [interactive | YOLO]
+      ]]
+    purpose: "Guide LLM on how to execute checklist"
+
+  sections:
+    format: |
+      ## SECTION: [Name]
+      - [ ] Item 1
+      - [ ] Item 2 [[LLM: specific instruction]]
+    items:
+      - "Checkbox items"
+      - "LLM inline instructions [[LLM: ...]]"
+      - "Evidence placeholders"
+
+  sign_off:
+    format: |
+      ## Final Sign-Off
+      - Validated by: _____
+      - Date: _____
+      - Status: [ ] PASS [ ] CONDITIONAL [ ] FAIL
+      - Notes: _____
+
+# ============================================
+# CHECKLIST TYPES
+# ============================================
+checklist_types:
+  architecture_guard:
+    description: "Previne violacoes arquiteturais"
+    blocking: true
+    trigger: "pre-commit hook"
+    example_items:
+      - "Nenhum arquivo em localizacao errada"
+      - "Todas as referencias existem"
+      - "Naming conventions seguidas"
+    severity: "critical"
+
+  quality_gate:
+    description: "Valida qualidade de output"
+    blocking: true
+    trigger: "post-phase"
+    example_items:
+      - "Todos os outputs criados"
+      - "YAML/JSON valido"
+      - "Sem placeholders restantes"
+    severity: "high"
+
+  completeness:
+    description: "Verifica se sistema esta completo"
+    blocking: false
+    trigger: "milestone completion"
+    example_items:
+      - "Todos os arquivos esperados existem"
+      - "Todas as secoes preenchidas"
+      - "Score >= threshold"
+    severity: "medium"
+
+  validation:
+    description: "Valida qualidade especializada"
+    blocking: conditional
+    trigger: "domain-specific"
+    example_items:
+      - "Persona consistente"
+      - "Principios aplicados"
+      - "Elicitation points presentes"
+    severity: "medium"
+
+  process:
+    description: "Valida aderencia a processo"
+    blocking: false
+    trigger: "workflow step"
+    example_items:
+      - "STATE.yaml atualizado"
+      - "Checkpoint passado"
+      - "Handoff documentado"
+    severity: "low"
+
+# ============================================
+# CHECKLIST TEMPLATES BY DOMAIN
+# ============================================
+domain_checklists:
+  COGNITIVE:
+    required:
+      - name: "Source Quality"
+        items:
+          - "Fontes primarias identificadas"
+          - "Triangulacao aplicada"
+          - "Citacoes completas"
+
+      - name: "Analysis Depth"
+        items:
+          - "Patterns identificados"
+          - "Contradicoes resolvidas"
+          - "Layers completas"
+
+      - name: "Synthesis Quality"
+        items:
+          - "Frameworks coerentes"
+          - "Insights actionable"
+          - "Fidelidade validada"
+
+  CREATIVE:
+    required:
+      - name: "Concept Quality"
+        items:
+          - "Conceito original"
+          - "Alignment com brief"
+          - "Diferenciacao clara"
+
+      - name: "Craft Excellence"
+        items:
+          - "Detalhes polidos"
+          - "Consistencia visual"
+          - "Copy impactante"
+
+      - name: "Technical Quality"
+        items:
+          - "Sem erros console"
+          - "Responsive funciona"
+          - "Performance aceitavel"
+
+  TECHNICAL:
+    required:
+      - name: "Architecture"
+        items:
+          - "Patterns seguidos"
+          - "Modularidade respeitada"
+          - "Dependencias mapeadas"
+
+      - name: "Code Quality"
+        items:
+          - "Clean code"
+          - "Testes passando"
+          - "Lint sem erros"
+
+      - name: "Documentation"
+        items:
+          - "README atualizado"
+          - "API documentada"
+          - "Changelog mantido"
+
+  OPERATIONAL:
+    required:
+      - name: "Process Compliance"
+        items:
+          - "SOP seguido"
+          - "Metricas coletadas"
+          - "Logs completos"
+
+      - name: "Data Quality"
+        items:
+          - "Dados validados"
+          - "Outliers tratados"
+          - "Sources verificadas"
+
+      - name: "Results"
+        items:
+          - "KPIs medidos"
+          - "Trends analisados"
+          - "Actions definidas"
+
+# ============================================
+# GENESIS-SPECIFIC CHECKLISTS
+# ============================================
+genesis_checklists:
+  system_completeness:
+    name: "System Completeness Check"
+    purpose: "Verificar se sistema gerado esta completo"
+    blocking: true
+    sections:
+      - name: "Configuration Files"
+        items:
+          - "CLAUDE.md existe e completo"
+          - "settings.local.json existe"
+          - "config.yaml existe"
+          - "STATE.yaml existe"
+
+      - name: "Agents"
+        items:
+          - "Orchestrator agent existe"
+          - "Agents tem IDE-FILE-RESOLUTION"
+          - "Agents tem activation-instructions"
+          - "Agents tem dependencies mapeadas"
+
+      - name: "Tasks"
+        items:
+          - "Tasks tem frontmatter completo"
+          - "Tasks com elicit=true tem elicitation"
+          - "Tasks tem success-criteria"
+          - "Tasks tem outputs definidos"
+
+      - name: "Workflows"
+        items:
+          - "Main workflow existe"
+          - "Fases tem checkpoints"
+          - "Gates de qualidade configurados"
+          - "State management definido"
+
+      - name: "Knowledge"
+        items:
+          - "Domain types definidos"
+          - "Principles documentados"
+          - "Anti-patterns catalogados"
+          - "Examples existem"
+
+      - name: "Integration"
+        items:
+          - "Slash commands funcionam"
+          - "Hooks instalados"
+          - "Sync configurado"
+          - "Permissions definidas"
+
+  principle_adherence:
+    name: "Principle Adherence Check"
+    purpose: "Verificar se principios P1-P20 foram aplicados"
+    blocking: false
+    sections:
+      - name: "Core Principles"
+        items:
+          - "P1: Tasks paralelas onde possivel"
+          - "P2: State externalizado em YAML"
+          - "P4: Checkpoints em pontos criticos"
+          - "P6: Single source of truth"
+
+      - name: "Operational Principles"
+          - "P12: Clarify before execute"
+          - "P13: Structured SOP sequences"
+          - "P18: Elicitation non-negotiable"
+          - "P20: Verify implementation"
+
+  anti_pattern_check:
+    name: "Anti-Pattern Avoidance"
+    purpose: "Verificar que anti-patterns foram evitados"
+    blocking: true
+    sections:
+      - name: "Critical Anti-Patterns"
+        items:
+          - "No context overload"
+          - "No broken references"
+          - "No skipped elicitation"
+          - "No invalid YAML/JSON"
+          - "STATE.yaml being used"
+
+      - name: "High Anti-Patterns"
+        items:
+          - "No monolithic context"
+          - "No over-engineering"
+          - "No hooks not installed"
+          - "No placeholders left"
+
+# ============================================
+# SCORING PATTERNS
+# ============================================
+scoring_patterns:
+  binary:
+    description: "PASS or FAIL"
+    logic: "All items must pass"
+    example: |
+      Status: [ ] PASS [ ] FAIL
+
+  percentage:
+    description: "Score as percentage"
+    logic: "passed_items / total_items * 100"
+    thresholds:
+      pass: ">= 90%"
+      conditional: ">= 70%"
+      fail: "< 70%"
+
+  weighted:
+    description: "Items have different weights"
+    logic: "Sum of weights for passed items"
+    example: |
+      - [ ] Critical item (weight: 3)
+      - [ ] High item (weight: 2)
+      - [ ] Medium item (weight: 1)
+
+  tiered:
+    description: "Must pass tier to access next"
+    logic: "Tier 1 must pass before Tier 2"
+    example: |
+      ## Tier 1: Blockers (must all pass)
+      - [ ] No syntax errors
+      - [ ] Files exist
+
+      ## Tier 2: Quality (after Tier 1 passes)
+      - [ ] Follows patterns
+      - [ ] Good naming
+
+# ============================================
+# LLM INSTRUCTION PATTERNS
+# ============================================
+llm_instruction_patterns:
+  inline:
+    format: "[[LLM: instruction]]"
+    example: "- [ ] YAML valid [[LLM: Parse and verify no errors]]"
+
+  block:
+    format: |
+      [[LLM: DETAILED INSTRUCTION
+      Step 1: ...
+      Step 2: ...
+      Expected: ...
+      ]]
+    use_when: "Complex validation needed"
+
+  conditional:
+    format: "[[LLM: IF condition THEN action]]"
+    example: "[[LLM: IF brownfield THEN check backup exists]]"
+
+# ============================================
+# METADATA
+# ============================================
+metadata:
+  checklist_types: 5
+  domain_checklists: 4
+  genesis_checklists: 3
+  scoring_patterns: 4
+
+  usage: |
+    Este arquivo e usado por:
+    1. GENESIS ao gerar checklists
+    2. Validators ao criar quality gates
+    3. Hooks ao executar validacoes
+
+# ============================================
+# END OF CHECKLIST PATTERNS
+# ============================================

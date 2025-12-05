@@ -1,0 +1,304 @@
+# ATHENAS Elicitation Patterns
+# Perguntas estratégicas para cada gate do framework creation process
+
+framework_creation_gates:
+  G1_concepcao:
+    name: "Gate 1 - Concepção"
+    name_en: "Gate 1 - Conception"
+    purpose: "Validar necessidade e viabilidade do framework antes de criar"
+
+    core_questions:
+      q1_problema:
+        question: "Qual problema específico este framework resolve?"
+        bad_answer: "Ajudar a tomar melhores decisões"
+        good_answer: "Alinhar time de produto em torno de visão compartilhada quando há múltiplos stakeholders com prioridades conflitantes"
+        why_important: "Framework sem problema claro vira solução em busca de aplicação"
+
+      q2_gap:
+        question: "Por que frameworks existentes não resolvem?"
+        bad_answer: "Não conheço nenhum framework para isso"
+        good_answer: "Frameworks de visão (ex: Lean Canvas) não tratam alinhamento de stakeholders. Frameworks de decisão (ex: RACI) não criam visão compartilhada. Precisamos compor ambos."
+        why_important: "Evita reinventar roda, força composição em vez de duplicação"
+
+      q3_audiencia:
+        question: "Quem vai usar este framework? (persona específica)"
+        bad_answer: "Times de produto"
+        good_answer: "Product Managers em empresas 50-200 pessoas, com 3-5 stakeholders (C-level, vendas, eng), trabalhando em produto B2B SaaS com ciclo de venda > 3 meses"
+        why_important: "Especificidade de audiência permite customizar linguagem, exemplos, profundidade"
+
+      q4_frequencia:
+        question: "Com que frequência será usado?"
+        options:
+          - "Uma vez (projeto específico)"
+          - "Ocasional (trimestral/anual)"
+          - "Recorrente (mensal)"
+          - "Contínuo (semanal/diário)"
+        why_important: "Frequência define nível de investimento em ergonomia e documentação"
+
+      q5_complexidade:
+        question: "Qual o orçamento de complexidade aceitável?"
+        scale: "1 (heurística simples) a 10 (metodologia completa)"
+        guideline: |
+          1-3: Heurística (1 página, 5 minutos)
+          4-6: Framework leve (checklist, 1-2h)
+          7-8: Framework completo (múltiplas fases, 1-3 dias)
+          9-10: Metodologia (processo formal, semanas)
+        why_important: "Evita over-engineering ou under-engineering"
+
+    validation_criteria:
+      criterion_1: "Problema é específico e recorrente (não one-off)"
+      criterion_2: "Gap em relação a frameworks existentes é claro"
+      criterion_3: "Audiência é definível (não 'todo mundo')"
+      criterion_4: "Complexidade é proporcional a frequência e impacto"
+
+    gate_decision:
+      go: "Se 4/4 critérios satisfeitos, prosseguir para G2"
+      no_go: "Se < 3 critérios, considerar alternativas:"
+      alternatives:
+        - "Usar framework existente com adaptação"
+        - "Criar heurística simples em vez de framework"
+        - "Documentar best practice em vez de processo formal"
+
+  G2_estruturacao:
+    name: "Gate 2 - Estruturação"
+    name_en: "Gate 2 - Structuring"
+    purpose: "Definir arquitetura do framework antes de detalhar"
+
+    core_questions:
+      q1_arquetipo:
+        question: "Qual arquétipo primário define este framework?"
+        reference: "archetypes-catalog.yaml"
+        options:
+          - "Compasso Estratégico"
+          - "Bisturi Diagnóstico"
+          - "Balança da Decisão"
+          - "Bússola da Descoberta"
+          - "Forja da Criação"
+          - "Espinha Dorsal da Governança"
+          - "Motor de Priorização"
+          - "Escudo do Risco"
+          - "Navegador de Complexidade"
+        why_important: "Arquétipo define física do framework (entradas, processamento, saídas)"
+
+      q2_fases:
+        question: "Quantas fases são necessárias? (3-7 ideal)"
+        guideline: |
+          < 3 fases: Provavelmente heurística, não framework
+          3-5 fases: Framework leve, bem modularizado
+          6-7 fases: Framework completo, alta profundidade
+          > 7 fases: Risco de complexidade excessiva, considerar sub-frameworks
+        why_important: "Número de fases define granularidade e usabilidade"
+
+      q3_decisoes:
+        question: "Quais são as 3-5 decisões críticas que framework força?"
+        format: "Lista de decisões go/no-go ou escolhas entre alternativas"
+        example:
+          - "Prosseguir com projeto ou cancelar?"
+          - "Qual das 3 alternativas escolher?"
+          - "Investir em validação adicional ou executar com dados atuais?"
+        why_important: "Decisões críticas estruturam fases e critérios de saída"
+
+      q4_artefatos:
+        question: "Quais artefatos tangíveis framework produz?"
+        format: "Lista de documentos, modelos, outputs"
+        guideline: "1-3 artefatos principais, não mais que 5 no total"
+        example:
+          - "Documento de visão de produto (1 página)"
+          - "Matriz de alinhamento de stakeholders"
+          - "Critérios de decisão priorizados"
+        why_important: "Artefatos definem valor tangível do framework"
+
+      q5_metricas:
+        question: "Como medimos se framework funcionou?"
+        categories:
+          - "Métricas de processo (tempo, completude)"
+          - "Métricas de resultado (qualidade de decisão, alinhamento)"
+          - "Métricas de longo prazo (sustentabilidade, aprendizado)"
+        why_important: "Métricas permitem iterar e melhorar framework"
+
+    validation_criteria:
+      criterion_1: "Arquétipo escolhido é consistente com problema (G1)"
+      criterion_2: "Número de fases é proporcional a complexidade aceitável (G1.q5)"
+      criterion_3: "Decisões críticas são não-triviais (requerem framework)"
+      criterion_4: "Artefatos têm audiência e uso específicos"
+      criterion_5: "Métricas são observáveis e acionáveis"
+
+    gate_decision:
+      go: "Se 5/5 critérios satisfeitos, prosseguir para G3"
+      iterate: "Se 3-4 critérios, refinar estrutura antes de prosseguir"
+      no_go: "Se < 3 critérios, voltar para G1 (problema mal definido)"
+
+  G3_detalhamento:
+    name: "Gate 3 - Detalhamento"
+    name_en: "Gate 3 - Detailing"
+    purpose: "Preencher 13 seções obrigatórias do framework"
+
+    core_questions:
+      q1_escopo:
+        question: "Conseguimos definir claramente o que está dentro/fora?"
+        test: "Para 10 casos de uso, conseguimos decidir se framework se aplica?"
+        why_important: "Escopo vago gera uso incorreto e frustração"
+
+      q2_prerequisitos:
+        question: "Pré-requisitos são verificáveis antes de começar?"
+        format: "Checklist sim/não para cada pré-requisito"
+        example:
+          - "[ ] Dados de mercado disponíveis (últimos 6 meses)"
+          - "[ ] Acesso a pelo menos 3 stakeholders-chave"
+          - "[ ] Orçamento de tempo: mínimo 2 dias"
+        why_important: "Evita começar framework sem condições de sucesso"
+
+      q3_criterios_saida:
+        question: "Cada fase tem critério de saída objetivo?"
+        format: "Checklist verificável para saber quando fase terminou"
+        bad_example: "Fase completa quando análise estiver boa"
+        good_example: "Fase completa quando: [ ] 3 hipóteses testadas [ ] Modelo causal documentado [ ] Stakeholders aprovaram"
+        why_important: "Evita paralisia (nunca termina) ou pressa (pula passos)"
+
+      q4_heuristicas:
+        question: "Quais heurísticas reduzem carga cognitiva?"
+        types:
+          - "Atalhos de decisão (se X então Y)"
+          - "Regras de bolso (80/20, satisficing)"
+          - "Operadores mentais (inversão, pré-mortem)"
+        why_important: "Heurísticas tornam framework praticável, não só teoricamente correto"
+
+      q5_antipadroes:
+        question: "Quais são os 3-5 erros mais comuns?"
+        source: "Experiência própria, observação de outros, testes piloto"
+        format: "Para cada anti-padrão: nome, como detectar, como remediar"
+        why_important: "Anti-padrões previnem frustrações previsíveis"
+
+      q6_guia_rapido:
+        question: "Conseguimos resumir framework em 1 página?"
+        components:
+          - "TL;DR (1 parágrafo)"
+          - "Checklist executável"
+          - "Decisões principais"
+        test: "Alguém que já conhece framework consegue usar só o guia rápido?"
+        why_important: "Guia rápido é teste de clareza e parcimônia"
+
+    validation_criteria:
+      criterion_1: "13 seções obrigatórias preenchidas (framework-structure.yaml)"
+      criterion_2: "Cada seção tem elementos obrigatórios completos"
+      criterion_3: "Escopo, pré-requisitos e critérios de saída são verificáveis"
+      criterion_4: "Anti-padrões cobrem falhas comuns observáveis"
+      criterion_5: "Guia rápido é auto-suficiente para usuário experiente"
+
+    gate_decision:
+      go: "Se 5/5 critérios satisfeitos, prosseguir para G4"
+      iterate: "Se 3-4 critérios, completar seções faltantes"
+      no_go: "Se < 3 critérios, estrutura (G2) está incorreta"
+
+  G4_validacao:
+    name: "Gate 4 - Validação"
+    name_en: "Gate 4 - Validation"
+    purpose: "Testar framework sob stress antes de publicação"
+
+    core_questions:
+      q1_stress_tests:
+        question: "Framework passa em 3 de 4 stress tests?"
+        reference: "stress-tests.yaml"
+        tests:
+          - "Teste de Ambiguidade (inputs vagos)"
+          - "Teste de Colapso de Restrição (recursos cortados 50%)"
+          - "Teste de Consequência Invertida (sucesso que mata)"
+          - "Teste de Dilúvio de Dados (sobrecarga informacional)"
+        why_important: "Stress tests revelam fragilidades antes de uso real"
+
+      q2_teste_usuario:
+        question: "Alguém conseguiu usar framework sem autor presente?"
+        setup: "Forneça framework completo a usuário ingênuo (não envolvido na criação)"
+        observation: "Onde usuário travou? Quais seções ignorou? Quais dúvidas surgiram?"
+        success: "Usuário completou framework e produziu artefato utilizável"
+        why_important: "Teste de usabilidade real vs. imaginada"
+
+      q3_valores_athenas:
+        question: "Framework satisfaz hierarquia de valores?"
+        reference: "values-hierarchy.yaml"
+        checklist:
+          rigor: "Framework é intelectualmente honesto? Explicita limites?"
+          ergonomia: "Framework é utilizável? Tem quick start?"
+          impacto: "Framework entrega resultado mensurável?"
+          adaptabilidade: "Framework funciona em contextos variados?"
+          parcimonia: "Framework é tão simples quanto possível?"
+        why_important: "Valores garantem qualidade sistêmica do framework"
+
+      q4_composicao:
+        question: "Framework compõe bem com outros?"
+        scenarios:
+          - "Qual framework precede este? (o que alimenta inputs)"
+          - "Qual framework sucede este? (o que consome outputs)"
+          - "Quais frameworks são incompatíveis com este?"
+        why_important: "Frameworks não existem isolados, devem compor sistema"
+
+      q5_iteracao:
+        question: "Como framework será melhorado ao longo do tempo?"
+        components:
+          - "Mecanismo de coleta de feedback"
+          - "Critério de quando revisar (anual, após N usos)"
+          - "Versionamento (1.0, 1.1, 2.0)"
+        why_important: "Frameworks são vivos, devem evoluir com uso"
+
+    validation_criteria:
+      criterion_1: "Framework passa em 3/4 stress tests (mínimo)"
+      criterion_2: "Teste com usuário ingênuo foi bem-sucedido"
+      criterion_3: "Framework satisfaz 5/5 valores ATHENAS"
+      criterion_4: "Composição com outros frameworks está documentada"
+      criterion_5: "Processo de iteração está definido"
+
+    gate_decision:
+      publish: "Se 5/5 critérios satisfeitos, framework está pronto para uso"
+      beta: "Se 4/5 critérios, publicar como beta (v0.x)"
+      iterate: "Se 3/5 critérios, corrigir fragilidades antes de publicar"
+      reject: "Se < 3 critérios, framework não está pronto (voltar para G3)"
+
+elicitation_heuristics:
+  socractic_method:
+    description: "Fazer perguntas que forçam clarificação, não prover respostas"
+    examples:
+      - "O que você quer dizer com 'melhorar'? Como mediríamos isso?"
+      - "Qual seria um exemplo concreto desse problema?"
+      - "Como saberíamos que framework funcionou?"
+
+  premortems:
+    description: "Imaginar falha futura para identificar riscos presentes"
+    questions:
+      - "É 6 meses no futuro. Framework falhou completamente. Por quê?"
+      - "Framework foi aplicado mas resultado foi inútil. O que deu errado?"
+
+  inversion:
+    description: "Inverter pergunta para revelar premissas ocultas"
+    examples:
+      - "Em vez de 'quando usar?', pergunte 'quando NÃO usar?'"
+      - "Em vez de 'o que framework resolve?', pergunte 'o que NÃO resolve?'"
+
+  concreteness_ladder:
+    description: "Subir/descer escada de abstração para clarificar"
+    directions:
+      up: "Abstrair: 'Isso é um exemplo de qual padrão maior?'"
+      down: "Concretizar: 'Qual seria um exemplo específico disso?'"
+
+  satisficing:
+    description: "Definir 'bom o suficiente' em vez de buscar perfeição"
+    questions:
+      - "Qual o mínimo necessário para framework ser útil?"
+      - "Onde investir mais esforço não agrega valor?"
+
+meta:
+  version: "1.0"
+  system: "ATHENAS"
+  purpose: "Structured questions for framework creation process"
+  usage: |
+    Use estas perguntas nos 4 gates do processo de criação:
+
+    G1 (Concepção): Validar necessidade antes de criar
+    G2 (Estruturação): Definir arquitetura antes de detalhar
+    G3 (Detalhamento): Preencher 13 seções obrigatórias
+    G4 (Validação): Testar sob stress antes de publicar
+
+    Perguntas são socrático-provocativas: forçam clarificação,
+    expõem premissas, revelam trade-offs.
+
+    Não responder perguntas superficialmente. Respostas ruins
+    indicam problema (framework não está maduro).

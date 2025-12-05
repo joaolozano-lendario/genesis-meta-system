@@ -1,0 +1,222 @@
+# ============================================
+# AIOS-FULLSTACK as Reference System
+# ============================================
+# AI-Orchestrated System for Full Stack Development
+# Referencia para sistemas TECHNICAL domain
+# ============================================
+
+system:
+  name: "AIOS-FULLSTACK"
+  slug: "aios-core"
+  domain_type: "TECHNICAL"
+  version: "4.31"
+  location: ".aios-core"
+
+description: |
+  Meta-framework que orquestra agentes de IA para
+  desenvolvimento full-stack. Base do ecossistema.
+  Exemplo referencia para sistemas tecnicos.
+
+# ============================================
+# CORE TRANSFORMATION
+# ============================================
+transformation:
+  input: "Requirements, user stories"
+  output: "Working code, tested and documented"
+  value: "AI-augmented development at scale"
+
+# ============================================
+# STRUCTURAL PATTERNS
+# ============================================
+structure:
+  agents:
+    total: 7
+    list:
+      - id: "aios-master"
+        role: "Orchestration"
+        key_feature: "@aios-master activation"
+
+      - id: "aios-developer"
+        role: "Implementation"
+        key_feature: "Code generation"
+
+      - id: "aios-qa"
+        role: "Quality assurance"
+        key_feature: "Testing, validation"
+
+      - id: "aios-architect"
+        role: "System design"
+        key_feature: "Architecture decisions"
+
+      - id: "aios-pm"
+        role: "Project management"
+        key_feature: "Story management"
+
+      - id: "aios-po"
+        role: "Product ownership"
+        key_feature: "Requirements"
+
+      - id: "aios-analyst"
+        role: "Analysis"
+        key_feature: "Deep research"
+
+  tasks:
+    located: ".aios-core/tasks/"
+    types:
+      - "Development tasks"
+      - "QA tasks"
+      - "Architecture tasks"
+
+  templates:
+    total: 19
+    types:
+      - "agent-template.yaml"
+      - "task-template.md"
+      - "workflow-template.yaml"
+      - "prd-tmpl.yaml"
+      - "story-tmpl.yaml"
+      - "ide-rules/*"
+
+# ============================================
+# KEY PATTERNS TO COPY
+# ============================================
+key_patterns:
+  claude_md_structure:
+    file: ".claude/CLAUDE.md"
+    sections:
+      - "Core Framework Understanding"
+      - "Agent System"
+      - "Working with User"
+      - "Technical Philosophy"
+      - "Anti-Patterns"
+      - "Framework Structure"
+      - "Development Methodology"
+    lesson: "CLAUDE.md bem estruturado e critico"
+
+  settings_permissions:
+    file: ".claude/settings.local.json"
+    patterns:
+      allow:
+        - "Tool:*"
+        - "Tool(domain:X)"
+      deny: []
+      ask: []
+    lesson: "Permissoes granulares por sistema"
+
+  hooks_system:
+    files:
+      - "hooks/pre-commit-sync.sh"
+      - "hooks/pre-commit-mmos-guard.sh"
+    patterns:
+      - "Sync expansion-packs/ → .claude/commands/"
+      - "Architecture guard validation"
+    lesson: "Automacao de qualidade via hooks"
+
+  template_system:
+    folder: "templates/"
+    interpolation:
+      variable: "{{VAR}}"
+      conditional: "{{#IF_VAR}}...{{/IF_VAR}}"
+      loop: "{{#EACH_ARR}}...{{/EACH_ARR}}"
+    lesson: "Templates com interpolacao"
+
+  story_driven_development:
+    folder: "docs/stories/"
+    pattern: |
+      1. Create story with acceptance criteria
+      2. Work from story
+      3. Update checkboxes as complete
+      4. Track files changed
+    lesson: "Stories como unidade de trabalho"
+
+# ============================================
+# WHAT TO COPY
+# ============================================
+patterns_to_copy:
+  - pattern: "Template interpolation system"
+    why: "Geracao consistente de arquivos"
+    how: "Ver templates/*.yaml"
+
+  - pattern: "IDE rules templates"
+    why: "Multi-IDE support"
+    how: "Ver templates/ide-rules/"
+
+  - pattern: "Pre-commit sync hooks"
+    why: "Auto-sync source → derived"
+    how: "Ver hooks/pre-commit-sync.sh"
+
+  - pattern: "Agent YAML structure"
+    why: "Consistencia entre agents"
+    how: "Ver agents/*.yaml"
+
+  - pattern: "Expansion pack pattern"
+    why: "Modular extension"
+    how: "Ver expansion-packs/ structure"
+
+# ============================================
+# WHAT TO AVOID (LEARNINGS)
+# ============================================
+patterns_to_avoid:
+  - pattern: "Monolithic KB (35K tokens)"
+    lesson: "Document sharding needed"
+    improvement: "Quebrar em arquivos menores"
+
+  - pattern: "Hooks not installed"
+    lesson: "Doc != Implementation"
+    improvement: "P20: Verify implementation"
+
+  - pattern: "devLoadAlwaysFiles missing"
+    lesson: "Context loading inconsistente"
+    improvement: "Define per-agent always-load"
+
+# ============================================
+# METRICS
+# ============================================
+metrics:
+  sop_score: "65%"
+  structure_score: "100%"  # Base framework
+  hooks_available: true
+  hooks_installed: "partial"
+
+# ============================================
+# KEY INNOVATIONS
+# ============================================
+innovations:
+  expansion_packs:
+    description: "Modular system extensions"
+    pattern: |
+      expansion-packs/
+      ├── {pack-name}/
+      │   ├── CLAUDE.md
+      │   ├── config.yaml
+      │   ├── agents/
+      │   ├── tasks/
+      │   └── ...
+    lesson: "Framework + Extensions separation"
+
+  sync_architecture:
+    source: "expansion-packs/{pack}/"
+    target: ".claude/commands/{Pack}/"
+    trigger: "pre-commit hook"
+    lesson: "Single source of truth"
+
+  ide_abstraction:
+    templates:
+      - "claude-rules.md"
+      - "cursor-rules.md"
+      - "windsurf-rules.md"
+    lesson: "Multi-IDE from single source"
+
+# ============================================
+# KEY FILES TO REFERENCE
+# ============================================
+key_files:
+  main_config: ".claude/CLAUDE.md"
+  settings: ".claude/settings.local.json"
+  templates: ".aios-core/templates/"
+  hooks: ".aios-core/hooks/"
+  agents: ".aios-core/agents/"
+
+# ============================================
+# END OF AIOS REFERENCE
+# ============================================

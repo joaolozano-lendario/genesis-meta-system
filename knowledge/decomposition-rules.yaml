@@ -1,0 +1,333 @@
+# ============================================
+# GENESIS - Decomposition Rules
+# ============================================
+# Regras para decompor sistemas em componentes
+# Como quebrar requisitos em agents, tasks, workflows
+# ============================================
+
+version: "1.0.0"
+last_updated: "2025-12-04"
+
+# ============================================
+# DECOMPOSITION PHILOSOPHY
+# ============================================
+philosophy:
+  core_principle: |
+    Um sistema bem decomposto e como um organismo:
+    cada parte tem funcao clara, partes se comunicam
+    via interfaces definidas, e o todo e maior que
+    a soma das partes.
+
+  guiding_questions:
+    - "Qual e a transformacao core?"
+    - "Quais sao as fases naturais?"
+    - "Onde precisa de decisao humana?"
+    - "O que pode rodar em paralelo?"
+    - "Quais sao os outputs de cada fase?"
+
+# ============================================
+# DOMAIN TO AGENTS
+# ============================================
+domain_to_agents:
+  decision_tree:
+    step_1:
+      question: "Qual o domain type?"
+      options:
+        COGNITIVE: "5 agents especializados"
+        CREATIVE: "4 agents especializados"
+        TECHNICAL: "4 agents especializados"
+        OPERATIONAL: "4 agents especializados"
+        HYBRID: "Combinar patterns"
+
+    step_2:
+      question: "Precisa de orchestrator?"
+      answer: "SEMPRE SIM - todo sistema precisa de coordenacao"
+
+    step_3:
+      question: "Quais especialistas?"
+      rule: |
+        Mapeie a transformacao para funcoes:
+        - INPUT → Collector/Researcher
+        - ANALYZE → Analyst
+        - TRANSFORM → Synthesizer/Crafter
+        - OUTPUT → Generator/Builder
+        - VALIDATE → Validator/Reviewer
+
+  agent_count_guidelines:
+    minimum: 3
+    recommended: 4-5
+    maximum: 7
+    rationale: |
+      Menos de 3: Funcoes muito genericas.
+      Mais de 7: Overhead de coordenacao.
+      Sweet spot e 4-5 agents focados.
+
+  naming_conventions:
+    pattern: "role-based kebab-case"
+    examples:
+      - "meta-orchestrator"
+      - "source-researcher"
+      - "pattern-analyst"
+      - "output-generator"
+      - "quality-validator"
+
+# ============================================
+# TRANSFORMATION TO PHASES
+# ============================================
+transformation_to_phases:
+  decomposition_rule: |
+    1. Identifique o INPUT e OUTPUT final
+    2. Liste os estados intermediarios
+    3. Cada transicao de estado = 1 fase
+    4. Agrupe por responsabilidade
+
+  phase_template:
+    typical_structure:
+      - "Phase 0: Initialization/Understanding"
+      - "Phase 1: Collection/Discovery"
+      - "Phase 2: Analysis/Conception"
+      - "Phase 3: Transformation/Craft"
+      - "Phase 4: Generation/Build"
+      - "Phase 5: Validation/QA"
+      - "Phase 6: Output/Deploy"
+
+    minimum_phases: 3
+    recommended_phases: 5-7
+    maximum_phases: 10
+
+  checkpoint_placement:
+    rules:
+      - "Apos input collection (confirmar scope)"
+      - "Apos analysis (validar entendimento)"
+      - "Apos generation (review output)"
+      - "Antes de deploy (approval final)"
+
+    types:
+      GO_NO_GO: "Decisoes binarias criticas"
+      REVIEW: "Avaliacao com possivel revisao"
+      APPROVAL: "Autorizacao final"
+
+# ============================================
+# PHASE TO TASKS
+# ============================================
+phase_to_tasks:
+  decomposition_rule: |
+    1. Cada fase pode ter 1+ tasks
+    2. Task = unidade atomica de trabalho
+    3. Task tem inputs e outputs claros
+    4. Tasks podem ser paralelas ou sequenciais
+
+  task_granularity:
+    too_coarse: "Task que leva horas = quebrar"
+    too_fine: "Task de 5 minutos = agregar"
+    ideal: "15-45 minutos por task"
+
+  task_types:
+    interactive:
+      description: "Requer input do usuario"
+      frontmatter: "elicit: true"
+      when_to_use: "Decisoes, clarificacoes, validacoes"
+
+    batch:
+      description: "Executa autonomamente"
+      frontmatter: "workflow-mode: batch"
+      when_to_use: "Processamento, geracao, transformacao"
+
+    query:
+      description: "Busca e retorna informacao"
+      frontmatter: "workflow-mode: query"
+      when_to_use: "Consultas, lookups, status"
+
+  naming_conventions:
+    pattern: "verb-noun kebab-case"
+    examples:
+      - "collect-sources"
+      - "analyze-patterns"
+      - "generate-output"
+      - "validate-quality"
+
+# ============================================
+# PARALLEL VS SEQUENTIAL
+# ============================================
+parallel_vs_sequential:
+  identification_rules:
+    parallel_candidates:
+      - "Nao compartilham inputs"
+      - "Outputs nao dependem um do outro"
+      - "Podem rodar isoladamente"
+      examples:
+        - "Coletar sources de diferentes tipos"
+        - "QA Copy + QA Tech"
+        - "Gerar multiplos outputs"
+
+    sequential_required:
+      - "Output de A e input de B"
+      - "Decisao de A afeta B"
+      - "Estado compartilhado"
+      examples:
+        - "Analysis apos Collection"
+        - "Build apos Design"
+        - "Validation apos Generation"
+
+  pattern_recognition:
+    fan_out: |
+      Single input → Multiple parallel → Continue
+      Example: Brief → [Research, Visual, Copy] → ...
+
+    fan_in: |
+      Multiple parallel → Aggregate → Single output
+      Example: [QA Copy, QA Tech] → Consolidate → Report
+
+    pipeline: |
+      A → B → C → D (strictly sequential)
+      Example: Collect → Analyze → Synthesize → Output
+
+# ============================================
+# TEMPLATES TO COMPONENTS
+# ============================================
+templates_to_components:
+  required_templates:
+    always:
+      - "output-template (para cada output type)"
+      - "elicitation-template"
+      - "checkpoint-template"
+
+    by_complexity:
+      simple: "3-4 templates"
+      medium: "5-7 templates"
+      complex: "8-12 templates"
+
+  template_identification:
+    rule: |
+      Para cada OUTPUT definido no sistema:
+      1. Qual e a estrutura do output?
+      2. Precisa de interpolacao?
+      3. E reutilizavel?
+      Se SIM para 2-3 → criar template
+
+# ============================================
+# CHECKLISTS FROM QUALITY NEEDS
+# ============================================
+checklists_from_quality:
+  identification_rules:
+    blocking_checks:
+      - "Validacao arquitetural"
+      - "Syntax validation"
+      - "Critical quality gates"
+
+    non_blocking_checks:
+      - "Completeness"
+      - "Style guidelines"
+      - "Best practices"
+
+  mapping_to_phases:
+    rule: |
+      Para cada FASE:
+      1. Que pode dar errado?
+      2. Que precisa ser validado?
+      3. Qual e o impacto de erro?
+      Se impacto ALTO → checklist blocking
+
+# ============================================
+# KNOWLEDGE NEEDS
+# ============================================
+knowledge_needs:
+  identification:
+    questions:
+      - "Que conhecimento e necessario para executar?"
+      - "Que patterns devem ser seguidos?"
+      - "Que anti-patterns evitar?"
+      - "Que exemplos ajudariam?"
+
+  categories:
+    domain_specific:
+      - "domain-types.yaml"
+      - "domain-patterns.yaml"
+      - "domain-vocabulary.yaml"
+
+    process_specific:
+      - "workflow-patterns.yaml"
+      - "checklist-patterns.yaml"
+      - "sop-templates.yaml"
+
+    reference:
+      - "examples/"
+      - "anti-patterns.yaml"
+      - "glossary.yaml"
+
+# ============================================
+# DECOMPOSITION CHECKLIST
+# ============================================
+decomposition_checklist:
+  step_1_domain:
+    - "Domain type classificado"
+    - "Transformacao core definida"
+    - "Inputs e outputs mapeados"
+
+  step_2_agents:
+    - "Orchestrator definido"
+    - "Especialistas identificados"
+    - "Responsabilidades claras"
+    - "Handoffs mapeados"
+
+  step_3_phases:
+    - "Fases sequenciadas"
+    - "Checkpoints posicionados"
+    - "Parallelismo identificado"
+    - "Gates definidos"
+
+  step_4_tasks:
+    - "Tasks granuladas apropriadamente"
+    - "Inputs/outputs claros"
+    - "Elicitation onde necessario"
+    - "Success criteria definidos"
+
+  step_5_support:
+    - "Templates necessarios listados"
+    - "Checklists mapeados"
+    - "Knowledge needs identificados"
+    - "Hooks planejados"
+
+# ============================================
+# EXAMPLES
+# ============================================
+examples:
+  mmos_decomposition:
+    domain: "COGNITIVE"
+    transformation: "Raw sources → Cognitive clone"
+    agents: 5
+    phases: 6
+    tasks: 18
+    reason: "Deep analysis requires many steps"
+
+  sintetica_decomposition:
+    domain: "CREATIVE"
+    transformation: "Data → Interactive experience"
+    agents: 14 (reduced to 4 perspectives)
+    phases: 6
+    tasks: 8
+    reason: "Creative allows more parallelism"
+
+  genesis_decomposition:
+    domain: "HYBRID (COGNITIVE + TECHNICAL)"
+    transformation: "Domain brief → Claude Code native system"
+    agents: 5
+    phases: 9
+    tasks: 18
+    reason: "Combines analysis with implementation"
+
+# ============================================
+# METADATA
+# ============================================
+metadata:
+  sections: 10
+  usage: |
+    Use este arquivo quando:
+    1. Iniciando design de novo sistema
+    2. Decomposing requirements
+    3. Verificando completude de decomposicao
+    4. Otimizando estrutura existente
+
+# ============================================
+# END OF DECOMPOSITION RULES
+# ============================================
