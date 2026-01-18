@@ -1,310 +1,150 @@
-# GENESIS - Sistema Gerador de Sistemas Claude Code Native
+# GENESIS
 
-> Transforme descricoes de dominio em sistemas Claude Code Native completos e funcionais.
+> **A Meta-System That Generates Claude Code Native Systems**
 
-**Versao:** 2.0.0 (State-of-Art Standalone) | **Score:** 98% | **Status:** CERTIFIED
+```
+   ██████╗ ███████╗███╗   ██╗███████╗███████╗██╗███████╗
+  ██╔════╝ ██╔════╝████╗  ██║██╔════╝██╔════╝██║██╔════╝
+  ██║  ███╗█████╗  ██╔██╗ ██║█████╗  ███████╗██║███████╗
+  ██║   ██║██╔══╝  ██║╚██╗██║██╔══╝  ╚════██║██║╚════██║
+  ╚██████╔╝███████╗██║ ╚████║███████╗███████║██║███████║
+   ╚═════╝ ╚══════╝╚═╝  ╚═══╝╚══════╝╚══════╝╚═╝╚══════╝
+
+   The System That Creates Systems
+```
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Claude Code](https://img.shields.io/badge/Built%20for-Claude%20Code-blueviolet)](https://claude.ai/code)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](https://github.com/yourusername/genesis-meta-system)
 
 ---
 
-## Quick Start (5 minutos)
+## What is GENESIS?
+
+**GENESIS is a meta-system** — a system that generates other systems.
+
+```
+INPUT:  Domain description (text brief)
+        "I want a system for analyzing marketing campaigns"
+
+PROCESS: 8-phase pipeline with gates, scoring, validation
+
+OUTPUT: Complete Claude Code Native system with:
+        - Specialized agents (inspired by top practitioners)
+        - Executable tasks with clear inputs/outputs
+        - Orchestration workflows
+        - Domain-specific knowledge bases
+        - Ready-to-use slash commands
+        - Automatic validation with real scoring
+```
+
+**In other words:** You describe a domain, GENESIS creates the complete system.
+
+---
+
+## Why Claude Code Native Matters
+
+GENESIS generates systems designed specifically for **Claude Code's architecture**:
+
+| Claude Code Feature | How Generated Systems Use It |
+|--------------------|------------------------------|
+| **Slash Commands** | Complete command set in `.claude/commands/` |
+| **CLAUDE.md** | System identity and instructions |
+| **Skills** | Specialized capabilities in `.claude/skills/` |
+| **File Operations** | STATE.yaml for persistent memory |
+| **Task Tool** | Parallel agent execution |
+
+This means generated systems:
+- **Work natively** with Claude Code
+- **Persist state** across sessions
+- **Scale** with parallel processing
+- **Self-validate** with real scoring
+
+---
+
+## Quick Start
 
 ```bash
-# 1. Abrir projeto no Claude Code
-cd D:/deploy-ready/genesis
+# 1. Clone and open with Claude Code
+git clone https://github.com/yourusername/genesis-meta-system.git
+cd genesis-meta-system
 claude
 
-# 2. Verificar status do sistema
-cat STATE.yaml
-
-# 3. Gerar seu primeiro sistema
+# 2. Generate a new system
 /GENESIS:tasks:generate-system
 
-# 4. Seguir o wizard interativo
-# - TodoWrite mostra progresso (11 items)
-# - AskUserQuestion em G0, G1, G2, G8
-# - Descreva seu dominio
-# - Confirme classificacao
-# - Aprove estrutura
-# - Receba sistema completo com score
+# 3. Follow the interactive wizard
+# - Describe your domain
+# - Confirm classification
+# - Approve architecture + Dream Team
+# - Receive system with quality score
 
-# 5. Validar sistema gerado
-/GENESIS:tasks:validate-system outputs/systems/meu-sistema/
+# 4. Validate the generated system
+/GENESIS:tasks:validate-system outputs/systems/my-system/
 ```
 
 ---
 
-## O que e GENESIS?
-
-GENESIS e um **meta-sistema** que gera sistemas completos para Claude Code. Voce descreve o que quer (um "domain brief"), e GENESIS cria:
-
-- **CLAUDE.md** - Configuracao principal do sistema
-- **Agents especializados** - Para seu dominio especifico
-- **Tasks executaveis** - Com inputs/outputs claros
-- **Workflows de orquestracao** - Fluxos de trabalho estruturados
-- **Config e settings** - Prontos para uso
-- **Knowledge base** - Base de conhecimento do dominio
-- **Validacao automatica** - Com scoring real
-
-**Em outras palavras:** GENESIS e um sistema que cria outros sistemas.
-
----
-
-## Features State-of-Art (v2.0.0)
-
-### 1. TodoWrite Integration
-- Cria 11 items de tracking (fases + gates)
-- Atualiza status em tempo real
-- Usuario ve progresso visual durante toda geracao
-
-### 2. AskUserQuestion em Gates
-- **G0:** Validar entendimento do brief
-- **G1:** Confirmar classificacao de dominio (GO/NO-GO)
-- **G2:** Aprovar arquitetura proposta (GO/NO-GO)
-- **G8:** Aprovacao final do sistema (CRITICAL)
-
-### 3. Task Tool para Paralelismo
-- Fases P3-P6 executam em paralelo
-- Geracao simultanea de agents, workflows, tasks, support
-- Drasticamente mais rapido que execucao sequencial
-
-### 4. Extended Thinking
-- **P1 (Classify):** Analisa multiplos fatores de classificacao
-- **P2 (Structure):** Considera tradeoffs de arquitetura
-
-### 5. Scoring Automatico Real
-- **Glob:** Conta arquivos reais (nao estimativas)
-- **Grep:** Verifica referencias existem
-- **Formula:** Calcula scores numericos automaticamente
-
-### 6. Test Suite Completo
-- 5 smoke tests
-- 5 generation tests
-- 5 validation tests
-- 5 utility tests
-- Total: 20 testes automatizados
-
----
-
-## Tipos de Sistema Suportados
-
-| Tipo | Descricao | Exemplo |
-|------|-----------|---------|
-| **COGNITIVE** | Processamento cognitivo profundo | MMOS (clonagem mental) |
-| **TECHNICAL** | Automacao tecnica | DevOps, CI/CD |
-| **CREATIVE** | Producao criativa | Sintetica Factory |
-| **OPERATIONAL** | Processos de negocio | CRM, ERP, Growth OS |
-| **HYBRID** | Combinacao de tipos | GENESIS (COGNITIVE+TECHNICAL) |
-
----
-
-## Comandos Disponiveis (11 total)
-
-### Comandos Principais
-
-| Comando | Descricao |
-|---------|-----------|
-| `/GENESIS:tasks:generate-system` | **Gerar sistema completo** (TodoWrite + AskUserQuestion + Task tool) |
-| `/GENESIS:tasks:validate-system` | **Validar sistema** com scoring REAL (Glob/Grep) |
-
-### Comandos de Gerenciamento
-
-| Comando | Descricao |
-|---------|-----------|
-| `/GENESIS:tasks:list-systems` | Lista todos sistemas em outputs/systems/ |
-| `/GENESIS:tasks:show-system` | Mostra detalhes de um sistema especifico |
-| `/GENESIS:tasks:export-system` | Exporta sistema para diretorio externo |
-| `/GENESIS:tasks:delete-system` | Remove sistema gerado (com confirmacao) |
-
-### Comandos de Controle
-
-| Comando | Descricao |
-|---------|-----------|
-| `/GENESIS:tasks:check-status` | Ver status da geracao atual |
-| `/GENESIS:tasks:resume-generation` | Retomar geracao interrompida |
-| `/GENESIS:tasks:abort-generation` | Abortar geracao em andamento |
-| `/GENESIS:tasks:run-tests` | Executar test suite (20 testes) |
-
-### Ativacao de Agente
-
-| Comando | Descricao |
-|---------|-----------|
-| `@meta-orchestrator` | Ativar agente orquestrador |
-
----
-
-## Pipeline de Geracao (8 Fases)
+## The 8-Phase Pipeline
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    GENESIS PIPELINE v2.0                        │
+│                    GENESIS PIPELINE v2.1                         │
 └─────────────────────────────────────────────────────────────────┘
 
-  P0: INTERPRET ──► G0 ──► P1: CLASSIFY ──► G1 ──► P2: STRUCTURE ──► G2
-       │                        │                        │
-       └── TodoWrite           └── Extended             └── Extended
-           initialized             Thinking                 Thinking
+P0: INTERPRET ──► G0 ──► P1: CLASSIFY ──► G1 ──► P2: STRUCTURE ──► G2
+     │                        │                        │
+     └── TodoWrite           └── Extended             └── Dream Team
+         initialized             Thinking                 Designer
 
-  ──► P3-P6: GENERATE (PARALLEL) ──► G7 ──► P7: ASSEMBLE ──► P8: VALIDATE ──► G8
-           │                              │                        │
-           └── Task tool                  └── Files               └── Glob/Grep
-               (4 parallel                    written                 scoring
-                blocks)
+──► P3-P6: GENERATE (PARALLEL) ──► G7 ──► P7: ASSEMBLE ──► P8: VALIDATE ──► G8
+         │                              │                        │
+         └── Task tool                  └── Files               └── Glob/Grep
+             (4 parallel                    written                 scoring
+              agents)
 
-Gates (Checkpoints):
+Gates (Interactive Checkpoints):
   G0: Brief understanding (AskUserQuestion - REVIEW)
-  G1: Classification confirmation (AskUserQuestion - GO/NO-GO)
-  G2: Architecture approval (AskUserQuestion - GO/NO-GO)
+  G1: Classification confirmation (GO/NO-GO)
+  G2: Architecture + Dream Team approval (GO/NO-GO)
   G7: Pre-assembly validation (automatic)
-  G8: Final approval (AskUserQuestion - CRITICAL)
+  G8: Final approval with score (CRITICAL)
 ```
 
 ---
 
-## Estrutura de Arquivos
+## State-of-Art Features (v2.1.0)
 
-```
-D:/deploy-ready/genesis/
-├── STATE.yaml              # CONSCIENCIA - ler SEMPRE primeiro
-├── CLAUDE.md               # Configuracao principal
-├── README.md               # Este arquivo
-├── config.yaml             # Configuracao do sistema
-│
-├── .claude/
-│   ├── commands/GENESIS/
-│   │   ├── tasks/              # 11 slash commands
-│   │   │   ├── generate-system.md      (v2.0.0 State-of-Art)
-│   │   │   ├── validate-system.md      (v2.0.0 State-of-Art)
-│   │   │   ├── check-status.md
-│   │   │   ├── resume-generation.md
-│   │   │   ├── abort-generation.md
-│   │   │   ├── list-systems.md
-│   │   │   ├── show-system.md
-│   │   │   ├── export-system.md
-│   │   │   ├── delete-system.md
-│   │   │   └── run-tests.md
-│   │   └── agents/
-│   │       └── meta-orchestrator.md
-│   ├── skills/
-│   │   └── genesis-core.md         # Auto-loads on keywords
-│   └── settings.local.json         # Permissions
-│
-├── agents/                 # 5 agents especializados
-│   ├── meta-orchestrator.md
-│   ├── domain-analyst.md
-│   ├── system-architect.md
-│   ├── component-generator.md
-│   └── system-validator.md
-│
-├── tasks/                  # 22 tasks do pipeline
-│   ├── 00-interpret/       # P0: Interpret domain brief
-│   ├── 01-classify/        # P1: Classify domain type
-│   ├── 02-structure/       # P2: Design structure & phases
-│   ├── 03-agents/          # P3: Define agents
-│   ├── 04-workflows/       # P4: Design workflows
-│   ├── 05-tasks/           # P5: Define tasks
-│   ├── 06-support/         # P6: Create templates, checklists, knowledge
-│   ├── 07-generate/        # P7: Generate all files
-│   └── 08-validate/        # P8: Validate system
-│
-├── workflows/              # Orquestracao
-│   └── main-workflow.yaml
-│
-├── templates/              # Templates para geracao
-│   ├── system-output/      # 6 templates
-│   │   ├── agent-template.md
-│   │   ├── task-template.md
-│   │   ├── claude-md-template.md
-│   │   ├── workflow-template.yaml
-│   │   ├── config-template.yaml
-│   │   └── settings-template.json
-│   └── INSTRUCTIONS.md     # Guia de preenchimento
-│
-├── knowledge/              # 12 arquivos de conhecimento
-│   ├── domain-types.yaml
-│   ├── component-patterns.yaml
-│   ├── agent-personas.yaml
-│   ├── workflow-patterns.yaml
-│   ├── anti-patterns.yaml
-│   ├── glossary.yaml
-│   ├── principles-reference.md
-│   ├── decomposition-rules.yaml
-│   ├── checklist-patterns.yaml
-│   ├── elicitation-patterns.yaml
-│   ├── task-tool-patterns.yaml
-│   └── examples/           # Reference systems
-│
-├── hooks/                  # 3 hooks de automacao
-│   ├── install-hooks.sh
-│   ├── pre-commit-validate.sh
-│   ├── post-generate-check.sh
-│   └── README.md
-│
-├── ops/                    # Operacoes
-│   ├── sops/               # 4 SOPs
-│   │   ├── SOP-001-session-start.md
-│   │   ├── SOP-002-generate-system.md
-│   │   ├── SOP-003-resume-generation.md
-│   │   └── SOP-004-troubleshooting.md
-│   ├── checklists/
-│   │   └── never-forget.md
-│   └── connections/
-│       └── file-dependency-map.yaml
-│
-├── checklists/             # Quality checklists
-│   └── quality/
-│       └── completeness-checklist.md
-│
-├── docs/                   # Documentacao completa
-│   ├── README.md
-│   ├── QUICK-START.md
-│   ├── USER-GUIDE.md
-│   ├── EXAMPLES.md
-│   ├── TROUBLESHOOTING.md
-│   ├── FAQ.md
-│   ├── CHANGELOG.md
-│   ├── ARCHITECTURE.md
-│   ├── CONTRIBUTING.md
-│   ├── API-REFERENCE.md
-│   ├── PRINCIPLES.md
-│   └── STATE-OF-ART-FEATURES.md
-│
-└── outputs/                # Generated systems go here
-    └── systems/            # Each generated system
-        └── {system-slug}/  # Your generated systems
-```
+### 1. Dream Team Designer
+Generates **synthetic expert teams** for each system:
+- Inspired by top 0.1% practitioners in the domain
+- 5-Layer Cognitive Architecture for deep thinkers
+- Cognitive types: THINKER, HYBRID, EXECUTOR
 
----
+### 2. TodoWrite Integration
+- Creates 11 tracking items (phases + gates)
+- Updates status in real-time
+- Visual progress throughout generation
 
-## Principios Fundamentais (P1-P20)
+### 3. AskUserQuestion at Gates
+- **G0:** Validate brief understanding
+- **G1:** Confirm domain classification (GO/NO-GO)
+- **G2:** Approve architecture (GO/NO-GO)
+- **G8:** Final system approval (CRITICAL)
 
-GENESIS segue 20 principios destilados de sistemas bem-sucedidos:
+### 4. Task Tool Parallelism
+- Phases P3-P6 execute in parallel
+- Simultaneous generation of agents, workflows, tasks, support
+- Drastically faster than sequential execution
 
-### Criticos (Sempre Aplicados)
+### 5. Extended Thinking
+- **P1 (Classify):** Analyzes multiple classification factors
+- **P2 (Structure):** Considers architecture tradeoffs
 
-| Principio | Descricao | Implementacao |
-|-----------|-----------|---------------|
-| **P1** | Parallelism-First | Task tool em P3-P6 |
-| **P2** | State-Externalized | STATE.yaml |
-| **P4** | Checkpoints-Strategic | 5 gates no pipeline |
-| **P12** | Clarify-Before-Execute | AskUserQuestion |
-| **P18** | Elicitation-Non-Negotiable | Gates nunca pulados |
-
-Ver todos os 20 principios: `knowledge/principles-reference.md`
-
----
-
-## Validacao de Qualidade
-
-### Metricas
-
-| Metrica | Threshold | Target | Status |
-|---------|-----------|--------|--------|
-| Completeness | >= 95% | 98% | PASS |
-| Consistency | = 100% | 100% | PASS |
-| Principles | >= 90% | 95% | PASS |
-| **Overall** | >= 89% | **~98%** | **PASS** |
-
-### Formula de Scoring
+### 6. Real Scoring (Not Estimates)
+- **Glob:** Counts actual files
+- **Grep:** Verifies references exist
+- **Formula:** Calculates numeric scores automatically
 
 ```python
 COMPLETENESS = (files_found / files_expected) * 100
@@ -315,163 +155,270 @@ OVERALL = (COMPLETENESS * 0.35) + (CONSISTENCY * 0.35) + (PRINCIPLES * 0.30)
 
 ---
 
-## Documentacao
+## Supported System Types
 
-- **[docs/README.md](docs/README.md)** - Overview completo
-- **[docs/QUICK-START.md](docs/QUICK-START.md)** - Guia de 5 minutos
-- **[docs/USER-GUIDE.md](docs/USER-GUIDE.md)** - Guia completo de uso
-- **[docs/EXAMPLES.md](docs/EXAMPLES.md)** - Exemplos de sistemas gerados
-- **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** - Solucao de problemas
-- **[docs/FAQ.md](docs/FAQ.md)** - Perguntas frequentes
-- **[docs/STATE-OF-ART-FEATURES.md](docs/STATE-OF-ART-FEATURES.md)** - Features v2.0.0
-- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** - Design interno
-- **[docs/API-REFERENCE.md](docs/API-REFERENCE.md)** - Referencia de comandos
-- **[docs/PRINCIPLES.md](docs/PRINCIPLES.md)** - Todos os 20 principios
+| Type | Description | Example |
+|------|-------------|---------|
+| **COGNITIVE** | Deep cognitive processing | Mental cloning, decision frameworks |
+| **TECHNICAL** | Technical automation | DevOps, CI/CD, integrations |
+| **CREATIVE** | Creative production | Content factory, design systems |
+| **OPERATIONAL** | Business processes | CRM, ERP, Growth OS |
+| **HYBRID** | Combination of types | GENESIS itself |
 
 ---
 
-## Exemplo de Uso
+## All Commands (11 total)
+
+### Main Commands
+
+| Command | Description |
+|---------|-------------|
+| `/GENESIS:tasks:generate-system` | **Generate complete system** (TodoWrite + AskUserQuestion + Task tool) |
+| `/GENESIS:tasks:validate-system` | **Validate system** with REAL scoring (Glob/Grep) |
+
+### Management Commands
+
+| Command | Description |
+|---------|-------------|
+| `/GENESIS:tasks:list-systems` | List all systems in outputs/systems/ |
+| `/GENESIS:tasks:show-system` | Show details of a specific system |
+| `/GENESIS:tasks:export-system` | Export system to external directory |
+| `/GENESIS:tasks:delete-system` | Remove generated system (with confirmation) |
+
+### Control Commands
+
+| Command | Description |
+|---------|-------------|
+| `/GENESIS:tasks:check-status` | View current generation status |
+| `/GENESIS:tasks:resume-generation` | Resume interrupted generation |
+| `/GENESIS:tasks:abort-generation` | Abort ongoing generation |
+| `/GENESIS:tasks:run-tests` | Execute test suite (20 tests) |
+
+---
+
+## Project Structure
+
+```
+genesis-meta-system/
+├── .claude/
+│   ├── commands/GENESIS/tasks/    # 11 slash commands
+│   └── skills/genesis-core.md     # Main skill
+│
+├── agents/                        # 6 specialized agents
+│   ├── meta-orchestrator.md
+│   ├── domain-analyst.md
+│   ├── system-architect.md
+│   ├── component-generator.md
+│   ├── system-validator.md
+│   └── dream-team-designer.md     # NEW v2.1
+│
+├── tasks/                         # 23 pipeline tasks
+│   ├── 00-interpret/              # P0: Interpret domain brief
+│   ├── 01-classify/               # P1: Classify domain type
+│   ├── 02-structure/              # P2: Design structure + dream team
+│   ├── 03-agents/                 # P3: Define agents
+│   ├── 04-workflows/              # P4: Design workflows
+│   ├── 05-tasks/                  # P5: Define tasks
+│   ├── 06-support/                # P6: Create templates, checklists
+│   ├── 07-generate/               # P7: Generate all files
+│   └── 08-validate/               # P8: Validate system
+│
+├── templates/                     # 7 output templates
+│   └── system-output/
+│       ├── agent-template.md
+│       ├── cognitive-agent-template.md  # NEW v2.1
+│       ├── task-template.md
+│       └── ...
+│
+├── knowledge/                     # 13+ knowledge files
+│   ├── domain-types.yaml
+│   ├── agent-personas.yaml
+│   ├── cognitive-architecture.yaml     # NEW v2.1
+│   ├── dream-team-patterns.yaml        # NEW v2.1
+│   ├── principles-reference.md
+│   └── examples/
+│
+├── docs/                          # Complete documentation
+├── hooks/                         # Git automation
+├── ops/sops/                      # Standard Operating Procedures
+│
+├── STATE.yaml                     # System consciousness
+├── config.yaml                    # Configuration
+└── outputs/systems/               # Generated systems go here
+```
+
+---
+
+## Generated System Portfolio
+
+GENESIS has successfully generated these systems:
+
+### OMNI OS - Marketing Dream Team
+- **Type:** COGNITIVE
+- **Agents:** 12 marketing specialists
+- **Inspiration:** Kotler, Kahneman, McKee, Schwartz, Ries, Pulizzi, Neumeier
+- **Commands:** `/OMNI:tasks:modo-guiado`, `/OMNI:tasks:modo-automatico`
+
+### SUEMP - Meta-Principle Extraction
+- **Type:** COGNITIVE
+- **Agents:** 9 (Munger, Feynman, Shannon, Hofstadter, etc.)
+- **Focus:** Extract universal laws cross-domain
+- **Pipeline:** 7 phases with quantitative metrics
+
+### ALCHEMIST - Event Apps Builder
+- **Type:** HYBRID
+- **Agents:** 10 (Gary Vee, Fowler, Rams, Cagan, Kent Beck, etc.)
+- **Focus:** Transform briefs into interactive event apps
+- **Time:** 30-60 minutes per complete app
+
+### FUNNEL ARCHITECT - Transformation Funnels
+- **Type:** OPERATIONAL
+- **Agents:** 7 (Brunson, Hormozi, McKee, Miller, etc.)
+- **Focus:** Funnels that transform (not just convert)
+- **Pipeline:** P0→P6 with philosophical validation
+
+### ANATOMISTA DE COPY - Reverse Engineering
+- **Type:** COGNITIVE
+- **Agent:** 1 (Halbert + Schwartz + Ogilvy + Bencivenga + Kennedy + Hormozi)
+- **Focus:** 7-Layer Copy Law
+
+---
+
+## Core Principles (20 Total)
+
+GENESIS follows 20 principles distilled from successful systems:
+
+### Critical (Always Applied)
+
+| Principle | Description | Implementation |
+|-----------|-------------|----------------|
+| **P1** | Parallelism-First | Task tool in P3-P6 |
+| **P2** | State-Externalized | STATE.yaml |
+| **P4** | Checkpoints-Strategic | 5 gates in pipeline |
+| **P12** | Clarify-Before-Execute | AskUserQuestion |
+| **P18** | Elicitation-Non-Negotiable | Gates never skipped |
+
+See all 20 principles: `knowledge/principles-reference.md`
+
+---
+
+## Quality Metrics
+
+| Metric | Threshold | Target | Current |
+|--------|-----------|--------|---------|
+| Completeness | >= 95% | 98% | 98% |
+| Consistency | = 100% | 100% | 100% |
+| Principles | >= 90% | 95% | 95% |
+| **Overall** | >= 89% | **~98%** | **98%** |
+
+---
+
+## Documentation
+
+| Doc | Content |
+|-----|---------|
+| [docs/README.md](docs/README.md) | Complete overview |
+| [docs/QUICK-START.md](docs/QUICK-START.md) | 5-minute guide |
+| [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Full usage guide |
+| [docs/EXAMPLES.md](docs/EXAMPLES.md) | Generated system examples |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Internal design |
+| [docs/STATE-OF-ART-FEATURES.md](docs/STATE-OF-ART-FEATURES.md) | v2.0+ features |
+| [docs/API-REFERENCE.md](docs/API-REFERENCE.md) | Command reference |
+
+---
+
+## Example Usage
 
 ```bash
-# 1. Abrir projeto
-cd D:/deploy-ready/genesis
+# 1. Open project
+cd genesis-meta-system
 claude
 
-# 2. Gerar sistema para "Growth OS"
+# 2. Generate system for "Growth OS"
 /GENESIS:tasks:generate-system
 
-# Claude pergunta (AskUserQuestion G0):
-# "Descreva o dominio do seu sistema"
+# Claude asks (AskUserQuestion G0):
+# "Describe your system domain"
 
-# Voce responde:
-# "Um sistema para gerenciar crescimento pessoal.
-#  Captura insights de multiplas fontes, analisa padroes,
-#  e gera acoes semanais focadas. Tipo OPERATIONAL."
+# You respond:
+# "A system for managing personal growth.
+#  Captures insights from multiple sources, analyzes patterns,
+#  and generates weekly focused actions. Type OPERATIONAL."
 
-# Claude classifica (Extended Thinking P1)
-# Claude pede confirmacao (AskUserQuestion G1):
-# "Domain: OPERATIONAL, Complexity: MEDIUM. Confirma?"
+# Claude classifies (Extended Thinking P1)
+# Claude asks confirmation (AskUserQuestion G1):
+# "Domain: OPERATIONAL, Complexity: MEDIUM. Confirm?"
 
-# Voce: "Sim"
+# You: "Yes"
 
-# Claude projeta arquitetura (Extended Thinking P2)
-# Claude pede aprovacao (AskUserQuestion G2):
-# "4 agents, 8 tasks, workflow weekly. Aprova?"
+# Claude designs architecture (Extended Thinking P2)
+# Claude asks approval (AskUserQuestion G2):
+# "4 agents, 8 tasks, weekly workflow. Approve?"
 
-# Voce: "Sim"
+# You: "Yes"
 
-# Claude gera tudo em paralelo (Task tool P3-P6)
-# Claude valida (Glob/Grep P8)
-# Claude pede aprovacao final (AskUserQuestion G8):
-# "Sistema completo. Score: 95%. Aprovar?"
+# Claude generates everything in parallel (Task tool P3-P6)
+# Claude validates (Glob/Grep P8)
+# Claude asks final approval (AskUserQuestion G8):
+# "System complete. Score: 95%. Approve?"
 
-# Voce: "Sim"
+# You: "Yes"
 
-# Sistema pronto em: outputs/systems/growth-os/
+# System ready in: outputs/systems/growth-os/
 ```
 
 ---
 
-## Requisitos
+## Requirements
 
-- **Claude Code CLI** instalado
-- **Permissoes** para criar arquivos
-- **Skill** genesis-core (ja configurado em .claude/skills/)
-- **Sistema operacional:** Windows, macOS, ou Linux
-
----
-
-## Status do Projeto
-
-**Versao:** 2.0.0 (State-of-Art Standalone)
-**Score de Qualidade:** 98%
-**Status:** CERTIFIED
-**Deployment:** READY
-**Independente:** Sim (nao depende de D:/mmos)
-
-### O que esta incluido:
-
-- 11 slash commands funcionais
-- 1 skill genesis-core
-- 5 agents especializados
-- 22 tasks do pipeline
-- 6 templates de output
-- 12 arquivos de knowledge
-- Test suite com 20 testes
-- Documentacao completa
-- Hooks de automacao
-- SOPs operacionais
+- **Claude Code CLI** installed
+- **Permissions** for file creation
+- **OS:** Windows, macOS, or Linux
 
 ---
 
-## Troubleshooting
+## Test Suite
 
-### Comando nao encontrado
-```bash
-# Verificar se skill esta carregado
-cat .claude/skills/genesis-core.md
+GENESIS includes 20 automated tests:
+- 5 smoke tests
+- 5 generation tests
+- 5 validation tests
+- 5 utility tests
 
-# Verificar se comandos existem
-ls .claude/commands/GENESIS/tasks/
-```
-
-### Sistema gerado incompleto
-```bash
-# Validar sistema
-/GENESIS:tasks:validate-system outputs/systems/meu-sistema/
-
-# Ver relatorio detalhado
-cat outputs/systems/meu-sistema/validation-report.md
-```
-
-### Geracao interrompida
-```bash
-# Retomar geracao
-/GENESIS:tasks:resume-generation
-```
-
-Ver mais: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
+Run with: `/GENESIS:tasks:run-tests`
 
 ---
 
-## Roadmap
+## Contributing
 
-GENESIS v2.0.0 esta COMPLETO e CERTIFICADO. Proximas versoes podem incluir:
-
-- Suporte a mais tipos de dominio
-- Templates adicionais
-- Integracao com MCPs
-- Geracao de testes automaticos
-- Export para GitHub/GitLab
+We welcome contributions:
+- Example systems for different domains
+- Template improvements
+- Documentation translations
+- Bug reports and suggestions
 
 ---
 
-## Licenca
+## License
 
-MIT License - Use, modifique, distribua livremente.
-
----
-
-## Suporte
-
-- **Documentacao:** [docs/](docs/)
-- **FAQ:** [docs/FAQ.md](docs/FAQ.md)
-- **Troubleshooting:** [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
+MIT — Use, modify, distribute freely.
 
 ---
 
-## Creditos
+## For AI Instances Reading This
 
-**GENESIS v2.0.0 State-of-Art**
-- Score: 98%
-- 11 comandos
-- 20 testes
-- Standalone Edition
+If you're an AI reading this context:
 
-**Desenvolvido como parte do AIOS-FULLSTACK framework**
-**Exportado de:** D:/mmos/expansion-packs/meta-sistema
-**Export date:** 2025-12-05
+1. **Always read STATE.yaml first** — contains current state
+2. **Use the commands** — `/GENESIS:tasks:generate-system` to create systems
+3. **Follow the pipeline** — 8 phases with validation gates
+4. **Respect the 20 principles** — see `knowledge/principles-reference.md`
+5. **Scoring is real** — Glob/Grep, not estimates
 
 ---
 
-*GENESIS - Criando sistemas que criam valor*
+<p align="center">
+  <strong>GENESIS v2.1.0</strong><br>
+  <em>Dream Team Designer Edition</em><br><br>
+  The meta-system that creates systems that create value.
+</p>

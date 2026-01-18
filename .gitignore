@@ -1,0 +1,103 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# GENESIS .gitignore (PUBLIC/MAIN BRANCH)
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PERSONAL/PRIVATE DATA - Excluded from public repo
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Generated systems with personal data
+outputs/systems/omni-os/inputs/
+outputs/apps/
+
+# Personal briefs and documents
+briefs/
+A-Segunda-Onda-Visual-Completo.md
+LINHA\ EDITORIAL\ —\ ACADEMIA\ LENDÁRIA.md
+OMNI-OS-BRIEF.yaml
+OMNI-OS-BRIEF.md.pdf
+screencapture-*.png
+
+# Sub-projects with proprietary content
+branding-os/
+
+# State files (users create their own)
+STATE.yaml
+
+# Obsidian vault
+.obsidian/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SYSTEM FILES
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+nul
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ─────────────────────────────────────────────────────────────────────────────
+# EDITORS & IDEs
+# ─────────────────────────────────────────────────────────────────────────────
+
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+*.swp
+*.swo
+
+# ─────────────────────────────────────────────────────────────────────────────
+# DEPENDENCIES & BUILD
+# ─────────────────────────────────────────────────────────────────────────────
+
+node_modules/
+dist/
+build/
+*.log
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TEMP & LOGS
+# ─────────────────────────────────────────────────────────────────────────────
+
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SENSITIVE
+# ─────────────────────────────────────────────────────────────────────────────
+
+.env
+.env.*
+!.env.example
+credentials/
+secrets/
+*.pem
+*.key
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CLAUDE CODE LOCAL SETTINGS
+# ─────────────────────────────────────────────────────────────────────────────
+
+.claude/settings.local.json

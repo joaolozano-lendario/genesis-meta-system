@@ -1,0 +1,153 @@
+# ============================================
+# GENESIS STATE - SYSTEM CONSCIOUSNESS
+# ============================================
+# Copy this file to STATE.yaml to start using GENESIS
+# This file is the FIRST thing Claude should read
+# ============================================
+
+system:
+  name: "GENESIS"
+  slug: "genesis"
+  version: "2.1.0"
+  status: "READY_FOR_USE"
+  edition: "Dream Team Designer Edition"
+  location: "YOUR_PATH_HERE"  # Update with your actual path
+  score: 98
+  deployment: "STANDALONE"
+
+# ============================================
+# WHERE WE ARE
+# ============================================
+current:
+  phase: "READY_FOR_USE"
+  milestone: "Fresh Installation"
+  last_session: null
+  last_action: null
+
+  ready_to_use:
+    - "11 slash commands in .claude/commands/GENESIS/tasks/"
+    - "1 skill genesis-core in .claude/skills/"
+    - "6 agents in agents/"
+    - "23 tasks in tasks/"
+    - "7 templates in templates/system-output/"
+    - "13+ knowledge files in knowledge/"
+    - "Test suite with 20 tests"
+    - "Complete documentation in docs/"
+
+  next_action: "Use /GENESIS:tasks:generate-system to create your first system"
+  next_file: "N/A - System ready for use"
+
+# ============================================
+# COMPONENT STATUS
+# ============================================
+components:
+  agents:
+    total_needed: 6
+    implemented: 6
+    complete: true
+
+  tasks:
+    total_needed: 23
+    implemented: 23
+    complete: true
+
+  templates:
+    total_needed: 7
+    implemented: 7
+    complete: true
+
+  knowledge:
+    total_needed: 13
+    implemented: 13
+    complete: true
+
+  slash_commands:
+    total_needed: 11
+    implemented: 11
+    complete: true
+
+  skills:
+    total_needed: 1
+    implemented: 1
+    complete: true
+
+# ============================================
+# QUALITY SCORES
+# ============================================
+scores:
+  overall:
+    current: 98
+    target: 89
+    unit: "percent"
+    status: "CERTIFIED"
+
+  completeness:
+    current: 98
+    target: 95
+    unit: "percent"
+
+  consistency:
+    current: 100
+    target: 100
+    unit: "percent"
+
+  principles:
+    current: 95
+    target: 90
+    unit: "percent"
+
+# ============================================
+# KEY FILES FOR CONTEXT
+# ============================================
+key_files:
+  always_read:
+    - "STATE.yaml"
+    - "CLAUDE.md"
+    - "config.yaml"
+
+  claude_code_integration:
+    - ".claude/commands/GENESIS/tasks/generate-system.md"
+    - ".claude/commands/GENESIS/agents/meta-orchestrator.md"
+    - ".claude/skills/genesis-core.md"
+
+# ============================================
+# USAGE INSTRUCTIONS
+# ============================================
+usage_instructions: |
+  GENESIS v2.1.0 - Dream Team Designer Edition
+
+  HOW TO USE:
+  1. Open project: cd /path/to/genesis && claude
+  2. Generate system: /GENESIS:tasks:generate-system
+  3. Validate system: /GENESIS:tasks:validate-system outputs/systems/my-system/
+  4. List systems: /GENESIS:tasks:list-systems
+  5. Run tests: /GENESIS:tasks:run-tests
+
+  WHAT'S AVAILABLE:
+  - 11 functional slash commands
+  - 20 automated tests
+  - TodoWrite integration
+  - AskUserQuestion at 4 gates
+  - Task tool for parallelism (P3-P6)
+  - Extended thinking in P1/P2
+  - Real scoring with Glob/Grep
+
+  DOCUMENTATION:
+  - docs/README.md - Overview
+  - docs/QUICK-START.md - Quick guide
+  - docs/USER-GUIDE.md - Complete guide
+  - docs/STATE-OF-ART-FEATURES.md - v2.0+ features
+
+  OUTPUTS:
+  - Generated systems go to: outputs/systems/{system-slug}/
+
+# ============================================
+# GENERATED SYSTEMS (YOUR PORTFOLIO)
+# ============================================
+generated_systems: []
+# As you generate systems, they will be listed here
+
+# ============================================
+# BLOCKERS
+# ============================================
+blockers: []
